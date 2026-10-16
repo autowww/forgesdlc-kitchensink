@@ -45,6 +45,7 @@ export const KS_REACT_PRIMITIVE = {
   ForgeFreshnessIndicator: { hash: 'Ffi', name: 'forge-freshness-indicator' },
   ForgeObjectInspector: { hash: 'Foi', name: 'forge-object-inspector' },
   ForgeAccessReason: { hash: 'Far', name: 'forge-access-reason' },
+  ForgeStudioAppNav: { hash: 'San', name: 'forge-studio-app-nav' },
 } as const;
 
 export function ksReactPrimitiveAttrs(componentKey: keyof typeof KS_REACT_PRIMITIVE): KsVisualDomProps {

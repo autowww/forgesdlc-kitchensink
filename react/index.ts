@@ -50,3 +50,10 @@ export {
 } from './ForgeFreshnessIndicator'
 export { ForgeObjectInspector, type ForgeObjectInspectorProps } from './ForgeObjectInspector'
 export { ForgeAccessReason, type ForgeAccessReasonProps, type ForgeAccessMode } from './ForgeAccessReason'
+export {
+  ForgeStudioAppNav,
+  type ForgeStudioAppNavProps,
+  type ForgeStudioAppNavItem,
+  type ForgeStudioAppNavLinkRenderProps,
+} from './ForgeStudioAppNav'
+export { ForgeHoloSurface, type ForgeHoloSurfaceProps } from './ForgeHoloSurface'
