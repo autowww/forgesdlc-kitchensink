@@ -453,7 +453,9 @@ def build_breadcrumb_html(
     return (
         f'<div class="fleet-handbook-breadcrumb">'
         f'<div class="container-fluid px-2 px-md-3 py-2">'
-        f'<nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0 small">'
+        f'<nav class="ks-doc-breadcrumb" aria-label="Breadcrumb" hash="Kbc" '
+        f'data-ks-hash="Kbc" data-ks-type="chrome-region" data-ks-name="doc-breadcrumb">'
+        f'<ol class="breadcrumb mb-0 small">'
         f"{''.join(items)}</ol></nav></div></div>"
     )
 
