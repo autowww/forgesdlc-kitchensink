@@ -19,6 +19,42 @@ def _esc(s: str) -> str:
     return html_mod.escape(s, quote=True)
 
 
+def _normalize_sidebar_prefix(sp: str) -> str:
+    return _norm_rel(sp).rstrip("/") + "/"
+
+
+def _sidebar_prefixes_for_item(item: FleetTopNavItem) -> tuple[str, ...]:
+    if item.sidebar_prefixes:
+        return item.sidebar_prefixes
+    if item.sidebar_prefix:
+        return (item.sidebar_prefix,)
+    return ()
+
+
+def _rel_matches_prefix(rel: str, prefix: str) -> bool:
+    return rel.startswith(prefix) or rel.rstrip("/") == prefix.rstrip("/")
+
+
+def _item_matches_rel(item: FleetTopNavItem, rel: str) -> bool:
+    return any(_rel_matches_prefix(rel, pref) for pref in _sidebar_prefixes_for_item(item))
+
+
+def _best_matching_nav_item(
+    manifest: FleetSiteNav, rel: str
+) -> tuple[FleetTopNavItem | None, str | None]:
+    """Return nav item and longest matching sidebar prefix for *rel*."""
+    best_len = -1
+    best_item: FleetTopNavItem | None = None
+    best_prefix: str | None = None
+    for item in manifest.top_level:
+        for pref in _sidebar_prefixes_for_item(item):
+            if _rel_matches_prefix(rel, pref) and len(pref) > best_len:
+                best_len = len(pref)
+                best_item = item
+                best_prefix = pref
+    return best_item, best_prefix
+
+
 @dataclass(frozen=True)
 class FleetTopNavItem:
     id: str
@@ -30,6 +66,8 @@ class FleetTopNavItem:
     children: tuple[tuple[str, str], ...]
     lens_manifest_sections: tuple[str, ...] = ()
     """Optional Forge Lenses ``docs/nav.yml`` section ids feeding the contextual left rail."""
+    sidebar_prefixes: tuple[str, ...] = ()
+    """Optional extra sidebar roots (``sidebar_prefix`` remains the first / legacy single prefix)."""
 
 
 @dataclass(frozen=True)
@@ -59,6 +97,7 @@ def load_fleet_site_nav(path: Path) -> FleetSiteNav:
         single = block.get("single_href_md")
         hub = block.get("hub_href_md")
         sp = block.get("sidebar_prefix")
+        sp_list_raw = block.get("sidebar_prefixes")
         cap = int(block.get("dropdown_max_items", 14))
         ch_raw = block.get("children")
         children: list[tuple[str, str]] = []
@@ -78,16 +117,31 @@ def load_fleet_site_nav(path: Path) -> FleetSiteNav:
             lens_secs = tuple(str(x).strip() for x in lms_raw if str(x).strip())
         elif lms_raw is not None:
             raise ValueError(f"{tid}: lens_manifest_sections must be a list of strings or omitted")
+        prefix_list: list[str] = []
+        if isinstance(sp_list_raw, list):
+            prefix_list = [
+                _normalize_sidebar_prefix(str(x)) for x in sp_list_raw if str(x).strip()
+            ]
+        elif sp_list_raw is not None:
+            raise ValueError(f"{tid}: sidebar_prefixes must be a list of strings or omitted")
+        if sp and not prefix_list:
+            prefix_list = [_normalize_sidebar_prefix(str(sp))]
+        elif sp and prefix_list:
+            first = _normalize_sidebar_prefix(str(sp))
+            if first not in prefix_list:
+                prefix_list = [first] + prefix_list
+        sidebar_first = prefix_list[0] if prefix_list else None
         items.append(
             FleetTopNavItem(
                 id=tid,
                 label=label,
                 single_href_md=_norm_rel(str(single)) if single else None,
                 hub_href_md=_norm_rel(str(hub)) if hub else None,
-                sidebar_prefix=_norm_rel(str(sp)).rstrip("/") + "/" if sp else None,
+                sidebar_prefix=sidebar_first,
                 dropdown_cap=max(4, cap),
                 children=tuple(children),
                 lens_manifest_sections=lens_secs,
+                sidebar_prefixes=tuple(prefix_list),
             )
         )
     home_raw = raw.get("home_href_md")
@@ -133,9 +187,9 @@ def _dropdown_items_for_section(
     item: FleetTopNavItem,
     nav_pages: list[tuple[str, str, str]],
 ) -> list[tuple[str, str]]:
-    if not item.sidebar_prefix:
+    prefixes = _sidebar_prefixes_for_item(item)
+    if not prefixes:
         return []
-    prefix = item.sidebar_prefix
     hub = _norm_rel(item.hub_href_md) if item.hub_href_md else ""
 
     def sort_key(row: tuple[str, str, str]) -> tuple[int, str]:
@@ -143,12 +197,11 @@ def _dropdown_items_for_section(
         is_hub = 0 if mr == hub else 1
         return (is_hub, mr.lower())
 
+    def in_section(md_rel: str) -> bool:
+        return any(_rel_matches_prefix(md_rel, pref) for pref in prefixes)
+
     rows = sorted(
-        [
-            p
-            for p in nav_pages
-            if _norm_rel(p[2]).startswith(prefix) or _norm_rel(p[2]) == prefix.rstrip("/")
-        ],
+        [p for p in nav_pages if in_section(_norm_rel(p[2]))],
         key=sort_key,
     )
     out: list[tuple[str, str]] = []
@@ -199,9 +252,8 @@ def _active_top_id(
                     if rel.startswith(dir_pref):
                         return "more"
             continue
-        if item.sidebar_prefix:
-            pref = item.sidebar_prefix
-            if rel.startswith(pref) or rel.rstrip("/") == pref.rstrip("/"):
+        for pref in _sidebar_prefixes_for_item(item):
+            if _rel_matches_prefix(rel, pref):
                 score = len(pref)
                 if best is None or score > best[0]:
                     best = (score, item.id)
@@ -237,7 +289,7 @@ def build_top_nav_html(
                     f"{_esc(item.label)}</a></li>"
                 )
             continue
-        if item.children and not item.sidebar_prefix:
+        if item.children and not _sidebar_prefixes_for_item(item):
             dd_items: list[str] = []
             for label, hm in item.children[: item.dropdown_cap]:
                 sl = slug_for(hm, slug_by_md)
@@ -363,9 +415,7 @@ def build_breadcrumb_html(
                 section_label = None
                 section_slug = None
                 break
-            if item.sidebar_prefix and (
-                rel.startswith(item.sidebar_prefix) or rel == item.sidebar_prefix.rstrip("/")
-            ):
+            if _item_matches_rel(item, rel):
                 section_label = item.label
                 if item.hub_href_md:
                     section_slug = slug_for(item.hub_href_md, slug_by_md)
@@ -434,9 +484,7 @@ def fleet_json_ld_breadcrumb(
         )
     else:
         for item in manifest.top_level:
-            if item.sidebar_prefix and (
-                rel.startswith(item.sidebar_prefix) or rel == item.sidebar_prefix.rstrip("/")
-            ):
+            if _item_matches_rel(item, rel):
                 section_label = item.label
                 if item.hub_href_md:
                     section_slug = slug_for(item.hub_href_md, slug_by_md)
@@ -471,9 +519,7 @@ def sidebar_label_for_page(manifest: FleetSiteNav, md_rel: str, default: str) ->
     if rel == "README.md":
         return "Journeys"
     for item in manifest.top_level:
-        if item.sidebar_prefix and (
-            rel.startswith(item.sidebar_prefix) or rel == item.sidebar_prefix.rstrip("/")
-        ):
+        if _item_matches_rel(item, rel):
             return f"{item.label}"
     if rel.startswith("docs/maintainers/"):
         return "Maintainers"
@@ -510,28 +556,25 @@ def filter_nav_pages_for_sidebar(
                     seen.add(_norm_rel(p[2]))
                     break
         return sorted(hubs, key=lambda x: _norm_rel(x[2]).lower())
-    best_len = -1
-    best_prefix: str | None = None
-    for item in manifest.top_level:
-        sp = item.sidebar_prefix
-        if not sp:
-            continue
-        if rel.startswith(sp) or rel == sp.rstrip("/"):
-            if len(sp) > best_len:
-                best_len = len(sp)
-                best_prefix = sp
+    best_item, best_prefix = _best_matching_nav_item(manifest, rel)
     if rel.startswith("docs/maintainers/") or rel == "docs/maintainers/README.md":
         best_prefix = "docs/maintainers/"
+        best_item = None
     elif rel.startswith("docs/design/"):
         best_prefix = "docs/design/"
+        best_item = None
     elif rel == "CHANGELOG.md":
         return [p for p in nav_pages if _norm_rel(p[2]) == "CHANGELOG.md"]
-    if not best_prefix:
+    prefixes: tuple[str, ...]
+    if best_item is not None:
+        prefixes = _sidebar_prefixes_for_item(best_item)
+    elif best_prefix:
+        prefixes = (best_prefix,)
+    else:
         return nav_pages
-    bp = best_prefix
-    out = [
-        p
-        for p in nav_pages
-        if _norm_rel(p[2]).startswith(bp) or _norm_rel(p[2]) == bp.rstrip("/")
-    ]
+
+    def in_rail(md_rel: str) -> bool:
+        return any(_rel_matches_prefix(md_rel, pref) for pref in prefixes)
+
+    out = [p for p in nav_pages if in_rail(_norm_rel(p[2]))]
     return out if out else nav_pages
