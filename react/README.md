@@ -69,6 +69,15 @@ Hero-related **BEM** hooks: `.ks-tile-dropdown__tile--hero`, `.ks-tile-dropdown_
 - **Disabled** options are skipped for keyboard navigation and cannot be selected.
 - Default hero layout keeps **DOM order** kicker → title/status → lead → body → meta; no nested focusables in the default renderer.
 
+## ForgeWeightedGraph
+
+- **Canonical source:** `ForgeWeightedGraph.tsx`, `weightedGraphModel.ts`, exported from `index.ts`.
+- **Styles:** `../css/ks-weighted-graph.css` — prefix `.ks-weighted-graph`.
+- **Hash:** `Gwt`.
+- Zoom in, zoom out, and fit change the camera only. Drag the background to pan. Wheel zoom stays between 0.35× and 3×.
+- Stroke width scales a numeric `weight` between the weights present on that graph, from 1.25px to 5px. `weight: null` stays 1.25px. `kind` `demand_signal` or `lineage` is dashed.
+- Click a node to select it and dim links that do not touch it. Click a link to read its label, kind, and weight.
+
 ## Forge run primitives (governed runs / Studio)
 
 - **Canonical source:** `ForgeRunHeader.tsx`, `ForgeStatusBanner.tsx`, `ForgeWorkflowStageBar.tsx`, `ForgeDecisionActionBar.tsx`, `ForgeKeyValueGrid.tsx`, `ForgeEventTimeline.tsx`, `ForgeDiagnosticPanel.tsx`, `ForgeReviewPanel.tsx`, `forgeRunTypes.ts`.

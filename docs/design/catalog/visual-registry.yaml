@@ -1570,6 +1570,34 @@ entries:
   - family: react-primitives
     aliases: []
     parent_hash: null
+    child_hashes: []
+    accessibility_notes: Zoom toolbar buttons are named. Edge titles repeat the link label and weight.
+    responsive_notes: The canvas fills the viewport and scrolls by pan rather than growing the page.
+    owner: forge-ks
+    last_reviewed: null
+    notes: Stroke width uses a numeric weight only. A missing weight stays thin.
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Gwt
+    name: ForgeWeightedGraph
+    slug: forge-weighted-graph
+    type: react-primitive
+    status: active
+    source_paths:
+      - react/ForgeWeightedGraph.tsx
+    source_symbols:
+      - ForgeWeightedGraph
+    root_selector: "[data-ks-react-root]"
+    contract: docs/design/catalog/primitives/FAM-react-primitives.md
+    contract_status: family-covered
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/forge-react-primitives.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Gwt.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+  - family: react-primitives
+    aliases: []
+    parent_hash: null
     child_hashes:
       - Tdc
       - Fkg
@@ -1589,6 +1617,7 @@ entries:
       - Ffi
       - Foi
       - Far
+      - Gwt
     accessibility_notes: null
     responsive_notes: null
     owner: forge-ks
