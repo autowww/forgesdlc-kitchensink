@@ -46,6 +46,7 @@ export const KS_REACT_PRIMITIVE = {
   ForgeObjectInspector: { hash: 'Foi', name: 'forge-object-inspector' },
   ForgeAccessReason: { hash: 'Far', name: 'forge-access-reason' },
   ForgeStudioAppNav: { hash: 'San', name: 'forge-studio-app-nav' },
+  ForgeWeightedGraph: { hash: 'Gwt', name: 'forge-weighted-graph' },
 } as const;
 
 export function ksReactPrimitiveAttrs(componentKey: keyof typeof KS_REACT_PRIMITIVE): KsVisualDomProps {

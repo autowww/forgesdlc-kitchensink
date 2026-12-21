@@ -57,3 +57,13 @@ export {
   type ForgeStudioAppNavLinkRenderProps,
 } from './ForgeStudioAppNav'
 export { ForgeHoloSurface, type ForgeHoloSurfaceProps } from './ForgeHoloSurface'
+export {
+  ForgeWeightedGraph,
+  edgesTouching,
+  layoutWeightedNodes,
+  neighborhoodNodeIds,
+  strokeWidthForWeight,
+  type ForgeWeightedGraphProps,
+  type WeightedGraphEdge,
+  type WeightedGraphNode,
+} from './ForgeWeightedGraph'
