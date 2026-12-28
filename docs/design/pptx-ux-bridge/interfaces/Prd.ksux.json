@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "layout-product-interface",
+    "title": "Product handbook layout",
+    "sourcePptx": "layout-product-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "layout_product",
+      "title": "Product handbook layout",
+      "archetype": "product-architecture",
+      "primaryJob": "Product or architecture landing frame: global primary nav band, hero-capable main surface, and room for outcome sections aimed at technical evaluators.",
+      "entity": "layout-product",
+      "states": [
+        "**Default:** stable layout chrome and main content visible.",
+        "**Interactive:** expand/collapse, modal, or nav open states only where the page or chrome contract includes those behaviors\u2014preserve focus management documented under Accessibility.",
+        "**Loading / empty:** museum pages should still render landmarks if a section has no examples; consumer pages should print helpful empty copy (not blank silence).",
+        "**Reduced motion:** decorative motion (backgrounds, carousels) must degrade when users prefer reduced motion (`Ksj` / `Ksc` coordination)."
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.55,
+      "reviewRequired": true,
+      "elements": [
+        {
+          "id": "layout-product-title",
+          "role": "screen-title",
+          "text": "Product handbook layout",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-product-summary",
+          "role": "summary",
+          "text": "Product or architecture landing frame: global primary nav band, hero-capable main surface, and room for outcome sections aimed at technical evaluators.",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-product-nav",
+          "role": "navigation",
+          "text": "Persistent navigation",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Hbk"
+          }
+        }
+      ]
+    }
+  ]
+}

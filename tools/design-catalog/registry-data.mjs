@@ -252,6 +252,7 @@ const pageDefs = [
   ['Mtn', 'Motion', 'motion', 'motion'],
   ['Fam', 'Forge ambient', 'forge-ambient', 'forge_ambient'],
   ['Lvg', 'Living background system', 'living-background', 'living_background_system'],
+  ['wKG', 'PPTX UX bridge', 'pptx-ux-bridge', 'pptx_ux_bridge'],
 ];
 
 function addPage(hash, name, slug, module) {
@@ -542,6 +543,9 @@ entries.push(
       'docs/design/lenses-studio-shell.md',
       'docs/design/wizard-flow-studio.md',
       'docs/PAGE-LAYOUT-TAXONOMY.md',
+      'docs/design/pptx-ux-bridge/README.md',
+      'docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md',
+      'docs/design/pptx-ux-bridge/02-ks-target-translation.md',
     ],
     source_symbols: [],
     root_selector: null,

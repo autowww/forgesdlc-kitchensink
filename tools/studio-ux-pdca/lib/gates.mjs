@@ -21,11 +21,37 @@ export function evaluateScoreGate({ before, after, thresholds = {}, minScores = 
   const afterOverall = Number(after?.overall ?? 0);
   const delta = afterOverall - beforeOverall;
   const axes = ["enterprise_ux", "human_friendliness", "wiki_functionality"];
-  const allAxesPass = axes.every((k) => Number(after?.[k] ?? 0) >= t.absolute_pass);
+  const legacyAxes = axes.every((k) => Number(after?.[k] ?? 0) >= t.absolute_pass);
+  const pdcaAxes = after?.dimensions && typeof after.dimensions === "object";
+  const pdcaAxisValues = pdcaAxes
+    ? Object.values(after.dimensions).map((v) => Number(v?.score ?? v ?? 0))
+    : [];
+  const pdcaAxesPass =
+    !pdcaAxes || !pdcaAxisValues.length || pdcaAxisValues.every((s) => s >= t.absolute_pass);
+  const allAxesPass = legacyAxes && pdcaAxesPass;
+  const absolutePass = afterOverall >= t.absolute_pass && allAxesPass;
   const improved =
     afterOverall >= minOverall &&
     (delta >= t.improvement_delta || afterOverall >= t.absolute_pass);
-  const absolutePass = afterOverall >= t.absolute_pass && allAxesPass;
+  let reason;
+  if (improved || absolutePass) {
+    reason =
+      delta >= t.improvement_delta
+        ? `improvement ${delta.toFixed(1)} >= ${t.improvement_delta}`
+        : `absolute ${afterOverall} >= ${t.absolute_pass}`;
+  } else if (afterOverall < minOverall) {
+    reason = `after ${afterOverall} < min ${minOverall}`;
+  } else {
+    const axisBlockers = axes.filter((k) => Number(after?.[k] ?? 0) < t.absolute_pass);
+    const parts = [
+      `overall ${afterOverall} < absolute ${t.absolute_pass}`,
+      `delta ${delta.toFixed(1)} < ${t.improvement_delta}`,
+    ];
+    if (axisBlockers.length) {
+      parts.push(`axes below ${t.absolute_pass}: ${axisBlockers.join(", ")}`);
+    }
+    reason = parts.join("; ");
+  }
   return {
     before_overall: beforeOverall,
     after_overall: afterOverall,
@@ -34,11 +60,7 @@ export function evaluateScoreGate({ before, after, thresholds = {}, minScores = 
     thresholds: t,
     score_ok: improved || absolutePass,
     absolute_pass: absolutePass,
-    reason: improved
-      ? delta >= t.improvement_delta
-        ? `improvement ${delta.toFixed(1)} >= ${t.improvement_delta}`
-        : `absolute ${afterOverall} >= ${t.absolute_pass}`
-      : `after ${afterOverall} < min ${minOverall} or delta ${delta.toFixed(1)} < ${t.improvement_delta}`,
+    reason,
   };
 }
 

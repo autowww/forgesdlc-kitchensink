@@ -1,0 +1,25 @@
+{
+  "name": "@forge/pptx-ux-bridge",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PPTX semantic ingest and KS target-selection harness",
+  "bin": {
+    "ksux": "bin/ksux.mjs",
+    "ksux-workflow": "bin/ksux-workflow.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "example:web": "node bin/ksux.mjs plan ../examples/queue-workbench.ksux.json --target web",
+    "example:mobile": "node bin/ksux.mjs plan ../examples/queue-workbench.ksux.json --target mobile-web",
+    "example:workflow": "node bin/ksux-workflow.mjs ../examples/queue-workbench.ksux.json --out-dir ../examples/workflow --targets web,electron --mode update"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fast-xml-parser": ">=4 <6",
+    "fflate": ">=0.8 <1",
+    "yaml": ">=2 <3"
+  }
+}

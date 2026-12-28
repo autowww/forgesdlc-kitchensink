@@ -1,0 +1,59 @@
+{
+  "schema": "ks.interface/1",
+  "product": { "id": "example", "title": "Example", "repo": "example" },
+  "revision": "to-be",
+  "spokes": ["web", "desktop", "mobile"],
+  "theme": {
+    "modes": ["light", "dark"],
+    "colors": {
+      "light": {
+        "bg": "#f8fafc",
+        "surface": "#ffffff",
+        "text": "#0b1220",
+        "muted": "#334155",
+        "accent": "#b45309",
+        "border": "#cbd5e1"
+      },
+      "dark": {
+        "bg": "#070b12",
+        "surface": "#111827",
+        "text": "#f8fafc",
+        "muted": "#cbd5e1",
+        "accent": "#fbbf24",
+        "border": "#334155"
+      }
+    }
+  },
+  "shell": {
+    "rail": [{ "id": "work", "label": "Work", "route": "/work" }],
+    "gear": [{ "id": "settings", "label": "Settings", "route": "/settings" }],
+    "objects": [
+      { "id": "work", "label": "Work", "job": "The one object.", "panels": [] }
+    ],
+    "targetOverrides": {
+      "mobile": { "layout": "stack" }
+    }
+  },
+  "screens": [
+    {
+      "id": "work",
+      "title": "Work",
+      "archetype": "record-workspace",
+      "primaryJob": "Do the one job.",
+      "states": ["default"],
+      "elements": [
+        { "id": "work-title", "role": "screen-title", "text": "Work" }
+      ],
+      "route": "/work",
+      "tier": "essential",
+      "rail": "work",
+      "page": "pages/WorkPage.tsx",
+      "components": [
+        { "name": "Work", "file": "pages/WorkPage.tsx", "purpose": "The one object.", "targetSlot": "work" }
+      ]
+    }
+  ],
+  "moves": [
+    { "from": "home", "disposition": "replace", "targetSlot": "work" }
+  ]
+}

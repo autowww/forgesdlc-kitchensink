@@ -1,0 +1,1436 @@
+{
+  "version": 1,
+  "reviewed": "2026-08-20",
+  "registryContract": {
+    "path": "docs/design/catalog/visual-registry.generated.json",
+    "schemaVersion": 1,
+    "expectedRoot": "entries",
+    "resolutionOrder": [
+      "hash",
+      "source_symbols",
+      "slug",
+      "name"
+    ],
+    "requiredStatus": "active"
+  },
+  "selectionPolicy": [
+    "Prefer a whole-job composition over assembling primitives.",
+    "Prefer a governed layout for page-oriented output.",
+    "Resolve all hashes against the current consumer registry.",
+    "Reject deprecated, target-incompatible, or semantically incorrect hints.",
+    "Preserve source slide and shape traceability."
+  ],
+  "archetypes": {
+    "marketing-landing": {
+      "requiredStates": [
+        "default"
+      ],
+      "auditRules": [
+        "DET.APP.PRIMARY_CTA",
+        "DET.LANDMARKS.REQUIRED",
+        "DET.MOTION.PREFERS_REDUCED",
+        "AI.NARRATIVE.COHERENCE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Ldg",
+            "name": "landing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "product landing composition",
+            "lane": "static-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio route",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "overview workspace",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Ldg",
+            "name": "landing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "stacked product landing",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native overview screen",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "product-architecture": {
+      "requiredStates": [
+        "default"
+      ],
+      "auditRules": [
+        "DET.DIAGRAM.ALT",
+        "DET.NAV.BREADCRUMB",
+        "AI.DIAGRAM.SEMANTIC_ACCURACY"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Mkt",
+            "name": "marketing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "architecture narrative",
+            "lane": "static-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio route",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "architecture inspector workspace",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Mkt",
+            "name": "marketing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "stacked architecture narrative",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native architecture explainer",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "docs-handbook": {
+      "requiredStates": [
+        "default"
+      ],
+      "auditRules": [
+        "DET.PAGE.TITLE",
+        "DET.NAV.BREADCRUMB",
+        "DET.NAV.IN_PAGE_TOC",
+        "DET.LANDMARKS.REQUIRED"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Hbk",
+            "name": "handbook_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "handbook article",
+            "lane": "static-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio docs route",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "embedded handbook view",
+            "lane": "react-route"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Hbk",
+            "name": "handbook_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "single-column handbook with offcanvas nav",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native article reader",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "reference": {
+      "requiredStates": [
+        "default"
+      ],
+      "auditRules": [
+        "DET.PAGE.TITLE",
+        "DET.DATA.TABLE_HEADERS",
+        "DET.LANDMARKS.REQUIRED"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Spl",
+            "name": "split_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "reference preview and documentation",
+            "lane": "static-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio route",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "reference workbench",
+            "lane": "react-route"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Hbk",
+            "name": "handbook_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "stacked reference",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native reference reader",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "listing": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "auditRules": [
+        "DET.APP.EMPTY_LOADING_ERROR_SUCCESS",
+        "DET.DATA.TABLE_HEADERS",
+        "DET.APP.ROUTE_DEEPLINK_STATE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Lst",
+            "name": "listing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "filterable listing",
+            "lane": "web-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fqw",
+            "name": "ForgeQueueWorkbench",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Lst",
+            "name": "listing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "mobile listing with filter sheet",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native searchable list",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "gallery": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "auditRules": [
+        "DET.APP.EMPTY_LOADING_ERROR_SUCCESS",
+        "DET.MEDIA.ASPECT_RATIO",
+        "DET.MOTION.PREFERS_REDUCED"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Gly",
+            "name": "gallery_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "gallery grid or rail",
+            "lane": "web-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "asset browser workspace",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "hash": "Gly",
+            "name": "gallery_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "single/two-column gallery",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native media grid",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "queue-workbench": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "stale",
+        "permission-denied"
+      ],
+      "auditRules": [
+        "DET.APP.BULK_ACTION_SCOPE",
+        "DET.APP.DATA_REFRESH_STALENESS",
+        "DET.APP.EMPTY_LOADING_ERROR_SUCCESS",
+        "DET.DATA.TABLE_HEADERS",
+        "DET.DATA.COLOR_ONLY",
+        "AI.APP.WORKFLOW_CONTINUITY"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fqw",
+            "name": "ForgeQueueWorkbench",
+            "lane": "react-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fqw",
+            "name": "ForgeQueueWorkbench",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fqw",
+            "name": "ForgeQueueWorkbench",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native queue workbench contract",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "record-workspace": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "stale",
+        "permission-denied"
+      ],
+      "auditRules": [
+        "DET.APP.PRIMARY_STATE",
+        "DET.APP.DATA_REFRESH_STALENESS",
+        "DET.LANDMARKS.REQUIRED",
+        "AI.APP.WORKFLOW_CONTINUITY"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Frw",
+            "name": "ForgeRecordWorkspace",
+            "lane": "react-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Frw",
+            "name": "ForgeRecordWorkspace",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Frw",
+            "name": "ForgeRecordWorkspace",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native record workspace contract",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "governed-form": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "auditRules": [
+        "DET.FORM.LABEL_ERROR_SUMMARY",
+        "DET.APP.DISABLED_REASON",
+        "DET.APP.MODAL_DISMISSAL_GUARD",
+        "DET.APP.PRIMARY_CTA"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fgf",
+            "name": "ForgeGovernedForm",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fgf",
+            "name": "ForgeGovernedForm",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fgf",
+            "name": "ForgeGovernedForm",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native governed form contract",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "wizard": {
+      "requiredStates": [
+        "default",
+        "error",
+        "success"
+      ],
+      "auditRules": [
+        "DET.APP.WIZARD_PROGRESS_CONTROLS",
+        "DET.FORM.LABEL_ERROR_SUMMARY",
+        "DET.APP.PRIMARY_CTA"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "createStepperWizard",
+            "lane": "js-factory"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "createStepperWizard",
+            "lane": "js-factory"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "name": "createStepperWizard",
+            "lane": "responsive-factory"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native step flow",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "async-operation": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "success",
+        "stale"
+      ],
+      "auditRules": [
+        "DET.APP.PRIMARY_STATE",
+        "DET.APP.DATA_REFRESH_STALENESS",
+        "DET.APP.EMPTY_LOADING_ERROR_SUCCESS",
+        "DET.APP.TOAST_LIFECYCLE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fao",
+            "name": "ForgeAsyncOperation",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fao",
+            "name": "ForgeAsyncOperation",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fao",
+            "name": "ForgeAsyncOperation",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native job progress",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "inspection-workspace": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "permission-denied"
+      ],
+      "auditRules": [
+        "AI.APP.WORKFLOW_CONTINUITY",
+        "DET.APP.BULK_ACTION_SCOPE",
+        "DET.APP.PRIMARY_CTA"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fix",
+            "name": "ForgeInspectionWorkspace",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fix",
+            "name": "ForgeInspectionWorkspace",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fix",
+            "name": "ForgeInspectionWorkspace",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native review/detail flow",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "analytics": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "stale"
+      ],
+      "auditRules": [
+        "AI.DASHBOARD.ACTIONABILITY_PRIORITY",
+        "AI.DATA.INSIGHT_LEGIBILITY",
+        "DET.CHART.ALT_SUMMARY",
+        "DET.APP.DATA_REFRESH_STALENESS"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web analytics shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fwm",
+            "name": "ForgeWorkflowMetrics",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fwm",
+            "name": "ForgeWorkflowMetrics",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile analytics shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fwm",
+            "name": "ForgeWorkflowMetrics",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native analytics contract",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "ai-review": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "accepted",
+        "rejected",
+        "reverted"
+      ],
+      "auditRules": [
+        "DET.APP.AI_PROVENANCE",
+        "DET.APP.PRIMARY_CTA",
+        "AI.APP.WORKFLOW_CONTINUITY"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fai",
+            "name": "ForgeAISuggestionReview",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fai",
+            "name": "ForgeAISuggestionReview",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile review shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fai",
+            "name": "ForgeAISuggestionReview",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native AI review contract",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "permission-boundary": {
+      "requiredStates": [
+        "permission-denied",
+        "read-only"
+      ],
+      "auditRules": [
+        "DET.APP.DISABLED_REASON",
+        "DET.APP.DEMO_DISCLOSURE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fpb",
+            "name": "ForgePermissionBoundary",
+            "lane": "js-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "hash": "Fpb",
+            "name": "ForgePermissionBoundary",
+            "lane": "js-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "hash": "Fpb",
+            "name": "ForgePermissionBoundary",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native permission boundary",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "presentation-story": {
+      "requiredStates": [
+        "default",
+        "reduced-motion"
+      ],
+      "auditRules": [
+        "DET.MOTION.PREFERS_REDUCED",
+        "DET.MEDIA.ASPECT_RATIO",
+        "AI.NARRATIVE.COHERENCE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "hash": "Ldg",
+            "name": "landing_page",
+            "lane": "python-layout"
+          },
+          "composition": {
+            "name": "fs-stage-carousel",
+            "lane": "presentation-pattern"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "consumer Studio route",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "embedded presentation stage",
+            "lane": "react-route"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile storytelling shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "name": "touch stage or rail",
+            "lane": "presentation-pattern"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native paged story",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "desktop-studio": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "error",
+        "permission-denied"
+      ],
+      "auditRules": [
+        "DET.STUDIO.H1",
+        "DET.STUDIO.JOB_BUDGET",
+        "DET.STUDIO.TITLE_NAV_MATCH",
+        "DET.APP.PERSISTENT_CHROME",
+        "AI.APP.DENSITY_BALANCE"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "Studio workspace",
+            "lane": "react-composition"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "Studio workspace",
+            "lane": "react-composition"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile companion shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "name": "reduced-scope companion workspace",
+            "lane": "responsive-composition"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native companion workspace",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    },
+    "generic-screen": {
+      "requiredStates": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "auditRules": [
+        "DET.PAGE.TITLE",
+        "DET.LANDMARKS.REQUIRED",
+        "DET.APP.EMPTY_LOADING_ERROR_SUCCESS"
+      ],
+      "targets": {
+        "web": {
+          "shell": {
+            "name": "web application shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "composed KS primitives",
+            "lane": "mixed"
+          }
+        },
+        "electron": {
+          "shell": {
+            "name": "Electron Studio shell",
+            "lane": "consumer-app-shell"
+          },
+          "composition": {
+            "name": "composed KS React primitives",
+            "lane": "mixed"
+          }
+        },
+        "mobile-web": {
+          "shell": {
+            "name": "mobile web application shell",
+            "lane": "responsive-app-shell"
+          },
+          "composition": {
+            "name": "responsive KS primitives",
+            "lane": "mixed"
+          }
+        },
+        "native-mobile": {
+          "shell": {
+            "name": "native navigation stack",
+            "lane": "native-adapter"
+          },
+          "composition": {
+            "name": "native semantic screen",
+            "lane": "native-adapter"
+          }
+        }
+      }
+    }
+  },
+  "roleMappings": {
+    "screen-title": {
+      "default": {
+        "hash": "Frh",
+        "name": "ForgeRunHeader",
+        "lane": "react-primitive"
+      },
+      "pageFallback": {
+        "name": "semantic h1/page header",
+        "lane": "dom-pattern"
+      }
+    },
+    "summary": {
+      "default": {
+        "name": "outcome-led lead",
+        "lane": "content-pattern"
+      }
+    },
+    "navigation": {
+      "default": {
+        "name": "KS sidebar/nav/breadcrumb pattern",
+        "lane": "navigation-pattern"
+      },
+      "targetOverrides": {
+        "mobile-web": {
+          "name": "ks-mobile-nav-sheet",
+          "lane": "navigation-pattern"
+        },
+        "native-mobile": {
+          "name": "native navigation",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "primary-action": {
+      "default": {
+        "name": ".btn-forge",
+        "lane": "dom-pattern"
+      }
+    },
+    "secondary-action": {
+      "default": {
+        "name": ".btn-forge-outline",
+        "lane": "dom-pattern"
+      }
+    },
+    "decision-action": {
+      "default": {
+        "hash": "Fda",
+        "name": "ForgeDecisionActionBar",
+        "lane": "react-primitive"
+      }
+    },
+    "filter": {
+      "default": {
+        "name": "createFilterToolbar",
+        "lane": "js-factory"
+      }
+    },
+    "metric": {
+      "default": {
+        "hash": "Fwm",
+        "name": "ForgeWorkflowMetrics",
+        "lane": "js-composition"
+      }
+    },
+    "status": {
+      "default": {
+        "hash": "Fsb",
+        "name": "ForgeStatusBanner",
+        "lane": "react-primitive"
+      }
+    },
+    "data-table": {
+      "default": {
+        "name": "createDataTable",
+        "lane": "js-factory"
+      },
+      "targetOverrides": {
+        "mobile-web": {
+          "name": "priority list/card adapter derived from Dtb",
+          "lane": "responsive-adapter"
+        },
+        "native-mobile": {
+          "name": "native list/table",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "editable-grid": {
+      "default": {
+        "hash": "Feg",
+        "name": "ForgeEditableGridAdapter",
+        "lane": "governed-adapter"
+      },
+      "targetOverrides": {
+        "mobile-web": {
+          "name": "task-specific edit forms",
+          "lane": "responsive-adapter"
+        },
+        "native-mobile": {
+          "name": "native edit flow",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "chart": {
+      "default": {
+        "name": "KS data chart contract v2",
+        "lane": "chart-runtime"
+      },
+      "targetOverrides": {
+        "mobile-web": {
+          "name": "simplified responsive chart + summary",
+          "lane": "responsive-adapter"
+        },
+        "native-mobile": {
+          "name": "native chart + summary",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "form-field": {
+      "default": {
+        "name": "KS form control + createFormController",
+        "lane": "js-factory"
+      },
+      "targetOverrides": {
+        "native-mobile": {
+          "name": "native form field",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "error-summary": {
+      "default": {
+        "hash": "Fes",
+        "name": "ForgeErrorSummary",
+        "lane": "react-primitive"
+      }
+    },
+    "workflow-stage": {
+      "default": {
+        "hash": "Fwb",
+        "name": "ForgeWorkflowStageBar",
+        "lane": "react-primitive"
+      }
+    },
+    "wizard-step": {
+      "default": {
+        "name": "createStepperWizard",
+        "lane": "js-factory"
+      }
+    },
+    "timeline": {
+      "default": {
+        "hash": "Fen",
+        "name": "ForgeEventTimeline",
+        "lane": "react-primitive"
+      }
+    },
+    "progress": {
+      "default": {
+        "hash": "Fop",
+        "name": "ForgeOperationProgress",
+        "lane": "react-primitive"
+      }
+    },
+    "freshness": {
+      "default": {
+        "hash": "Ffi",
+        "name": "ForgeFreshnessIndicator",
+        "lane": "react-primitive"
+      }
+    },
+    "inspector": {
+      "default": {
+        "hash": "Foi",
+        "name": "ForgeObjectInspector",
+        "lane": "react-primitive"
+      },
+      "targetOverrides": {
+        "mobile-web": {
+          "name": "ks-bottom-sheet or detail route",
+          "lane": "responsive-adapter"
+        },
+        "native-mobile": {
+          "name": "native sheet or detail route",
+          "lane": "native-adapter"
+        }
+      }
+    },
+    "review": {
+      "default": {
+        "hash": "Fvw",
+        "name": "ForgeReviewPanel",
+        "lane": "react-primitive"
+      }
+    },
+    "diagnostic": {
+      "default": {
+        "hash": "Fdg",
+        "name": "ForgeDiagnosticPanel",
+        "lane": "react-primitive"
+      }
+    },
+    "permission": {
+      "default": {
+        "hash": "Far",
+        "name": "ForgeAccessReason",
+        "lane": "react-primitive"
+      }
+    },
+    "ai-suggestion": {
+      "default": {
+        "hash": "Fai",
+        "name": "ForgeAISuggestionReview",
+        "lane": "js-composition"
+      }
+    },
+    "hero": {
+      "default": {
+        "name": "render_product_landing_hero",
+        "lane": "python-component"
+      }
+    },
+    "media": {
+      "default": {
+        "name": "KS governed media surface",
+        "lane": "media-pattern"
+      }
+    },
+    "gallery": {
+      "default": {
+        "name": "fs-rail",
+        "lane": "presentation-pattern"
+      }
+    },
+    "decorative": {
+      "default": {
+        "name": "no implementation semantics",
+        "lane": "decorative"
+      }
+    },
+    "content": {
+      "default": {
+        "name": "semantic content region",
+        "lane": "content-pattern"
+      }
+    }
+  },
+  "targetPolicies": {
+    "web": [
+      "Use KS page layouts only for page-oriented output; application workspaces may keep their consumer shell.",
+      "Preserve route/deep-link state and hash markers.",
+      "Avoid page-wide horizontal overflow."
+    ],
+    "electron": [
+      "Keep WindowChrome, drag/no-drag regions, preload, IPC, and shell grid in the consumer app.",
+      "Reuse KS React primitives and CSS inside the renderer.",
+      "Prefer split-pane/object-inspector and keyboard/command-palette patterns.",
+      "Do not use a bottom sheet as a desktop inspector."
+    ],
+    "mobile-web": [
+      "Collapse persistent navigation into mobile nav/offcanvas.",
+      "Transform wide tables into priority lists/cards or bounded compact scroll regions.",
+      "Transform inspectors into bottom sheets for short tasks or detail routes for complex tasks.",
+      "Use sticky bottom actions with visible scope and respect safe areas/software keyboard.",
+      "Remove hover-only critical behavior."
+    ],
+    "native-mobile": [
+      "Reuse semantics, tokens as references, state matrices, and audit rules only.",
+      "Map every KS choice to a native equivalent and record the substitution.",
+      "Do not claim direct DOM/JS/React reuse."
+    ]
+  },
+  "nativeSubstitutions": {
+    "screen-title": {
+      "name": "native screen title or top app bar",
+      "lane": "native-adapter"
+    },
+    "navigation": {
+      "name": "native navigation stack or tab bar",
+      "lane": "native-adapter"
+    },
+    "primary-action": {
+      "name": "native governed primary action",
+      "lane": "native-adapter"
+    },
+    "secondary-action": {
+      "name": "native secondary action or overflow item",
+      "lane": "native-adapter"
+    },
+    "decision-action": {
+      "name": "native governed decision action bar",
+      "lane": "native-adapter"
+    },
+    "filter": {
+      "name": "native search, facets, or filter sheet",
+      "lane": "native-adapter"
+    },
+    "metric": {
+      "name": "native metric summary",
+      "lane": "native-adapter"
+    },
+    "status": {
+      "name": "native status banner or callout",
+      "lane": "native-adapter"
+    },
+    "error-summary": {
+      "name": "native error summary with field links",
+      "lane": "native-adapter"
+    },
+    "workflow-stage": {
+      "name": "native lifecycle indicator",
+      "lane": "native-adapter"
+    },
+    "wizard-step": {
+      "name": "native stepper flow",
+      "lane": "native-adapter"
+    },
+    "timeline": {
+      "name": "native timeline or event list",
+      "lane": "native-adapter"
+    },
+    "progress": {
+      "name": "native operation progress",
+      "lane": "native-adapter"
+    },
+    "freshness": {
+      "name": "native freshness label and refresh action",
+      "lane": "native-adapter"
+    },
+    "review": {
+      "name": "native review and evidence surface",
+      "lane": "native-adapter"
+    },
+    "diagnostic": {
+      "name": "native technical-details disclosure",
+      "lane": "native-adapter"
+    },
+    "permission": {
+      "name": "native access-reason callout",
+      "lane": "native-adapter"
+    },
+    "ai-suggestion": {
+      "name": "native AI suggestion review surface",
+      "lane": "native-adapter"
+    },
+    "hero": {
+      "name": "native overview header",
+      "lane": "native-adapter"
+    },
+    "media": {
+      "name": "native media surface",
+      "lane": "native-adapter"
+    },
+    "gallery": {
+      "name": "native media collection",
+      "lane": "native-adapter"
+    },
+    "chart": {
+      "name": "native chart plus accessible summary",
+      "lane": "native-adapter"
+    },
+    "form-field": {
+      "name": "native form field",
+      "lane": "native-adapter"
+    },
+    "data-table": {
+      "name": "native list or compact table",
+      "lane": "native-adapter"
+    },
+    "editable-grid": {
+      "name": "native task-specific edit flow",
+      "lane": "native-adapter"
+    },
+    "inspector": {
+      "name": "native sheet or detail route",
+      "lane": "native-adapter"
+    }
+  }
+}

@@ -96,6 +96,8 @@ After editing KS React primitives: sync, then build Studio, then commit **`forge
 
 ---
 
+The Electron window contract above is unchanged. The information architecture inside the window is described by the interface pair in `forge-lenses/docs/design/ux-interface/` (`lenses-studio.as-is.json` and `lenses-studio.to-be.json`). Spoke rules: [ux-interface Wiki B](ux-interface/02-spokes.md).
+
 ## See also
 
 - `forge-lenses/docs/adr-001-lenses-studio-shell.md` — ADR (framework, routing, legacy URLs).

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forge.pdca_audit_data.v1",
+  "title": "Studio UX PDCA audit data",
+  "type": "object",
+  "required": ["schemaVersion", "siteKind", "findings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "siteKind": { "type": "string", "default": "a11y-studio" },
+    "pageSlug": { "type": "string" },
+    "pageType": { "enum": ["studio_ops", "wiki_graph"] },
+    "url": { "type": "string" },
+    "phase": { "enum": ["before", "after"] },
+    "scenarioSequence": {
+      "type": "object",
+      "properties": {
+        "stepCount": { "type": "integer", "minimum": 1 },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": { "type": "integer" },
+              "label": { "type": "string" },
+              "screenshot": { "type": "string" },
+              "pageJson": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "detRuleMode": { "enum": ["core", "full"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ruleId", "severity", "lane", "message"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "severity": { "type": "string" },
+          "lane": { "type": "string" },
+          "message": { "type": "string" },
+          "evidence": { "type": "string" },
+          "axis": { "type": ["string", "null"] },
+          "stepIndex": { "type": "integer", "minimum": 0 },
+          "stepLabel": { "type": "string" },
+          "url": { "type": "string" },
+          "checkId": { "type": "string" },
+          "principleId": { "type": "string" },
+          "confidence": { "type": "number" },
+          "deterministicCoverage": { "type": "string" }
+        }
+      }
+    },
+    "crawlSummary": {
+      "type": "object",
+      "properties": {
+        "staticOnly": { "type": "boolean" }
+      }
+    }
+  }
+}

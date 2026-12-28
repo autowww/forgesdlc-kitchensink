@@ -1,18 +1,18 @@
 # Visual inventory (generated)
 
-- Generated: 2026-07-22
-- Total items: 1201
+- Generated: 2026-08-20
+- Total items: 1344
 
 ## By type
-- **design-terminology:** 725
-- **component:** 158
+- **design-terminology:** 778
+- **component:** 172
+- **interaction-module:** 97
 - **diagram-or-asset:** 82
-- **interaction-module:** 60
-- **generated-showcase-page:** 43
-- **page-instance:** 35
-- **visual-style:** 34
+- **generated-showcase-page:** 56
+- **page-instance:** 48
+- **visual-style:** 37
 - **museum-surface-asset:** 23
-- **primitive:** 10
+- **primitive:** 20
 - **layout:** 9
 - **layout-preview:** 7
 - **chrome-region:** 6
@@ -42,9 +42,21 @@
 - [page-instance] `generator/pages/a11y_audit_rules.py` — Showcase page: a11y-audit-rules
 - [page-instance] `generator/pages/consumer_marketing.py` — Showcase page: consumer-marketing
 - [page-instance] `generator/pages/controls.py` — Showcase page: controls
+- [page-instance] `generator/pages/data_charts_api.py` — Showcase page: data-charts-api
+- [page-instance] `generator/pages/data_charts_comparison.py` — Showcase page: data-charts-comparison
+- [page-instance] `generator/pages/data_charts_correlation.py` — Showcase page: data-charts-correlation
+- [page-instance] `generator/pages/data_charts_distribution.py` — Showcase page: data-charts-distribution
+- [page-instance] `generator/pages/data_charts_filters.py` — Showcase page: data-charts-filters
+- [page-instance] `generator/pages/data_charts_hub.py` — Showcase page: data-charts
+- [page-instance] `generator/pages/data_charts_kpi.py` — Showcase page: data-charts-kpi
+- [page-instance] `generator/pages/data_charts_part_to_whole.py` — Showcase page: data-charts-part-to-whole
+- [page-instance] `generator/pages/data_charts_static.py` — Showcase page: data-charts-static
+- [page-instance] `generator/pages/data_charts_tables.py` — Showcase page: data-charts-tables
+- [page-instance] `generator/pages/data_charts_trend.py` — Showcase page: data-charts-trend
 - [page-instance] `generator/pages/data_tables.py` — Showcase page: data-tables
 - [page-instance] `generator/pages/diagram_code_examples.py` — Showcase page: diagram-code-examples
 - [page-instance] `generator/pages/diagrams.py` — Showcase page: diagrams
+- [page-instance] `generator/pages/enterprise_app_compositions.py` — Showcase page: enterprise-app-compositions
 - [page-instance] `generator/pages/enterprise_marketing.py` — Showcase page: enterprise-marketing
 - [page-instance] `generator/pages/for_agents.py` — Showcase page: for-agents
 - [page-instance] `generator/pages/forge_ambient.py` — Showcase page: forge-ambient
@@ -58,6 +70,7 @@
 - [page-instance] `generator/pages/navigation.py` — Showcase page: navigation
 - [page-instance] `generator/pages/nested_roadmap.py` — Showcase page: nested-roadmap
 - [page-instance] `generator/pages/overlays_transitions.py` — Showcase page: overlays-transitions
+- [page-instance] `generator/pages/pptx_ux_bridge.py` — Showcase page: pptx-ux-bridge
 - [page-instance] `generator/pages/presentation.py` — Showcase page: presentation
 - [page-instance] `generator/pages/react_primitives_live.py` — Showcase page: react-primitives-live
 - [page-instance] `generator/pages/section_swimlanes.py` — Showcase page: section-swimlanes
@@ -96,6 +109,8 @@
 - [component] `components/components.py` — components/components.py:render_template_banner
 - [component] `components/components.py` — components/components.py:render_canonical_note
 - [component] `components/components.py` — components/components.py:render_breadcrumbs
+- [component] `components/components.py` — components/components.py:render_policy_badge
+- [component] `components/components.py` — components/components.py:render_platform_hub_callout
 - [component] `components/components.py` — components/components.py:render_handbook_doc_header
 - [component] `components/components.py` — components/components.py:render_nav_buttons
 - [component] `components/components.py` — components/components.py:render_external_sources_section
@@ -117,6 +132,10 @@
 - [component] `components/components.py` — components/components.py:render_product_footer
 - [component] `components/components.py` — components/components.py:render_topic_preview_trigger
 - [component] `components/components.py` — components/components.py:render_ks_chart_mount
+- [component] `components/components.py` — components/components.py:render_data_table_mount
+- [component] `components/components.py` — components/components.py:render_filter_toolbar_mount
+- [component] `components/components.py` — components/components.py:render_tree_combobox_mount
+- [component] `components/components.py` — components/components.py:render_governed_combobox_mount
 - [component] `components/consumer_marketing.py` — components/consumer_marketing.py:render_centered_display_hero
 - [component] `components/consumer_marketing.py` — components/consumer_marketing.py:render_steps_band
 - [component] `components/consumer_marketing.py` — components/consumer_marketing.py:render_alternating_feature_row
@@ -129,6 +148,14 @@
 - [component] `components/enterprise_marketing.py` — components/enterprise_marketing.py:render_listing_shell
 - [component] `components/enterprise_marketing.py` — components/enterprise_marketing.py:render_listing_pagination
 - [component] `components/enterprise_marketing.py` — components/enterprise_marketing.py:render_listing_empty_state
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_evidence_spine
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_layer_strata
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_layer_flow_chart
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_layer_card_rail
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_role_path_rail
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_trust_deck
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_steps_band
+- [component] `components/handbook_landing.py` — components/handbook_landing.py:render_landing_block
 - [component] `components/marketing_sections.py` — components/marketing_sections.py:render_marketing_stat_band
 - [component] `components/marketing_sections.py` — components/marketing_sections.py:render_case_study_spotlight
 - [component] `components/marketing_sections.py` — components/marketing_sections.py:render_people_showcase
@@ -243,13 +270,23 @@
 - [python-component-anchor] `components/ks_catalog_hashes.py` — Python components module (helpers-only): components/ks_catalog_hashes.py
 - [python-component-anchor] `components/ks_hash_attrs.py` — Python components module (helpers-only): components/ks_hash_attrs.py
 - [python-component-anchor] `components/living_background.py` — Python components module (helpers-only): components/living_background.py
+- [primitive] `react/ForgeAccessReason.tsx` — React ForgeAccessReason
+- [primitive] `react/ForgeAutosaveStatus.tsx` — React ForgeAutosaveStatus
 - [primitive] `react/ForgeDecisionActionBar.tsx` — React ForgeDecisionActionBar
 - [primitive] `react/ForgeDiagnosticPanel.tsx` — React ForgeDiagnosticPanel
+- [primitive] `react/ForgeDraftRecovery.tsx` — React ForgeDraftRecovery
+- [primitive] `react/ForgeErrorSummary.tsx` — React ForgeErrorSummary
 - [primitive] `react/ForgeEventTimeline.tsx` — React ForgeEventTimeline
+- [primitive] `react/ForgeFreshnessIndicator.tsx` — React ForgeFreshnessIndicator
+- [primitive] `react/ForgeHoloSurface.tsx` — React ForgeHoloSurface
 - [primitive] `react/ForgeKeyValueGrid.tsx` — React ForgeKeyValueGrid
+- [primitive] `react/ForgeObjectInspector.tsx` — React ForgeObjectInspector
+- [primitive] `react/ForgeOperationProgress.tsx` — React ForgeOperationProgress
 - [primitive] `react/ForgeReviewPanel.tsx` — React ForgeReviewPanel
 - [primitive] `react/ForgeRunHeader.tsx` — React ForgeRunHeader
+- [primitive] `react/ForgeSavedViewManager.tsx` — React ForgeSavedViewManager
 - [primitive] `react/ForgeStatusBanner.tsx` — React ForgeStatusBanner
+- [primitive] `react/ForgeStudioAppNav.tsx` — React ForgeStudioAppNav
 - [primitive] `react/ForgeWorkflowStageBar.tsx` — React ForgeWorkflowStageBar
 - [primitive] `react/TileDropdownControl.tsx` — React TileDropdownControl
 - [primitive] `react/WorkspaceLensControl.tsx` — React WorkspaceLensControl
@@ -261,9 +298,12 @@
 - [visual-style] `css/forge-capablio-console.css` — css/forge-capablio-console.css
 - [visual-style] `css/forge-data-charts.css` — css/forge-data-charts.css
 - [visual-style] `css/forge-data-table.css` — css/forge-data-table.css
+- [visual-style] `css/forge-enterprise-compositions.css` — css/forge-enterprise-compositions.css
 - [visual-style] `css/forge-fleet-admin.css` — css/forge-fleet-admin.css
+- [visual-style] `css/forge-holo-surface.css` — css/forge-holo-surface.css
 - [visual-style] `css/forge-light-theme.css` — css/forge-light-theme.css
 - [visual-style] `css/forge-react-primitives.css` — css/forge-react-primitives.css
+- [visual-style] `css/forge-studio-app-nav.css` — css/forge-studio-app-nav.css
 - [visual-style] `css/forge-theme.css` — css/forge-theme.css
 - [visual-style] `css/forgesdlc-pack-consumer.css` — css/forgesdlc-pack-consumer.css
 - [visual-style] `css/forgesdlc-pack-contrast.css` — css/forgesdlc-pack-contrast.css
@@ -308,17 +348,35 @@
 - [interaction-module] `js/fs-home-expand-tiles.js` — js/fs-home-expand-tiles.js
 - [interaction-module] `js/fs-nav-dropdown.js` — js/fs-nav-dropdown.js
 - [interaction-module] `js/fs-presentation.js` — js/fs-presentation.js
+- [interaction-module] `js/ks-adaptive-workspace.js` — js/ks-adaptive-workspace.js
+- [interaction-module] `js/ks-ai-label.js` — js/ks-ai-label.js
+- [interaction-module] `js/ks-ai-suggestion-review.js` — js/ks-ai-suggestion-review.js
 - [interaction-module] `js/ks-anchor-jump.js` — js/ks-anchor-jump.js
 - [interaction-module] `js/ks-animated-backgrounds.js` — js/ks-animated-backgrounds.js
+- [interaction-module] `js/ks-assignment-control.js` — js/ks-assignment-control.js
+- [interaction-module] `js/ks-async-operation.js` — js/ks-async-operation.js
 - [interaction-module] `js/ks-bottom-sheet.js` — js/ks-bottom-sheet.js
 - [interaction-module] `js/ks-chapter-progress.js` — js/ks-chapter-progress.js
 - [interaction-module] `js/ks-command-palette.js` — js/ks-command-palette.js
+- [interaction-module] `js/ks-comment-thread.js` — js/ks-comment-thread.js
+- [interaction-module] `js/ks-confidence-indicator.js` — js/ks-confidence-indicator.js
+- [interaction-module] `js/ks-confirmation-guard.js` — js/ks-confirmation-guard.js
+- [interaction-module] `js/ks-context-help.js` — js/ks-context-help.js
 - [interaction-module] `js/ks-data-table.js` — js/ks-data-table.js
 - [interaction-module] `js/ks-diagram-catalog.js` — js/ks-diagram-catalog.js
 - [interaction-module] `js/ks-diagram-modal.js` — js/ks-diagram-modal.js
 - [interaction-module] `js/ks-diagram-view-toggle.js` — js/ks-diagram-view-toggle.js
 - [interaction-module] `js/ks-docs-toc-scrollspy.js` — js/ks-docs-toc-scrollspy.js
+- [interaction-module] `js/ks-editable-grid-adapter.js` — js/ks-editable-grid-adapter.js
+- [interaction-module] `js/ks-filter-chip-scroller.js` — js/ks-filter-chip-scroller.js
 - [interaction-module] `js/ks-filter-toolbar.js` — js/ks-filter-toolbar.js
+- [interaction-module] `js/ks-form-controller.js` — js/ks-form-controller.js
+- [interaction-module] `js/ks-governed-combobox.js` — js/ks-governed-combobox.js
+- [interaction-module] `js/ks-governed-form.js` — js/ks-governed-form.js
+- [interaction-module] `js/ks-handoff-summary.js` — js/ks-handoff-summary.js
+- [interaction-module] `js/ks-impact-preview.js` — js/ks-impact-preview.js
+- [interaction-module] `js/ks-inspection-workspace.js` — js/ks-inspection-workspace.js
+- [interaction-module] `js/ks-job-center.js` — js/ks-job-center.js
 - [interaction-module] `js/ks-living-motion.js` — js/ks-living-motion.js
 - [interaction-module] `js/ks-mega-menu.js` — js/ks-mega-menu.js
 - [interaction-module] `js/ks-mindmap-editable.js` — js/ks-mindmap-editable.js
@@ -326,23 +384,42 @@
 - [interaction-module] `js/ks-mindmap.js` — js/ks-mindmap.js
 - [interaction-module] `js/ks-nav-shared.js` — js/ks-nav-shared.js
 - [interaction-module] `js/ks-org-tree-table.js` — js/ks-org-tree-table.js
+- [interaction-module] `js/ks-pagination-tactile.js` — js/ks-pagination-tactile.js
 - [interaction-module] `js/ks-peek-rail.js` — js/ks-peek-rail.js
+- [interaction-module] `js/ks-permission-boundary.js` — js/ks-permission-boundary.js
+- [interaction-module] `js/ks-persistent-workspace.js` — js/ks-persistent-workspace.js
 - [interaction-module] `js/ks-pointer-depth.js` — js/ks-pointer-depth.js
+- [interaction-module] `js/ks-provenance-panel.js` — js/ks-provenance-panel.js
+- [interaction-module] `js/ks-queue-workbench.js` — js/ks-queue-workbench.js
+- [interaction-module] `js/ks-readonly-field-group.js` — js/ks-readonly-field-group.js
+- [interaction-module] `js/ks-recent-items.js` — js/ks-recent-items.js
+- [interaction-module] `js/ks-record-workspace.js` — js/ks-record-workspace.js
+- [interaction-module] `js/ks-result-receipt.js` — js/ks-result-receipt.js
+- [interaction-module] `js/ks-revert-action.js` — js/ks-revert-action.js
 - [interaction-module] `js/ks-roadmap-drag.js` — js/ks-roadmap-drag.js
 - [interaction-module] `js/ks-roadmap-editable.js` — js/ks-roadmap-editable.js
 - [interaction-module] `js/ks-roadmap-layout.js` — js/ks-roadmap-layout.js
 - [interaction-module] `js/ks-roadmap.js` — js/ks-roadmap.js
+- [interaction-module] `js/ks-role-preset.js` — js/ks-role-preset.js
 - [interaction-module] `js/ks-section-swimlanes.js` — js/ks-section-swimlanes.js
 - [interaction-module] `js/ks-segmented-control.js` — js/ks-segmented-control.js
+- [interaction-module] `js/ks-shortcut-registry.js` — js/ks-shortcut-registry.js
+- [interaction-module] `js/ks-smart-default.js` — js/ks-smart-default.js
 - [interaction-module] `js/ks-spatial-cube.js` — js/ks-spatial-cube.js
 - [interaction-module] `js/ks-spatial-rail.js` — js/ks-spatial-rail.js
 - [interaction-module] `js/ks-spatial-scroll.js` — js/ks-spatial-scroll.js
 - [interaction-module] `js/ks-split-pane.js` — js/ks-split-pane.js
 - [interaction-module] `js/ks-stepper-wizard.js` — js/ks-stepper-wizard.js
+- [interaction-module] `js/ks-sticky-action-bar.js` — js/ks-sticky-action-bar.js
+- [interaction-module] `js/ks-studio-app-nav.js` — js/ks-studio-app-nav.js
 - [interaction-module] `js/ks-tab-swimlane.js` — js/ks-tab-swimlane.js
+- [interaction-module] `js/ks-template-picker.js` — js/ks-template-picker.js
 - [interaction-module] `js/ks-tilt-tiles.js` — js/ks-tilt-tiles.js
 - [interaction-module] `js/ks-tree-combobox.js` — js/ks-tree-combobox.js
+- [interaction-module] `js/ks-undo-toast.js` — js/ks-undo-toast.js
+- [interaction-module] `js/ks-version-history.js` — js/ks-version-history.js
 - [interaction-module] `js/ks-view-transitions.js` — js/ks-view-transitions.js
+- [interaction-module] `js/ks-workflow-metrics.js` — js/ks-workflow-metrics.js
 - [interaction-module] `js/nested-roadmap.js` — js/nested-roadmap.js
 - [interaction-module] `js/portal-nav.js` — js/portal-nav.js
 - [interaction-module] `js/roadmap-dates.js` — js/roadmap-dates.js
@@ -446,98 +523,21 @@
 - [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-error-prevention.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-error-prevention.md
 - [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-form-error-association.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-form-error-association.md
 - [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-interruptions.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-interruptions.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-keyboard-no-exception.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-keyboard-no-exception.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-keyboard-task-flow.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-keyboard-task-flow.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-media-alternatives.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-media-alternatives.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-multiple-ways.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-multiple-ways.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-pointer-gestures-judgment.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-pointer-gestures-judgment.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-pronunciation.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-pronunciation.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-re-authentication.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-re-authentication.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-reading-level.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-reading-level.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-sensory-instructions.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-sensory-instructions.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-timing-adjustable.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-timing-adjustable.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-unusual-words.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-unusual-words.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-generic-visual-presentation.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-generic-visual-presentation.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-ks-handbook-sidebar-labels.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-ks-handbook-sidebar-labels.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/ai-a11y-ks-region-labeling.md` — Design doc docs/design/a11y-audit/rule-pages/ai-a11y-ks-region-labeling.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-accessible-authentication.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-accessible-authentication.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-app-focus-trap.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-app-focus-trap.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-autoplay-audio.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-autoplay-audio.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-change-on-request.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-change-on-request.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-character-shortcuts.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-character-shortcuts.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-concurrent-input.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-concurrent-input.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-help.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-help.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-labels.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-labels.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-nav.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-consistent-nav.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-context-help.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-context-help.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-contrast-enhanced.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-contrast-enhanced.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-contrast.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-contrast.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-data-table-headers.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-data-table-headers.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-diagram-alt.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-diagram-alt.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-dragging-movements.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-dragging-movements.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-error-prevention.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-error-prevention.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-flash-threshold.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-flash-threshold.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-appearance.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-appearance.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-context-change.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-context-change.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-not-obscured.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-not-obscured.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-obscured-enhanced.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-obscured-enhanced.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-order.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-focus-order.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-glossary-abbr.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-glossary-abbr.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-hover-focus-content.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-hover-focus-content.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-images-alt.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-images-alt.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-images-of-text.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-images-of-text.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-input-context-change.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-input-context-change.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-input-purpose.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-input-purpose.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-interruptions.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-interruptions.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-keyboard-access.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-keyboard-access.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-label-in-name.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-label-in-name.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-labels-instructions.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-labels-instructions.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-landmarks.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-landmarks.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-lang-of-parts.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-lang-of-parts.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-lang.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-lang.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-link-purpose.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-link-purpose.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-low-background-audio.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-low-background-audio.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-media-tracks.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-media-tracks.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-actuation.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-actuation.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-flash.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-flash.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-reduced.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-motion-reduced.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-multiple-ways.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-multiple-ways.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-non-text-contrast.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-non-text-contrast.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-orientation.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-orientation.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-page-location.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-page-location.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-pause-stop-hide.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-pause-stop-hide.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-pointer-cancellation.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-pointer-cancellation.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-pointer-gestures.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-pointer-gestures.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-re-authentication.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-re-authentication.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-reading-level-heuristic.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-reading-level-heuristic.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-reading-order.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-reading-order.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-redundant-entry.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-redundant-entry.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-resize-text.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-resize-text.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-section-headings.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-section-headings.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-sensory-cues.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-sensory-cues.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-status-messages.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-status-messages.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-target-size-min.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-target-size-min.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-text-spacing.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-text-spacing.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-timing.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-timing.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-title.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-title.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-use-of-color.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-use-of-color.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-viewport.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-viewport.md
-- [design-terminology] `docs/design/a11y-audit/rule-pages/det-a11y-generic-visual-presentation-aaa.md` — Design doc docs/design/a11y-audit/rule-pages/det-a11y-generic-visual-presentation-aaa.md
 
-… 701 more rows in JSON …
+… 844 more rows in JSON …
 
 ## Catalog crosswalk (registry JSON + showcase scan)
 
-- Registry rows: 193 (active: 193)
-- Distinct hashes in registry: 193
-- Distinct hashes in showcase HTML/JS scan: 166
-- Emit-marker gaps (expected in showcase, not seen in scan): 1
-- Contract path missing on disk: 4
+- Registry rows: 97 (active: 97)
+- Distinct hashes in registry: 97
+- Distinct hashes in showcase HTML/JS scan: 186
+- Emit-marker gaps (expected in showcase, not seen in scan): 24
+- Contract path missing on disk: 0
 - Contracts with TBD/TODO/FIXME (non-strict): 0
-- Screenshot PNGs present (catalog dir): 48 / 193
-- Screenshot PNGs present (showcase dir): 0 / 193
-- Registry expects PNG but neither path exists: 69
-- `family-covered` rows: 38
-- Parent rows listing children: 14
-- Broad-family candidates (medium+ risk): 9
+- Screenshot PNGs present (catalog dir): 48 / 97
+- Screenshot PNGs present (showcase dir): 0 / 97
+- Registry expects PNG but neither path exists: 42
+- `family-covered` rows: 18
+- Parent rows listing children: 1
+- Broad-family candidates (medium+ risk): 1
 

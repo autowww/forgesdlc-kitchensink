@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgesdlc.com/schemas/ksux-plan.schema.json",
+  "title": "KSUX target implementation plan",
+  "type": "object",
+  "required": [
+    "version",
+    "target",
+    "source",
+    "screens",
+    "auditProfile"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "target": {
+      "enum": [
+        "web",
+        "electron",
+        "mobile-web",
+        "native-mobile"
+      ]
+    },
+    "source": {
+      "type": "object"
+    },
+    "registry": {
+      "type": "object"
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "auditProfile": {
+      "type": "object"
+    }
+  }
+}

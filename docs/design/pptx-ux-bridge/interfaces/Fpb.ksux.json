@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-permission-boundary-interface",
+    "title": "ForgePermissionBoundary",
+    "sourcePptx": "forge-permission-boundary-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_permission_boundary",
+      "title": "ForgePermissionBoundary",
+      "archetype": "generic-screen",
+      "primaryJob": "Separate authorization from preferences (ENT.APP.06)\u2014state why access is limited, optionally offer a request action, and enforce read-only fields without using badges as ACL.",
+      "entity": "forge-permission-boundary",
+      "states": [
+        "demo-disclosure",
+        "full-access",
+        "partial-access",
+        "permission-denied",
+        "read-only"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-permission-boundary-title",
+          "role": "screen-title",
+          "text": "ForgePermissionBoundary",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-permission-boundary-summary",
+          "role": "summary",
+          "text": "Separate authorization from preferences (ENT.APP.06)\u2014state why access is limited, optionally offer a request action, and enforce read-only fields without using ",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

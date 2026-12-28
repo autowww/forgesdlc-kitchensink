@@ -143,7 +143,7 @@ This document is the **canonical per-level ruleset** for Kitchen Sink UX governa
 | **Purpose** | Studio/shell experiences with persistent chrome, panels, and keyboard-heavy workflows. |
 | **Expected visual role** | Density appropriate to operator tasks; clear panel boundaries; uninterrupted focus contexts. |
 | **Deterministic checks** | `DET.APP.FOCUS_TRAP`, `DET.APP.PERSISTENT_CHROME`, `DET.APP.PRIMITIVE_MARKERS`, `DET.APP.CONTROL_A11Y`, `DET.APP.DEMO_DISCLOSURE`, `DET.APP.PRIMARY_CTA`, `DET.APP.PRIMARY_STATE`, `DET.APP.TAB_PANEL`, `DET.APP.TILE_AFFORDANCE`, `DET.APP.PRIMITIVE_STYLES`, `DET.APP.SHELL_INTEGRATION`, `DET.LANDMARKS.REQUIRED`, `DET.NAV.FOCUS_ORDER` |
-| **AI-enabled principles** | `AI.APP.DENSITY_BALANCE`, `AI.APP.WORKFLOW_CONTINUITY`, `AI.APP.PRIMITIVE_CONSISTENCY`, `AI.APP.WORKFLOW_RISK_GUARDRAILS`, `AI.FORM.FRICTION_AND_RECOVERY`, `AI.EMPTY_STATE.USEFULNESS`, `AI.ERROR_COPY.REASSURANCE` |
+| **AI-enabled principles** | `AI.APP.DENSITY_BALANCE`, `AI.APP.WORKFLOW_CONTINUITY`, `AI.APP.PRIMITIVE_CONSISTENCY`, `AI.APP.WORKFLOW_RISK_GUARDRAILS`, `AI.APP.HONEST_PROGRESS`, `AI.APP.CONTROL_TYPE_FIT`, `AI.APP.VIZ_QUESTION_FIT`, `AI.FORM.FRICTION_AND_RECOVERY`, `AI.EMPTY_STATE.USEFULNESS`, `AI.ERROR_COPY.REASSURANCE`, `AI.ONBOARDING.PROGRESSIVE_DISCLOSURE` |
 | **Forbidden patterns** | Modal stacks without trail; panels that resize unpredictably; silent destructive shortcuts. |
 | **Contract fields required** | `shell_regions`, `route_contract`, `density_level`, `shortcut_policy`, `density_a11y_exceptions`, `hash` |
 

@@ -223,6 +223,41 @@ Dashboards answer **workflow questions**, not vanity counts.
 
 Contract: [`enterprise-app/rules/ENT.APP.10.yaml`](enterprise-app/rules/ENT.APP.10.yaml).
 
+### ENT.APP.11 — Earn data trust through provenance and honest hydration
+
+Operators must trust what they see: **where data came from**, whether it is **served from cache or live**, and **what each region is doing** while loading or going stale. This extends [**ENT.APP.03**](#entapp03--make-state-freshness-and-consequences-visible)—freshness and consequences—with provenance and per-region honesty.
+
+| Concern | Pattern |
+|---------|---------|
+| Source and scope | `ForgeProvenancePanel` (`Fpv`), `ForgeKeyValueGrid` (`Fkg`), `ForgeDiagnosticPanel` (`Fdg`) |
+| Cache-first hydration | Show cached snapshot immediately; mark `hydrating` on regions until live data arrives |
+| Per-region load state | Each major panel (`[data-studio-region]`, table, chart, inspector) owns loading/stale/error—not only page chrome |
+| Predictive refresh | `ForgeFreshnessIndicator` (`Ffi`) + `ForgeJobCenter` (`Fjc`) signal upcoming staleness and offer refresh before failure |
+
+**Use today:** `Fpv`, `Ffi`, `Fjc`, `ForgeStatusBanner` (`Fsb`), `Fdg`, `Fkg`, `ForgeOperationProgress` (`Fop`).
+
+**Shipped compositions:** `ForgeAsyncOperation` (`Fao`, `js/ks-async-operation.js`), `ForgeJobCenter` (`Fjc`, `js/ks-job-center.js`).
+
+**Audit:** `DET.APP.DATA_PROVENANCE`, `DET.APP.SECTION_LOAD_STATE`, `DET.APP.DATA_REFRESH_STALENESS`, `AI.APP.DATA_TRUST_CLARITY`.
+
+Contract: [`enterprise-app/rules/ENT.APP.11.yaml`](enterprise-app/rules/ENT.APP.11.yaml). Related: [`ENT.APP.03.yaml`](enterprise-app/rules/ENT.APP.03.yaml).
+
+### ENT.APP.12 — Explain domain vocabulary in place
+
+Operators should not leave the task to decode product jargon, acronyms, or policy terms. Definitions belong **on the surface**—not only in a distant handbook.
+
+| Pattern | Use for |
+|---------|---------|
+| `ForgeContextHelp` (`Fch`) | Inline term popover or drawer with plain-language definition |
+| `abbr[title]` / glossary link | First-use expansion of acronyms and internal names |
+| Callout | Business-rule or policy term that affects the next action |
+
+**Shipped composition:** `ForgeAdaptiveWorkspace` (`Faw`, `js/ks-adaptive-workspace.js`) with contextual help slots.
+
+**Audit:** `DET.APP.GLOSSARY_A11Y`, `AI.APP.TERM_EXPLAINABILITY`.
+
+Contract: [`enterprise-app/rules/ENT.APP.12.yaml`](enterprise-app/rules/ENT.APP.12.yaml).
+
 ### ENT.APP.AI — Governed AI overlay
 
 AI suggestions are **reviewable overlays**—not silent replacements for operator judgment.

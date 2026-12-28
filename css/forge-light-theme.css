@@ -20,6 +20,13 @@ html[data-bs-theme="light"] {
   --forge-glow-amber:  0 0 16px rgba(245, 158, 11, 0.2), 0 0 2px rgba(217, 119, 6, 0.15);
   --forge-glow-cyan:   0 0 16px rgba(6, 182, 212, 0.2), 0 0 2px rgba(8, 145, 178, 0.12);
 
+  /* Studio / React primitives (`--le-*`) follow Forge light surfaces. */
+  --le-bg:             var(--forge-bg);
+  --le-bg-elevated:    var(--forge-surface);
+  --le-text:           var(--forge-text);
+  --le-muted:          var(--forge-text-2);
+  --le-border:         var(--forge-border);
+
   --bs-body-bg:        var(--forge-bg);
   --bs-body-color:     var(--forge-text);
   --bs-border-color:   var(--forge-border);
@@ -148,5 +155,52 @@ html[data-bs-theme="light"] .doc-content thead.table-secondary th {
 html[data-bs-theme="light"] .ks-doc-meta,
 html[data-bs-theme="light"] .ks-doc-meta .badge,
 html[data-bs-theme="light"] .forge-badge {
+  color: var(--forge-text-2);
+}
+
+/* Fsb + other `--le-*` primitives: readable light cards, not charcoal islands. */
+html[data-bs-theme="light"] .ks-fe-banner,
+html[data-bs-theme="light"] .ks-fe-timeline__card,
+html[data-bs-theme="light"] .ks-fe-segmented,
+html[data-bs-theme="light"] .ks-fe-inspector,
+html[data-bs-theme="light"] .ks-fe-stagebar--nav .ks-fe-stagebar__node {
+  background: var(--forge-surface);
+  color: var(--forge-text);
+  border-color: var(--forge-border);
+}
+
+html[data-bs-theme="light"] .ks-fe-banner__title,
+html[data-bs-theme="light"] .ks-fe-banner__desc {
+  color: var(--forge-text);
+  opacity: 1;
+}
+
+html[data-bs-theme="light"] .ks-fe-banner--warning,
+html[data-bs-theme="light"] .ks-fe-banner--await {
+  background: var(--forge-amber-dim);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+html[data-bs-theme="light"] .ks-fe-banner--failed {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(185, 28, 28, 0.4);
+}
+
+html[data-bs-theme="light"] .ks-fe-banner--verified,
+html[data-bs-theme="light"] .ks-fe-banner--success {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+html[data-bs-theme="light"] .ks-fe-banner--info {
+  background: var(--forge-cyan-dim);
+}
+
+html[data-bs-theme="light"] .forge-data-table thead th {
+  background: var(--forge-surface-2);
+  color: var(--forge-text);
+}
+
+html[data-bs-theme="light"] .forge-data-table__empty {
   color: var(--forge-text-2);
 }

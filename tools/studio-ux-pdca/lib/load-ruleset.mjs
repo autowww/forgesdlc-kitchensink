@@ -41,8 +41,22 @@ export function handbookUrl(ruleId, ksPublicBase, ruleset = loadEnterpriseAppRul
 /**
  * Markdown appendix for ChatGPT / Cursor prompts.
  */
-export function formatRulesetPromptAppendix(ksPublicBase, ruleset = loadEnterpriseAppRuleset()) {
+export const UX_LANES = ["layout", "flow", "component", "polish"];
+
+export function uxLaneForRule(ruleId, ruleset = loadEnterpriseAppRuleset()) {
+  const row = ruleset.byId.get(ruleId);
+  return row?.uxLane || null;
+}
+
+export function rulesForUxLane(uxLane, ruleset = loadEnterpriseAppRuleset()) {
+  return ruleset.rules.filter((r) => r.uxLane === uxLane);
+}
+
+export function formatRulesetPromptAppendix(ksPublicBase, ruleset = loadEnterpriseAppRuleset(), { uxLane = null } = {}) {
   const base = (ksPublicBase || "https://ks.forgesdlc.com").replace(/\/$/, "");
+  const ruleRows = uxLane
+    ? ruleset.rules.filter((r) => r.uxLane === uxLane)
+    : ruleset.rules;
   const lines = [
     "## Enterprise app UX ruleset (Studio PDCA pack)",
     "",
@@ -50,17 +64,19 @@ export function formatRulesetPromptAppendix(ksPublicBase, ruleset = loadEnterpri
     `ENT.APP contracts: \`${ruleset.enterpriseAppContractsPath || "docs/design/enterprise-app/README.md"}\``,
     `Rule catalog index: ${base}/cases/showcase/ux-audit-rules.html`,
     "",
+    uxLane ? `**Scoped UX lane:** \`${uxLane}\` — cite only rules in this lane unless cross-lane evidence is unavoidable.` : "",
+    "",
     "Cite **only** rule IDs from this closed pack (or `null` when no rule applies):",
     "",
-    "| Rule ID | Axis | Lane | Remediation | Handbook |",
-    "|---------|------|------|-------------|----------|",
-  ];
-  for (const r of ruleset.rules) {
+    "| Rule ID | Axis | UX lane | Audit | Remediation | Handbook |",
+    "|---------|------|---------|-------|-------------|----------|",
+  ].filter(Boolean);
+  for (const r of ruleRows) {
     const url = handbookUrl(r.id, base, ruleset);
     const link = url ? `[open](${url})` : "—";
     const ks = r.suggestedKsComponent || "—";
     lines.push(
-      `| \`${r.id}\` | ${r.axis} | ${r.lane} | ${ks} | ${link} |`,
+      `| \`${r.id}\` | ${r.axis} | ${r.uxLane} | ${r.auditLane} | ${ks} | ${link} |`,
     );
   }
   lines.push(
@@ -82,4 +98,8 @@ export function formatRulesetPromptAppendix(ksPublicBase, ruleset = loadEnterpri
 
 export function scorerRuleIds(ruleset = loadEnterpriseAppRuleset()) {
   return ruleset.rules.filter((r) => r.scorer).map((r) => r.id);
+}
+
+export function aiRuleIdsInPack(ruleset = loadEnterpriseAppRuleset()) {
+  return ruleset.rules.filter((r) => r.auditLane === "ai").map((r) => r.id);
 }

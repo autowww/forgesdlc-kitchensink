@@ -1,6 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
 
+import { aiRuleIdsInPack } from '../../studio-ux-pdca/lib/load-ruleset.mjs';
 import { inventoryRepo } from './repo-inventory.js';
 import { normalizeAiPrincipleId } from './ai-rule-ids.js';
 import { compareFindingSeverity, isMajorPlus, legacySeverityFrom, severityRank, summarizeBySeverity } from './severity.js';
@@ -8,17 +9,19 @@ import { compareFindingSeverity, isMajorPlus, legacySeverityFrom, severityRank, 
 const KNOWN_SEVERITIES = new Set(['blocker', 'critical', 'major', 'warn', 'minor', 'trivial', 'cosmetic']);
 
 /** Emitted on AI batch manifests so runners and agents share one contract. */
+export const MARKETING_AI_PRINCIPLE_IDS = [
+  'AI.PREMIUM.ENTERPRISE_FEEL',
+  'AI.VISUAL.HIERARCHY',
+  'AI.CONTEXT.COGNITIVE_CLARITY',
+  'AI.VISUAL.PRODUCT_EXPLANATORY_VALUE',
+  'AI.CREDIBILITY.NO_OVERCLAIM',
+  'AI.CONTRACT.IMPLEMENTATION_USEFULNESS',
+];
+
 export const AI_REVIEW_CONTRACT = {
   schemaVersion: 1,
   principlesDocRelative: 'docs/design/ux-audit/ai-enabled-design-principles.md',
-  principleIds: [
-    'AI.PREMIUM.ENTERPRISE_FEEL',
-    'AI.VISUAL.HIERARCHY',
-    'AI.CONTEXT.COGNITIVE_CLARITY',
-    'AI.VISUAL.PRODUCT_EXPLANATORY_VALUE',
-    'AI.CREDIBILITY.NO_OVERCLAIM',
-    'AI.CONTRACT.IMPLEMENTATION_USEFULNESS',
-  ],
+  principleIds: MARKETING_AI_PRINCIPLE_IDS,
   requiredFindingMetadata: [
     'principleId',
     'severity',
@@ -31,6 +34,22 @@ export const AI_REVIEW_CONTRACT = {
     'sourceFilesLikelyAffected',
   ],
 };
+
+/**
+ * Studio app scope uses the closed enterprise-app pack AI ids (not marketing six).
+ * @param {string} [rulesScope] `app` | `marketing` — defaults to env FORGE_UX_RULES_SCOPE or marketing
+ */
+export function resolveAiReviewContract(rulesScope) {
+  const scope = String(rulesScope || process.env.FORGE_UX_RULES_SCOPE || 'marketing').trim().toLowerCase();
+  if (scope === 'app') {
+    return {
+      ...AI_REVIEW_CONTRACT,
+      principlesDocRelative: 'docs/design/ux-audit/enterprise-app-ux-rules.md',
+      principleIds: aiRuleIdsInPack(),
+    };
+  }
+  return AI_REVIEW_CONTRACT;
+}
 
 /** Default minimum confidence (0–1) for AI findings to affect quality gate / audit-data merge. */
 export const DEFAULT_AI_SCORE_CONFIDENCE_MIN = 0.65;
@@ -337,12 +356,15 @@ export function buildAiAuditBatches({
   };
 }
 
-async function loadGeneratedAiRuleData() {
+async function loadGeneratedAiRuleData(rulesScope) {
+  const contract = resolveAiReviewContract(rulesScope);
   try {
     const parsed = JSON.parse(await fs.readFile(GENERATED_REGISTRY_PATH, 'utf8'));
     const aiRules = Array.isArray(parsed?.aiRules) ? parsed.aiRules : [];
-    const principleIds = aiRules.map((r) => r?.id).filter(Boolean);
-    const promptRefs = aiRules
+    const allowed = new Set(contract.principleIds);
+    const filtered = aiRules.filter((r) => allowed.has(r?.id));
+    const principleIds = filtered.map((r) => r?.id).filter(Boolean);
+    const promptRefs = filtered
       .filter((r) => r?.promptPath)
       .map((r) => ({
         id: r.id,
@@ -352,8 +374,8 @@ async function loadGeneratedAiRuleData() {
       }));
     return {
       aiReviewContract: {
-        ...AI_REVIEW_CONTRACT,
-        principleIds: principleIds.length ? principleIds : AI_REVIEW_CONTRACT.principleIds,
+        ...contract,
+        principleIds: principleIds.length ? principleIds : contract.principleIds,
       },
       aiRulePrompts: promptRefs,
       registryFingerprint: parsed?.fingerprint || null,
@@ -361,7 +383,7 @@ async function loadGeneratedAiRuleData() {
     };
   } catch {
     return {
-      aiReviewContract: AI_REVIEW_CONTRACT,
+      aiReviewContract: contract,
       aiRulePrompts: [],
       registryFingerprint: null,
       registryPath: GENERATED_REGISTRY_PATH,
@@ -369,9 +391,16 @@ async function loadGeneratedAiRuleData() {
   }
 }
 
-export async function buildAiAuditBatchManifest({ auditData, repoRoot, designStandardPath, batchSize = 5, homepageFirst = true }) {
+export async function buildAiAuditBatchManifest({
+  auditData,
+  repoRoot,
+  designStandardPath,
+  batchSize = 5,
+  homepageFirst = true,
+  rulesScope,
+}) {
   const inventory = await inventoryRepo(repoRoot);
-  const generated = await loadGeneratedAiRuleData();
+  const generated = await loadGeneratedAiRuleData(rulesScope);
   const designTheme = auditData?.designTheme || null;
   return buildAiAuditBatches({
     auditData,

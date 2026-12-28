@@ -20,9 +20,20 @@ if ! command -v agent >/dev/null 2>&1; then
 fi
 
 ABS_PLAN="$(cd "$(dirname "$PLAN_PATH")" && pwd)/$(basename "$PLAN_PATH")"
-MODEL="${FORGE_STUDIO_UX_CURSOR_MODEL:-composer-2.5}"
+MODEL="${FORGE_STUDIO_UX_CURSOR_MODEL:-${AGENT_MODEL:-composer-2.5}}"
 SUGGESTION_RANK="${STUDIO_UX_SUGGESTION_RANK:-}"
 SUGGESTION_TOTAL="${STUDIO_UX_SUGGESTION_TOTAL:-}"
+APPROVAL_NOTE=""
+PHASE_NOTE=""
+if [[ -n "${CYCLE_DIR:-}" && -f "${CYCLE_DIR}/approval-manifest.json" ]]; then
+  APPROVAL_NOTE="
+Operator approved this suggestion via approval-manifest.json (interactive mode).
+Implement only the scoped change in the plan — ranks not listed in the manifest are out of scope."
+fi
+if [[ -n "${CYCLE_DIR:-}" && -f "${CYCLE_DIR}/prioritized-suggestions.json" && -n "$SUGGESTION_RANK" ]]; then
+  PHASE_NOTE="
+Implementation phase for this rank is in prioritized-suggestions.json — follow layout-before-controls ordering from the plan header."
+fi
 SCOPE_BLOCK=""
 if [[ -n "$SUGGESTION_RANK" && -n "$SUGGESTION_TOTAL" ]]; then
   SCOPE_BLOCK="## HARD SCOPE GATE (mandatory)
@@ -42,12 +53,14 @@ fi
 
 PROMPT="Repository root: $(pwd)
 
-${SCOPE_BLOCK}
+${SCOPE_BLOCK}${APPROVAL_NOTE}${PHASE_NOTE}
 
 Execute the Studio UX PDCA plan at:
 ${ABS_PLAN}
 
 Constraints:
+- Before editing: read \`${CYCLE_DIR}/wiki-context.md\` (functionality) and \`${CYCLE_DIR}/before.png\` (layout from studio)
+- Layout-phase suggestions change IA/tabs/shell first; control-phase suggestions adjust buttons/copy only
 - Prefer KS components in studio-ui/src/ks/ and vendored KS CSS
 - New primitives: forgesdlc-kitchensink first, then sync to consumer
 - Preserve dual-wiki behavior; no feature regression

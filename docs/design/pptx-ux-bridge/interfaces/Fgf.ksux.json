@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-governed-form-interface",
+    "title": "ForgeGovernedForm",
+    "sourcePptx": "forge-governed-form-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_governed_form",
+      "title": "ForgeGovernedForm",
+      "archetype": "governed-form",
+      "primaryJob": "Governed form shell for ENT.APP.04\u2014validate early, surface a linked error summary, and block double submit until the action completes.",
+      "entity": "forge-governed-form",
+      "states": [
+        "dirty",
+        "failure",
+        "invalid",
+        "partial-success",
+        "pristine",
+        "submitting",
+        "success",
+        "validating"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-governed-form-title",
+          "role": "screen-title",
+          "text": "ForgeGovernedForm",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-governed-form-summary",
+          "role": "summary",
+          "text": "Governed form shell for ENT.APP.04\u2014validate early, surface a linked error summary, and block double submit until the action completes.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

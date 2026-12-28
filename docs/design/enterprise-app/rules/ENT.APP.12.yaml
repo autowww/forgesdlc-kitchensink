@@ -1,0 +1,26 @@
+id: ENT.APP.12
+title: Explain domain vocabulary in place
+
+recommended_components:
+  - ForgeContextHelp
+  - callout
+  - badge
+  - ForgeKeyValueGrid
+
+recommended_composition:
+  - name: ForgeAdaptiveWorkspace
+    status: shipped
+    module: js/ks-adaptive-workspace.js
+    hash: Faw
+
+required_states:
+  - term-defined
+  - help-available
+  - glossary-linked
+  - acronym-expanded
+
+audit_rules:
+  - DET.APP.GLOSSARY_A11Y
+  - AI.APP.TERM_EXPLAINABILITY
+
+known_gaps: []

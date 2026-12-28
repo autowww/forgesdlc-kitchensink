@@ -1,0 +1,25 @@
+{
+  "rank": 1,
+  "id": "record-set-dtb-remount",
+  "implementation_phase": "layout",
+  "title": "Replace card gallery with sortable data table",
+  "axis": "job_budget",
+  "rule_id": "DET.APP.RECORD_SET_TABLE",
+  "severity": "major",
+  "expected_uplift": "high",
+  "uplift_rationale": "Twelve selectable cards plus Select all — scan/compare needs Dtb not tiles",
+  "suggested_ks_component": "Dtb",
+  "evidence": "Above-fold: card grid with checkboxes and Select all; no primary table",
+  "plan": [
+    "Goal: scan and bulk-act on record set in one surface",
+    "Rule: DET.APP.RECORD_SET_TABLE",
+    "KS: Dtb with Sab after row selection"
+  ],
+  "do": [
+    "Remount primary body as paginated Dtb with row checkboxes",
+    "Move bulk actions to Sab with selected count",
+    "Remove tile gallery as primary scan surface"
+  ],
+  "check": ["pytest -q"],
+  "adjust": ["Keep card detail in Foi inspector on row select — not a peer job"]
+}

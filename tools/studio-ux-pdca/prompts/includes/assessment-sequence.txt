@@ -1,0 +1,28 @@
+## Assessment sequence (mandatory — follow in order)
+
+Work in **three phases** before emitting `prioritized_suggestions`. Record phase reasoning in `functionality_summary` and per-suggestion `implementation_phase`.
+
+### Phase 1 — Understand functionality (wiki + product intent)
+
+- Read **Wiki context** below first. Map feature IDs to the **operator job** this route should support (not mechanism names).
+- State what success looks like for a human on this page (one sentence) in `functionality_summary.intended_job`.
+- Note dual-wiki / graph continuity expectations from the feature map (`functionality_summary.wiki_affordances[]`).
+- Do **not** score or suggest control tweaks until Phases 2–3.
+
+### Phase 2 — Layout / IA from studio screenshot + DOM
+
+- Use the **attached full-page screenshot** plus DOM description. Judge the **whole scroll**.
+- Identify **layout and information architecture** improvements first: primary job in first viewport, competing jobs, tab/mode structure (`Svc`), page identity, wiki/graph shell continuity (`Cap`, workflow links).
+- Rank **layout-phase** suggestions (`implementation_phase: "layout"`) before any control-density work.
+- Typical axes: `job_budget`, `page_identity`, structural `wiki_functionality` (remounts, evidence path blocks, cross-links — not button counts).
+- **Peer jobs:** table + ingest form both visible → layout **`DET.STUDIO.JOB_BUDGET`** + `Svc`/`Wlc` before control fixes.
+- **Honest progress:** 100% progress while empty/idle → layout **`Fao`** + `DET.APP.PROGRESS_BOUND_TO_JOB` before polish.
+- **Record sets:** card gallery + Select all → layout **`Dtb`/`Fqw`** + `DET.APP.RECORD_SET_TABLE`.
+
+### Phase 3 — Control-level UX (after layout)
+
+- Only after layout issues are addressed (or `job_budget` / `page_identity` ≥ 85 with no major layout finding), suggest **control-level** improvements: button group limits, primary CTA hierarchy, ghost vs primary, field labels, outcome copy.
+- Rank these **after** all layout-phase items (`implementation_phase: "controls"` or `"polish"`).
+- Typical axes: `control_density`, then `human_outcome` / copy polish.
+
+**Hard rule:** Do not rank `control_density` or `DET.BUTTON.GROUP.MAX` / `DET.APP.PRIMARY_CTA` suggestions **above** open `job_budget` or structural `wiki_functionality` major items. Demoting six equal mode chips to tabs is **layout** (`Svc`), not a standalone control-density rank-1 fix.

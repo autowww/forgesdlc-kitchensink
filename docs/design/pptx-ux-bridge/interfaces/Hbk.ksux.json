@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "layout-handbook-interface",
+    "title": "Handbook layout",
+    "sourcePptx": "layout-handbook-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "docs",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "layout_handbook",
+      "title": "Handbook layout",
+      "archetype": "docs-handbook",
+      "primaryJob": "Provides the handbook shell: fluid container, doc sidebar rail, optional off-canvas nav, and reading column for long-form documentation and museum-style docs pages.",
+      "entity": "layout-handbook",
+      "states": [
+        "**Default:** stable layout chrome and main content visible.",
+        "**Interactive:** expand/collapse, modal, or nav open states only where the page or chrome contract includes those behaviors\u2014preserve focus management documented under Accessibility.",
+        "**Loading / empty:** museum pages should still render landmarks if a section has no examples; consumer pages should print helpful empty copy (not blank silence).",
+        "**Reduced motion:** decorative motion (backgrounds, carousels) must degrade when users prefer reduced motion (`Ksj` / `Ksc` coordination)."
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.55,
+      "reviewRequired": true,
+      "elements": [
+        {
+          "id": "layout-handbook-title",
+          "role": "screen-title",
+          "text": "Handbook layout",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-handbook-summary",
+          "role": "summary",
+          "text": "Provides the handbook shell: fluid container, doc sidebar rail, optional off-canvas nav, and reading column for long-form documentation and museum-style docs pa",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-handbook-nav",
+          "role": "navigation",
+          "text": "Persistent navigation",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Hbk"
+          }
+        }
+      ]
+    }
+  ]
+}

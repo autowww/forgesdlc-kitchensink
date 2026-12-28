@@ -18,6 +18,8 @@ Sibling to the narrative **[Forge enterprise app UX standard](../forge-enterpris
 | [ENT.APP.08](rules/ENT.APP.08.yaml) | Contextual inspection and handoffs | `ForgeInspectionWorkspace` (`Fix`) |
 | [ENT.APP.09](rules/ENT.APP.09.yaml) | Accessibility as API | Component state matrices (see [a11y-state-matrices.md](a11y-state-matrices.md)) |
 | [ENT.APP.10](rules/ENT.APP.10.yaml) | Workflow measurement | `ForgeWorkflowMetrics` (`Fwm`) |
+| [ENT.APP.11](rules/ENT.APP.11.yaml) | Data trust (provenance, hydration, load state) | `ForgeAsyncOperation` (`Fao`), `ForgeJobCenter` (`Fjc`) |
+| [ENT.APP.12](rules/ENT.APP.12.yaml) | Explainability (domain vocabulary in place) | `ForgeAdaptiveWorkspace` (`Faw`) |
 | [ENT.APP.AI](rules/ENT.APP.AI.yaml) | Governed AI overlay | `ForgeAISuggestionReview` (`Fai`) |
 
 ## Schema

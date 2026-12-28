@@ -33,6 +33,7 @@ sys.path.insert(0, str(REPO_ROOT / "generator"))
 
 from components import e  # noqa: E402
 from layout_previews import write_layout_preview_pages  # noqa: E402
+from pptx_ux_decks import main as write_pptx_ux_decks  # noqa: E402
 from ux_audit_ecosystem import write_ux_audit_ecosystem_pages  # noqa: E402
 from ux_audit_rule_pages import (  # noqa: E402
     verify_ux_audit_rule_pages,
@@ -464,6 +465,8 @@ def main():
         "preview-product.html",
     ):
         print(f"  ✓ {name}")
+
+    write_pptx_ux_decks()
 
     print(f"[showcase] Done — {len(pages)} pages + layout previews written to {OUTPUT_DIR}/")
 

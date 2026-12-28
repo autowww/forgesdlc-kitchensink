@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgesdlc.com/schemas/ksux.schema.json",
+  "title": "KSUX PowerPoint-to-product semantic contract",
+  "type": "object",
+  "required": [
+    "version",
+    "deck",
+    "screens"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "deck": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "targets"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePptx": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "web",
+              "electron",
+              "mobile-web",
+              "native-mobile"
+            ]
+          }
+        },
+        "mode": {
+          "enum": [
+            "operator-app",
+            "marketing",
+            "docs",
+            "analytics",
+            "presentation",
+            "mixed"
+          ]
+        },
+        "themePack": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visualPack": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "PPTX mockup grammar: enterprise-san (default) or ecosystem-pack-v2"
+        },
+        "ksRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    }
+  },
+  "$defs": {
+    "bounds": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "componentHint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "hash"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "intent": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "requiresConfirmation": {
+          "type": "boolean"
+        },
+        "successState": {
+          "type": "string"
+        },
+        "recovery": {
+          "type": "string"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "role"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "sourceShapeId": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "sourceShapeName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "componentHint": {
+          "$ref": "#/$defs/componentHint"
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "dataBinding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chartKind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "altSummary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decorative": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "targetOverrides": {
+          "type": "object"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "archetype",
+        "primaryJob",
+        "states",
+        "elements"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slideIndex": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "slideId": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archetype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryJob": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "web",
+              "electron",
+              "mobile-web",
+              "native-mobile"
+            ]
+          }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "interactions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reviewRequired": {
+          "type": "boolean"
+        },
+        "narrativeOnly": {
+          "type": "boolean"
+        },
+        "targetOverrides": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

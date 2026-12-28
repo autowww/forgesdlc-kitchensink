@@ -10,6 +10,8 @@ from typing import Any
 
 MAX_SUGGESTIONS = int(os.environ.get("STUDIO_UX_MAX_SUGGESTIONS_PER_CYCLE", "5"))
 
+from suggestion_phases import classify_ux_lane, reorder_suggestions_layout_first
+
 SEVERITY_RANK = {"blocker": 0, "critical": 1, "major": 2, "warn": 3, "minor": 4}
 UPLIFT_RANK = {"high": 0, "medium": 1, "low": 2}
 
@@ -18,6 +20,29 @@ DEFAULT_CHECK = [
     "cd studio-ui && npx playwright test tests/api-smoke.spec.ts",
 ]
 WIKI_CHECK = "scripts/fm-studio-enterprise-pdca/check-dual-wiki-master.sh"
+DUAL_WIKI_GATE_CHECK = "scripts/fm-studio-enterprise-pdca/check-sw1-sw2-wiki.sh"
+DET_RERUN_CHECK = (
+    "Re-run DET for this job's rule_id "
+    "(tools/website-ux-auditor/auditor-tests/invoke-det-ruleset-harness.sh "
+    "--only-rule <RULE_ID> or Studio audit-pdca-page / ui-app-audit). "
+    "Do not re-run ChatGPT assess."
+)
+
+
+def _expand_playwright_check_paths(page_meta: dict[str, Any] | None) -> list[str]:
+    glob_pattern = str((page_meta or {}).get("playwright_test_glob") or "").strip()
+    if not glob_pattern:
+        return ["cd studio-ui && npx playwright test tests/api-smoke.spec.ts"]
+    return [f"Playwright (manifest glob): `{glob_pattern}`"]
+
+
+def check_items_for_page(page_meta: dict[str, Any] | None) -> list[str]:
+    items = ["pytest -q"]
+    items.extend(_expand_playwright_check_paths(page_meta))
+    if page_meta and page_meta.get("requires_dual_wiki_gate"):
+        items.append(DUAL_WIKI_GATE_CHECK)
+    items.append(DET_RERUN_CHECK)
+    return items
 
 
 def _slugify(value: str, *, max_len: int = 48) -> str:
@@ -66,12 +91,26 @@ def _render_pdca_markdown(
     rank: int,
     total: int,
     wiki_page: bool,
+    cycle_dir: Path | None = None,
+    page_meta: dict[str, Any] | None = None,
 ) -> str:
     """Render Plan/Do/Check/Adjust from structured fields (preferred over legacy markdown)."""
     title = suggestion.get("title") or f"Suggestion {rank}"
     rule = suggestion.get("rule_id") or "null"
     ks = suggestion.get("suggested_ks_component") or "null"
     evidence = suggestion.get("evidence") or suggestion.get("uplift_rationale") or ""
+    phase = classify_ux_lane(suggestion)
+
+    pre_read = ""
+    if cycle_dir is not None:
+        pre_read = (
+            "## Before you edit\n\n"
+            f"- Read `wiki-context.md` in this cycle dir — understand intended functionality (Phase 1).\n"
+            f"- Review `before.png` in this cycle dir — layout/IA context from studio (Phase 2).\n"
+            f"- This suggestion is **{phase}** phase"
+            + (" — layout/IA before control polish.\n" if phase == "layout" else ".\n")
+            + "- Do not bundle other ranked suggestions from the same assessment.\n\n"
+        )
 
     plan = _coerce_str_list(suggestion.get("plan"))
     if not plan:
@@ -94,8 +133,10 @@ def _render_pdca_markdown(
         if wiki_page:
             do_items.append("Preserve dual-wiki/graph behavior on wiki pages.")
 
-    check_items = _coerce_str_list(suggestion.get("check")) or list(DEFAULT_CHECK)
-    if wiki_page and WIKI_CHECK not in check_items:
+    check_items = _coerce_str_list(suggestion.get("check")) or check_items_for_page(page_meta)
+    if DET_RERUN_CHECK not in check_items:
+        check_items = [*check_items, DET_RERUN_CHECK]
+    if wiki_page and WIKI_CHECK not in check_items and DUAL_WIKI_GATE_CHECK not in check_items:
         check_items.append(WIKI_CHECK)
 
     adjust_items = _coerce_str_list(suggestion.get("adjust"))
@@ -108,7 +149,8 @@ def _render_pdca_markdown(
         return "\n".join(f"- {item}" for item in items)
 
     return (
-        f"# Studio UX PDCA — suggestion {rank} of {total}\n\n"
+        f"# Studio UX PDCA — suggestion {rank} of {total} ({phase})\n\n"
+        f"{pre_read}"
         f"## Scope\n\n"
         f"Implement **only** this ranked change: **{title}**.\n"
         f"Do not bundle other remounts from the assessment in this pass.\n\n"
@@ -213,17 +255,12 @@ def normalize_prioritized_suggestions(
                 "do": _coerce_str_list(item.get("do")),
                 "check": _coerce_str_list(item.get("check")),
                 "adjust": _coerce_str_list(item.get("adjust")),
+                "ux_lane": classify_ux_lane(item),
+                "implementation_phase": classify_ux_lane(item),
             }
         )
 
-    normalized.sort(
-        key=lambda s: (
-            int(s.get("rank") or 99),
-            UPLIFT_RANK.get(str(s.get("expected_uplift", "medium")).lower(), 2),
-        )
-    )
-    for i, s in enumerate(normalized, 1):
-        s["rank"] = i
+    normalized = reorder_suggestions_layout_first(normalized)
 
     if wiki_page and wiki_score < 85:
         has_wiki = any(s.get("axis") == "wiki_functionality" for s in normalized)
@@ -268,23 +305,34 @@ def emit_pdca_prompts(
     page_meta: dict[str, Any] | None = None,
     *,
     max_suggestions: int = MAX_SUGGESTIONS,
+    clear_existing: bool = True,
+    prompts_subdir: str = "pdca-prompts",
+    rank_offset: int = 0,
 ) -> dict[str, Any]:
     cycle_dir = Path(cycle_dir)
     wiki_page = _is_wiki_page(page_meta)
     suggestions = normalize_prioritized_suggestions(
         assessment, page_meta, max_suggestions=max_suggestions
     )
-    prompts_dir = cycle_dir / "pdca-prompts"
+    prompts_dir = cycle_dir / prompts_subdir
     prompts_dir.mkdir(parents=True, exist_ok=True)
-    for old in prompts_dir.glob("*.md"):
-        old.unlink()
+    if clear_existing:
+        for old in prompts_dir.glob("*.md"):
+            old.unlink()
+    else:
+        existing = sorted(prompts_dir.glob("*.md"))
+        if existing and rank_offset <= 0:
+            rank_offset = len(existing)
 
     paths: list[str] = []
-    total = len(suggestions)
+    total = len(suggestions) + rank_offset
     for s in suggestions:
-        rank = int(s["rank"])
+        rank = int(s["rank"]) + rank_offset
+        s["rank"] = rank
         fname = f"{rank:02d}-{_slugify(s['id'])}.md"
-        body = _render_pdca_markdown(s, rank=rank, total=total, wiki_page=wiki_page)
+        body = _render_pdca_markdown(
+            s, rank=rank, total=total, wiki_page=wiki_page, cycle_dir=cycle_dir, page_meta=page_meta
+        )
         header = (
             f"<!-- studio-ux-pdca: suggestion {rank}/{total} — implement this change only -->\n\n"
         )

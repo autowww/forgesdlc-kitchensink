@@ -1150,6 +1150,80 @@
       "emit_marker_in_showcase": true
     },
     {
+      "hash": "Uxi",
+      "name": "UX interface spokes",
+      "slug": "ux-interface",
+      "type": "page",
+      "category": "page",
+      "family": "showcase-pages",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "generator/pages/ux_interface.py"
+      ],
+      "source_symbols": [
+        "ux_interface"
+      ],
+      "root_selector": "main#main",
+      "contract": "docs/design/catalog/pages/Uxi-ux-interface.md",
+      "contract_path": "docs/design/catalog/pages/Uxi-ux-interface.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/ux-interface.html",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
+      "hash": "wKG",
+      "name": "PPTX UX bridge",
+      "slug": "pptx-ux-bridge",
+      "type": "page",
+      "category": null,
+      "family": "showcase-pages",
+      "status": "active",
+      "emits_html": null,
+      "source_paths": [
+        "generator/pages/pptx_ux_bridge.py"
+      ],
+      "source_symbols": [
+        "pptx_ux_bridge"
+      ],
+      "root_selector": "main#main",
+      "contract": "docs/design/catalog/pages/wKG-pptx-ux-bridge.md",
+      "contract_path": "docs/design/catalog/pages/wKG-pptx-ux-bridge.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/pptx-ux-bridge.html",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/wKG.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
       "hash": "Vsp",
       "name": "Preview split layout",
       "slug": "preview-split",
@@ -3623,7 +3697,10 @@
         "docs/design/forge-enterprise-ai-website-standard.md",
         "docs/design/lenses-studio-shell.md",
         "docs/design/wizard-flow-studio.md",
-        "docs/PAGE-LAYOUT-TAXONOMY.md"
+        "docs/PAGE-LAYOUT-TAXONOMY.md",
+        "docs/design/pptx-ux-bridge/README.md",
+        "docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md",
+        "docs/design/pptx-ux-bridge/02-ks-target-translation.md"
       ],
       "source_symbols": [],
       "root_selector": null,

@@ -1,6 +1,6 @@
 <!-- generated-by: design-rules-blender -->
 <!-- rule-id: AI.PY.HTML_AUTHORING_QUALITY -->
-<!-- rules-version: 0508ef13ef8485765d6f84fda8e2374320c8a426d3bd41ce54465e3fb42413e8 -->
+<!-- rules-version: 71b76f52199e480d578ef94e035066dc9624c0da7b37745ca88a83b7cc12fd27 -->
 # AI.PY.HTML_AUTHORING_QUALITY
 
 This AI rule is explicitly referenced in KS UX rule docs (matrix/taxonomy) and runs as a judgment overlay.

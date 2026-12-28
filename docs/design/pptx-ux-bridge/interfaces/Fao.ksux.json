@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-async-operation-interface",
+    "title": "ForgeAsyncOperation",
+    "sourcePptx": "forge-async-operation-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_async_operation",
+      "title": "ForgeAsyncOperation",
+      "archetype": "generic-screen",
+      "primaryJob": "Make system state, data freshness, and consequences visible (ENT.APP.03) for async pipelines\u2014idle, running, partial, success, and error with retry.",
+      "entity": "forge-async-operation",
+      "states": [
+        "error",
+        "idle",
+        "loading",
+        "partial-success",
+        "stale",
+        "success",
+        "waiting-external"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-async-operation-title",
+          "role": "screen-title",
+          "text": "ForgeAsyncOperation",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-async-operation-summary",
+          "role": "summary",
+          "text": "Make system state, data freshness, and consequences visible (ENT.APP.03) for async pipelines\u2014idle, running, partial, success, and error with retry.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

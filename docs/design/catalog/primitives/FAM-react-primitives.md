@@ -72,7 +72,9 @@ Each child hash uses **contract_status: family-covered** pointing to this file:
 
 ## Expected look
 
-Dark Forge studio chrome: readable sans-serif body, monospace accents where data literals appear, cyan/amber signals for state—not traffic-light carnival. Components align to a 4px baseline grid; shadows and borders stay subtle. Matches [forge-enterprise-ai-website-standard.md](../../../design/forge-enterprise-ai-website-standard.md).
+Dark Forge studio chrome is the default: readable sans-serif body, monospace accents where data literals appear, cyan/amber signals for state—not traffic-light carnival. Components align to a 4px baseline grid; shadows and borders stay subtle. Matches [forge-enterprise-ai-website-standard.md](../../../design/forge-enterprise-ai-website-standard.md).
+
+Light mode (`html[data-bs-theme="light"]`, `css/forge-light-theme.css`) maps `--le-*` to `--forge-surface` / `--forge-text` so `Fsb` banners, inspectors, stage bars, and tables stay dark-on-light. Do not leave charcoal `--le-bg-elevated` fallbacks when Forge light tokens are active.
 
 ## Anatomy
 

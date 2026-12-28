@@ -44,7 +44,7 @@ Custom events: `ks-<name>-change` with `{ detail }` on the root element.
 | Svc | segmented-control | `ks-segmented-control.js` | `createSegmentedControl` |
 | Swz | stepper-wizard | `ks-stepper-wizard.js` | `createStepperWizard` |
 | Ftb | filter-toolbar | `ks-filter-toolbar.js` | `createFilterToolbar` |
-| Dtb | data-table | `ks-data-table.js` | `createDataTable` |
+| Dtb | data-table | `ks-data-table.js` | `createDataTable` — sortable headers, optional header-row text/select filters, pagination |
 
 ## Python mount helpers
 

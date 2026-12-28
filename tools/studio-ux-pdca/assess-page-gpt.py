@@ -13,18 +13,32 @@ from pathlib import Path
 
 PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 PROMPT_FILE = PROMPT_DIR / "assess-studio-ux.txt"
+AI_RESIDUAL_PROMPT_FILE = PROMPT_DIR / "assess-studio-ux-ai-residual.txt"
 INCLUDES_DIR = PROMPT_DIR / "includes"
 LIB_DIR = Path(__file__).resolve().parent / "lib"
 DESCRIPTION_MAX_CHARS = int(os.environ.get("STUDIO_UX_DESCRIPTION_MAX_CHARS", "8000"))
 if str(LIB_DIR) not in sys.path:
     sys.path.insert(0, str(LIB_DIR))
-from load_ruleset import format_prompt_appendix, validate_findings  # noqa: E402
+from load_ruleset import format_prompt_appendix, validate_findings, rules_for_ux_lane  # noqa: E402
 from emit_pdca_prompts import emit_pdca_prompts, MAX_SUGGESTIONS  # noqa: E402
 from validate_suggestions import validate_suggestions  # noqa: E402
+from lane_assessment import (  # noqa: E402
+    filter_assessment_for_lane,
+    lane_budget,
+    lane_open_suggestion_cap,
+    should_skip_lane,
+)
+from suggestion_phases import VALID_UX_LANES, classify_ux_lane  # noqa: E402
 
 
 def _load_text(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def _is_issuer_hub_route(page: dict) -> bool:
+    path = str(page.get("path") or "")
+    url = str(page.get("url") or "")
+    return "/companies/" in path or "/companies/" in url
 
 
 def _mock_assessment(cycle_dir: Path) -> dict:
@@ -33,7 +47,9 @@ def _mock_assessment(cycle_dir: Path) -> dict:
     page_json = cycle_dir / "page.json"
     if page_json.exists():
         page = json.loads(page_json.read_text(encoding="utf-8"))
-    title_mismatch = (page.get("h1") or "").lower() != (page.get("active_rail_label") or "").lower()
+    h1 = (page.get("h1") or "").lower()
+    rail = (page.get("active_rail_label") or "").lower()
+    title_mismatch = h1 != rail and h1 and rail and not _is_issuer_hub_route(page)
     h2 = int(page.get("h2_count") or 0)
     base = 45 if title_mismatch or h2 > 4 else 58
     return {
@@ -129,7 +145,52 @@ def _load_page_include(page_type: str) -> str:
     return ""
 
 
-def _build_prompt(cycle_dir: Path) -> str:
+def _det_context_block(cycle_dir: Path) -> str:
+    parts: list[str] = []
+    for name in ("det-assessment.json", "scores.json"):
+        path = cycle_dir / name
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if name == "scores.json":
+            findings = data.get("deterministic_findings") or []
+            parts.append(
+                "## Local DET scanner (already run — do not re-suggest these)\n\n"
+                f"deterministic_ok: {data.get('deterministic_ok')}\n\n"
+                f"```json\n{json.dumps(findings, indent=2)[:12000]}\n```"
+            )
+        else:
+            parts.append(
+                "## DET remediation batch (already planned or applied)\n\n"
+                f"```json\n{json.dumps(data.get('prioritized_suggestions') or [], indent=2)[:8000]}\n```"
+            )
+        break
+    return "\n\n".join(parts) if parts else "(no DET context on disk)"
+
+
+def _filter_ai_lane(assessment: dict) -> dict:
+    """Keep AI-lane findings and suggestions only."""
+    out = dict(assessment)
+    findings = []
+    for f in out.get("findings") or []:
+        if not isinstance(f, dict):
+            continue
+        rid = str(f.get("rule_id") or f.get("ruleId") or "")
+        if rid.startswith("AI."):
+            findings.append(f)
+    out["findings"] = findings
+    suggestions = []
+    for s in out.get("prioritized_suggestions") or []:
+        if not isinstance(s, dict):
+            continue
+        rid = str(s.get("rule_id") or "")
+        if rid.startswith("AI."):
+            suggestions.append(s)
+    out["prioritized_suggestions"] = suggestions
+    return out
+
+
+def _build_prompt(cycle_dir: Path, *, ai_only: bool = False, ux_lane: str | None = None) -> str:
     description = _truncate_text(_load_text(cycle_dir / "description.md"))
     wiki = _load_text(cycle_dir / "wiki-context.md")
     prior = ""
@@ -145,23 +206,61 @@ def _build_prompt(cycle_dir: Path) -> str:
     )
     page_type = "wiki_graph" if is_wiki_page else "studio_ops"
     ks_base = os.environ.get("KS_PUBLIC_BASE", "https://ks.forgesdlc.com").rstrip("/")
-    template = PROMPT_FILE.read_text(encoding="utf-8")
-    page_include = _load_page_include(page_type)
+    prompt_path = AI_RESIDUAL_PROMPT_FILE if ai_only else PROMPT_FILE
+    template = prompt_path.read_text(encoding="utf-8")
+    page_include = "" if ai_only else _load_page_include(page_type)
+    sequence_include = "" if ai_only else _load_text(INCLUDES_DIR / "assessment-sequence.txt")
     screenshot = cycle_dir / "before.png"
     shot_note = (
         "A full-length screenshot of the scrollable main pane is ATTACHED to this message. "
+        "Use it for **Phase 2 (layout / IA)** after reading wiki context. "
         "Judge the entire scroll, including below-the-fold sections."
         if screenshot.exists()
-        else "(screenshot missing — judge from DOM description only)"
+        else "(screenshot missing — Phase 2 must rely on DOM description only)"
     )
+    det_block = _det_context_block(cycle_dir) if ai_only else ""
+    appendix = format_prompt_appendix(ks_base, ux_lane=ux_lane)
+    lane_include = ""
+    if ux_lane and not ai_only:
+        lane_path = INCLUDES_DIR / f"lane-{ux_lane}.txt"
+        if lane_path.exists():
+            lane_include = lane_path.read_text(encoding="utf-8")
+    scenario_block = ""
+    scenario_path = cycle_dir / "scenario-sequence.json"
+    if scenario_path.exists() and ux_lane == "flow":
+        scenario_block = (
+            "## Scenario sequence (flow lane)\n\n"
+            f"```json\n{scenario_path.read_text(encoding='utf-8')[:12000]}\n```\n\n"
+        )
+    if ai_only:
+        appendix_lines = [
+            line
+            for line in appendix.splitlines()
+            if "AI." in line or "KS remediation" in line or "Rule ID" in line or line.startswith("| `AI.")
+            or line.startswith("|---")
+            or line.startswith("## Enterprise")
+        ]
+        appendix = "\n".join(appendix_lines)
+    body = (
+        f"{template}\n\n---\n\n{appendix}\n\n"
+    )
+    if ai_only:
+        body += f"## DET context (read-only)\n\n{det_block}\n\n"
+    else:
+        body += (
+            f"## Assessment sequence\n\n{sequence_include}\n\n"
+            f"{lane_include}\n\n"
+            f"{scenario_block}"
+            f"## Page type\n\n`{page_type}` — slug={page_meta.get('slug', '?')}, "
+            f"title={page_meta.get('title', '?')}, path={page_meta.get('path', '?')}\n\n"
+            f"{page_include}\n\n"
+        )
     return (
-        f"{template}\n\n---\n\n{format_prompt_appendix(ks_base)}\n\n"
-        f"## Page type\n\n`{page_type}` — slug={page_meta.get('slug', '?')}, "
-        f"title={page_meta.get('title', '?')}, path={page_meta.get('path', '?')}\n\n"
-        f"{page_include}\n\n"
-        f"## Screenshot\n\n{shot_note}\n\n"
-        f"## Page description\n\n{description}\n\n"
-        f"## Wiki context\n\n{wiki}\n\n## Prior scores\n\n{prior or '(none)'}\n"
+        f"{body}"
+        f"## Wiki context (Phase 1 — read first)\n\n{wiki or '(none — infer job from route title only)'}\n\n"
+        f"## Screenshot (Phase 2 — layout / IA)\n\n{shot_note}\n\n"
+        f"## Page description / DOM (confirm structure)\n\n{description}\n\n"
+        f"## Prior scores\n\n{prior or '(none)'}\n"
     )
 
 
@@ -299,7 +398,71 @@ def _attach_screenshot(page, screenshot: Path) -> bool:
     return False
 
 
-def assess_with_chatgpt(cycle_dir: Path, project: str) -> dict:
+def _normalize_ai_findings(assessment: dict, page_meta: dict) -> list[dict]:
+    """Extract AI-lane findings for platinum scorer (gpt-ai-findings.json)."""
+    out: list[dict] = []
+    url = str(page_meta.get("url") or "")
+    for f in assessment.get("findings") or []:
+        if not isinstance(f, dict):
+            continue
+        rule_id = str(f.get("rule_id") or f.get("ruleId") or "")
+        lane = str(f.get("lane") or "").lower()
+        if lane == "deterministic" or rule_id.startswith("DET."):
+            continue
+        principle = str(f.get("principleId") or f.get("principle_id") or rule_id or "AI.PREMIUM.ENTERPRISE_FEEL")
+        coverage = str(f.get("deterministicCoverage") or f.get("deterministic_coverage") or "none").lower()
+        if coverage == "covered":
+            continue
+        out.append(
+            {
+                "principleId": principle,
+                "severity": f.get("severity") or "minor",
+                "title": f.get("evidence") or f.get("title") or "",
+                "evidence": f.get("evidence") or "",
+                "guardrail": f.get("axis") or f.get("guardrail") or "ai-judgment",
+                "confidence": float(f.get("confidence") or 0.75),
+                "deterministicCoverage": coverage or "none",
+                "candidateDeterministicRule": f.get("candidateDeterministicRule")
+                or f.get("candidate_deterministic_rule")
+                or "",
+                "url": f.get("url") or url,
+                "lane": "ai",
+            }
+        )
+    return out
+
+
+def _finalize_assessment_for_platinum(assessment: dict, page_meta: dict, cycle_dir: Path) -> dict:
+    """Strip authoritative GPT scores; persist AI lane separately."""
+    legacy_scores = assessment.pop("scores", None)
+    if legacy_scores:
+        assessment["_legacy_gpt_scores"] = legacy_scores
+    ai_findings = _normalize_ai_findings(assessment, page_meta)
+    ai_path = cycle_dir / "gpt-ai-findings.json"
+    ai_path.write_text(
+        json.dumps(
+            {
+                "schemaVersion": 1,
+                "source": assessment.get("_source", "unknown"),
+                "findings": ai_findings,
+                "legacyGptOverall": (legacy_scores or {}).get("overall"),
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assessment["platinum_scoring"] = True
+    return assessment
+
+
+def assess_with_chatgpt(
+    cycle_dir: Path,
+    project: str,
+    *,
+    ai_only: bool = False,
+    ux_lane: str | None = None,
+) -> dict:
     from playwright.sync_api import sync_playwright
 
     from forge_lcdl.playwright.connectors.chatgpt import (
@@ -310,7 +473,7 @@ def assess_with_chatgpt(cycle_dir: Path, project: str) -> dict:
     )
     from forge_lcdl.result import Err
 
-    prompt = _build_prompt(cycle_dir)
+    prompt = _build_prompt(cycle_dir, ai_only=ai_only, ux_lane=ux_lane)
     cdp_url = os.environ.get("CDP_URL", default_cdp_url())
     timeout_sec = int(os.environ.get("CHATGPT_TIMEOUT_SEC", "420"))
     screenshot = cycle_dir / "before.png"
@@ -375,19 +538,68 @@ def main() -> int:
         default=os.environ.get("FM_STUDIO_UX_CHATGPT_PROJECT", "Forge Market"),
     )
     ap.add_argument("--mock", action="store_true", help="Explicit mock only (never used on CDP failure)")
+    ap.add_argument(
+        "--ai-only",
+        action="store_true",
+        help="Residual AI assessment after local DET scan/remediation",
+    )
+    ap.add_argument(
+        "--ux-lane",
+        choices=sorted(VALID_UX_LANES),
+        default=os.environ.get("STUDIO_UX_UX_LANE") or None,
+        help="Scoped UX lane assessment (layout|flow|component|polish)",
+    )
     args = ap.parse_args()
     cycle_dir = args.cycle_dir.resolve()
     cycle_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.ux_lane and should_skip_lane(cycle_dir, args.ux_lane):
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "ux_lane": args.ux_lane,
+                    "reason": "no open findings for lane",
+                }
+            )
+        )
+        return 0
 
     if args.mock or os.environ.get("SKIP_GPT_ASSESSMENT") == "1":
         assessment = _mock_assessment(cycle_dir)
         print("[assess-page-gpt] using explicit mock assessment", file=sys.stderr)
     else:
-        print(
-            f"[assess-page-gpt] live ChatGPT via CDP project={args.project!r}",
-            file=sys.stderr,
-        )
-        assessment = assess_with_chatgpt(cycle_dir, args.project)
+        seed_root = os.environ.get("FM_STUDIO_UX_ASSESSMENT_SEED_ROOT", "").strip()
+        seeded = False
+        if seed_root:
+            page_meta_pre: dict = {}
+            page_json_pre = cycle_dir / "page.json"
+            if page_json_pre.exists():
+                page_meta_pre = json.loads(page_json_pre.read_text(encoding="utf-8"))
+            slug = str(page_meta_pre.get("slug") or cycle_dir.parent.name)
+            seed_path = Path(seed_root) / "pages" / slug / "iter-001" / "assessment.json"
+            if seed_path.is_file():
+                assessment = json.loads(seed_path.read_text(encoding="utf-8"))
+                assessment["_source"] = f"seed:{assessment.get('_source', 'archive')}"
+                assessment["_seed_path"] = str(seed_path)
+                assessment.pop("_mock", None)
+                print(f"[assess-page-gpt] seeded from {seed_path}", file=sys.stderr)
+                seeded = True
+        if not seeded:
+            print(
+                f"[assess-page-gpt] live ChatGPT via CDP project={args.project!r} ai_only={args.ai_only}",
+                file=sys.stderr,
+            )
+            assessment = assess_with_chatgpt(
+                cycle_dir,
+                args.project,
+                ai_only=args.ai_only,
+                ux_lane=args.ux_lane,
+            )
+            if args.ai_only:
+                assessment = _filter_ai_lane(assessment)
+                assessment["_source"] = "chatgpt-ai-residual"
 
     assessment_path = cycle_dir / "assessment.json"
     page_meta = {}
@@ -395,15 +607,92 @@ def main() -> int:
     if page_json.exists():
         page_meta = json.loads(page_json.read_text(encoding="utf-8"))
 
+    prior_titles: list[str] = []
+    prior_iter = cycle_dir.parent / f"iter-{max(int(cycle_dir.name.split('-')[-1]) - 1, 1):03d}"
+    if prior_iter.is_dir() and prior_iter != cycle_dir:
+        prior_sugg = prior_iter / "prioritized-suggestions.json"
+        if prior_sugg.is_file():
+            prior_data = json.loads(prior_sugg.read_text(encoding="utf-8"))
+            for item in prior_data.get("suggestions") or []:
+                if isinstance(item, dict) and item.get("title"):
+                    prior_titles.append(str(item["title"]))
+        prior_assess = prior_iter / "assessment.json"
+        if prior_assess.is_file():
+            prior_assessment = json.loads(prior_assess.read_text(encoding="utf-8"))
+            assessment["prior_scores"] = prior_assessment.get("scores") or {}
+
+    max_suggestions = lane_budget(args.ux_lane) if args.ux_lane else MAX_SUGGESTIONS
     validation = validate_suggestions(
-        assessment, page_meta, max_suggestions=MAX_SUGGESTIONS
+        assessment,
+        page_meta,
+        max_suggestions=max_suggestions,
+        prior_suggestion_titles=prior_titles or None,
     )
     if validation["warnings"]:
         assessment["_suggestion_warnings"] = validation["warnings"]
     if validation["suggestions"]:
         assessment["prioritized_suggestions"] = validation["suggestions"]
+    if args.ux_lane:
+        assessment["_ux_lane"] = args.ux_lane
+        if not lane_open_suggestion_cap(assessment, args.ux_lane):
+            assessment["prioritized_suggestions"] = []
+            assessment.setdefault("_suggestion_warnings", []).append(
+                f"lane {args.ux_lane} stop: no open findings for this lane"
+            )
+        lane_dir = cycle_dir / "lanes" / args.ux_lane
+        lane_dir.mkdir(parents=True, exist_ok=True)
+        (lane_dir / "assessment.json").write_text(
+            json.dumps(assessment, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        merged = {}
+        if (cycle_dir / "assessment.json").is_file():
+            merged = json.loads((cycle_dir / "assessment.json").read_text(encoding="utf-8"))
+        merged_findings = list(merged.get("findings") or [])
+        merged_suggestions = list(merged.get("prioritized_suggestions") or [])
+        seen_f = {(f.get("rule_id"), f.get("evidence")) for f in merged_findings if isinstance(f, dict)}
+        for f in assessment.get("findings") or []:
+            if not isinstance(f, dict):
+                continue
+            key = (f.get("rule_id"), f.get("evidence"))
+            if key not in seen_f:
+                merged_findings.append(f)
+                seen_f.add(key)
+        seen_s = {s.get("id") or s.get("title") for s in merged_suggestions if isinstance(s, dict)}
+        for s in assessment.get("prioritized_suggestions") or []:
+            if not isinstance(s, dict):
+                continue
+            key = s.get("id") or s.get("title")
+            if key not in seen_s:
+                merged_suggestions.append(s)
+                seen_s.add(key)
+        merged["findings"] = merged_findings
+        merged["prioritized_suggestions"] = merged_suggestions
+        merged["_lanes_assessed"] = sorted(
+            set(merged.get("_lanes_assessed") or []) | {args.ux_lane}
+        )
+        assessment = merged
 
-    emit_info = emit_pdca_prompts(assessment, cycle_dir, page_meta)
+    platinum_on = os.environ.get("FM_STUDIO_UX_PLATINUM_SCORE", "1") != "0"
+    if platinum_on:
+        assessment = _finalize_assessment_for_platinum(assessment, page_meta, cycle_dir)
+
+    emit_info = emit_pdca_prompts(
+        assessment,
+        cycle_dir,
+        page_meta,
+        clear_existing=not args.ai_only,
+        prompts_subdir="pdca-prompts-ai" if args.ai_only else "pdca-prompts",
+        rank_offset=0,
+    )
+    if args.ai_only:
+        ai_path = cycle_dir / "ai-assessment.json"
+        ai_path.write_text(json.dumps(assessment, indent=2) + "\n", encoding="utf-8")
+    if assessment.get("functionality_summary"):
+        (cycle_dir / "functionality-summary.json").write_text(
+            json.dumps(assessment["functionality_summary"], indent=2) + "\n",
+            encoding="utf-8",
+        )
     assessment_path.write_text(json.dumps(assessment, indent=2) + "\n", encoding="utf-8")
     pdca_path = cycle_dir / "pdca-prompt.md"
     summary = assessment.get("changes_summary", "")

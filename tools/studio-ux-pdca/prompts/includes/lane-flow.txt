@@ -1,0 +1,16 @@
+## UX lane: flow
+
+Assess **operator workflow continuity** using the attached scenario sequence when present (`scenario-sequence.json` + per-step screenshots).
+
+Focus:
+- Selection → action → receipt paths (`AI.APP.WORKFLOW_CONTINUITY`, `DET.APP.BULK_ACTION_SCOPE`, `Sab`)
+- Work-state persistence and deep links (`DET.APP.WORK_STATE_PERSISTENCE`, `DET.APP.ROUTE_DEEPLINK_STATE`)
+- Honest progress and async jobs (`DET.APP.PROGRESS_BOUND_TO_JOB`, `Fao`, `AI.APP.HONEST_PROGRESS`)
+- Toast lifecycle and error recovery (`DET.APP.TOAST_LIFECYCLE`, `DET.APP.ERROR_BOUNDARY_RECOVERY`)
+- Data freshness and staleness signals (`DET.APP.DATA_REFRESH_STALENESS`)
+
+Use **all captured steps** when a multi-step scenario is attached. Cite `step_index` / `step_label` in evidence.
+
+Do **not** emit layout remounts or button-count fixes unless they block a flow step.
+
+Emit at most **3** `prioritized_suggestions` for this lane only. Set `ux_lane: "flow"` on every suggestion.

@@ -1,0 +1,14 @@
+## UX lane: polish
+
+Assess **copy, tone, and minor hierarchy** on the final captured state.
+
+Focus:
+- Outcome-led lead copy (`DET.STUDIO.MECHANISM_LEAD`)
+- Useful empty states (`AI.EMPTY_STATE.USEFULNESS`, `Fsb`)
+- Dashboard actionability (`AI.DASHBOARD.ACTIONABILITY_PRIORITY`)
+- Enterprise feel (`AI.PREMIUM.ENTERPRISE_FEEL`)
+- Chart/question fit (`AI.APP.VIZ_QUESTION_FIT`)
+
+Only emit polish when layout and component lanes have no open major items, or when the issue is clearly copy-only.
+
+Emit at most **2** `prioritized_suggestions` for this lane only. Set `ux_lane: "polish"` on every suggestion.

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-record-workspace-interface",
+    "title": "ForgeRecordWorkspace",
+    "sourcePptx": "forge-record-workspace-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_record_workspace",
+      "title": "ForgeRecordWorkspace",
+      "archetype": "record-workspace",
+      "primaryJob": "Design the complete job, not an isolated screen (ENT.APP.01)\u2014one workspace for record identity, workflow position, history, primary work, and side inspection.",
+      "entity": "forge-record-workspace",
+      "states": [
+        "default",
+        "error",
+        "loading",
+        "permission-denied",
+        "stale"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-record-workspace-title",
+          "role": "screen-title",
+          "text": "ForgeRecordWorkspace",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-record-workspace-summary",
+          "role": "summary",
+          "text": "Design the complete job, not an isolated screen (ENT.APP.01)\u2014one workspace for record identity, workflow position, history, primary work, and side inspection.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

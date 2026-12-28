@@ -1,0 +1,46 @@
+{
+  "schema": "ks.interface/1",
+  "product": { "id": "example", "title": "Example", "repo": "example" },
+  "revision": "as-is",
+  "spokes": ["web", "desktop", "mobile"],
+  "theme": {
+    "modes": ["light", "dark"],
+    "colors": {
+      "light": {
+        "bg": "#6b7280",
+        "surface": "#9ca3af",
+        "text": "#d1d5db",
+        "muted": "#e5e7eb",
+        "accent": "#9ca3af",
+        "border": "#6b7280"
+      },
+      "dark": {
+        "bg": "#6b7280",
+        "surface": "#4b5563",
+        "text": "#9ca3af",
+        "muted": "#d1d5db",
+        "accent": "#9ca3af",
+        "border": "#4b5563"
+      }
+    }
+  },
+  "shell": {
+    "rail": [{ "id": "home", "label": "Home", "route": "/" }],
+    "gear": []
+  },
+  "screens": [
+    {
+      "id": "home",
+      "title": "Home",
+      "archetype": "launcher",
+      "primaryJob": "Open the only screen.",
+      "states": ["default"],
+      "elements": [{ "id": "home-title", "role": "screen-title", "text": "Home" }],
+      "route": "/",
+      "tier": "essential",
+      "rail": "home",
+      "page": "pages/HomePage.tsx",
+      "components": []
+    }
+  ]
+}
