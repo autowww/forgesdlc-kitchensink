@@ -1,0 +1,27 @@
+---
+description: Parse PPTX UX intent into a governed KSUX semantic model with states, actions, permissions, responsiveness, and traceability.
+globs: "**/*.{pptx,ksux.json},**/*.ksux-plan.json,docs/design/pptx-ux-bridge/**"
+alwaysApply: false
+---
+# PPTX and KSUX semantic intake
+
+For each implementation-bearing slide or screen, capture:
+
+- stable `screenId`, title, archetype, and one primary user job;
+- entities and data scope, including freshness or provenance when relevant;
+- action IDs, visible labels, consequences, guardrails, and recovery;
+- permissions and disabled/read-only reasons;
+- required states: default plus applicable loading, empty, error, stale, permission-denied, success, and interrupted/recovery states;
+- responsive invariants and target-specific transformation hints;
+- source slide number, source shape name/ID, and confidence.
+
+Never infer application behavior solely from position, color, or a screenshot. Mark uncertain decisions for review rather than inventing hidden workflow semantics.
+
+Use:
+
+```bash
+node tools/pptx-ux-bridge/harness/bin/ksux.mjs inspect <deck.pptx> --out <deck.ksux.json>
+node tools/pptx-ux-bridge/harness/bin/ksux.mjs validate <deck.ksux.json>
+```
+
+Detailed contract: `docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md`.

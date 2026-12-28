@@ -1,0 +1,29 @@
+---
+description: Adapt a KSUX screen correctly for responsive Web, Electron Studio, mobile web, and native mobile.
+globs: "**/*.{pptx,ksux.json},**/*.ksux-plan.json,**/*.{tsx,ts,jsx,js,css,html,swift,kt,kts},docs/design/pptx-ux-bridge/**"
+alwaysApply: false
+---
+# Target-specific adaptation
+
+## Web
+
+Reuse compatible KS layouts, compositions, CSS, JavaScript factories, and React primitives. Preserve semantic landmarks, keyboard behavior, responsive collapse, and bounded scroll regions.
+
+## Electron
+
+Reuse KS tokens and components inside the renderer. Keep BrowserWindow configuration, custom window chrome, drag/no-drag regions, preload/context bridge, IPC, routing shell, and platform behavior in the consumer application. Do not expose Node APIs to the renderer.
+
+## Mobile web
+
+Transform rather than shrink:
+
+- persistent desktop navigation → offcanvas, compact top bar, or route-based navigation;
+- wide workbench table → prioritized compact table, list-detail route, or card/list representation;
+- desktop inspector split pane → sheet, drawer, or detail route;
+- dense filters → filter sheet or staged filter flow;
+- action row → safe-area-aware sticky action region;
+- hover-only affordance → visible tap equivalent.
+
+## Native mobile
+
+Preserve KSUX semantics, state matrix, design references, and audit expectations, then record native substitutions. Do not claim direct reuse of DOM, CSS, React web, or Electron components in SwiftUI or Compose.

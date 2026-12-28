@@ -1,0 +1,26 @@
+---
+description: Implement the next Studio UX DET+AI PDCA leaf from docs/prompts/studio-ux-det-ai-pdca/ using Composer 2.5 only.
+alwaysApply: false
+---
+
+# Studio UX DET+AI rules — PDCA leaf runner
+
+Use when implementing the AI/DET rules uplift campaign or running a specific leaf (`A00` … `E04`).
+
+## Rules
+
+- Model: **composer-2.5** only (not `-fast`).
+- Implement **one** leaf from `docs/prompts/studio-ux-det-ai-pdca/` per turn.
+- Follow Plan → Do → Check → Adjust in that leaf file.
+- Do not bundle later leaves; do not edit consumer `studio-ui` unless a leaf explicitly allows it.
+- Do not call `analyze-website-ux.mjs` from `score-website-ux.mjs` or the reverse.
+- No Fleet-named auditor profile; no new KS hashes.
+
+## Order
+
+Read `docs/prompts/studio-ux-det-ai-pdca/ORDER.txt` top to bottom. Run the first leaf whose **Check** is not yet green.
+
+## After Check passes
+
+- Run applicable tests named in the leaf Check block.
+- Commit on `feature/studio-ux-det-ai-rules` when the leaf requires it.

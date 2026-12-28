@@ -1,0 +1,26 @@
+---
+description: Implement and verify PPTX-derived UX with traceability, target audits, accessibility, and repository tests.
+globs: "**/*.{pptx,ksux.json},**/*.ksux-plan.json,**/*.audit.txt,**/traceability.md,docs/design/pptx-ux-bridge/**"
+alwaysApply: false
+---
+# Implementation and verification
+
+Before editing code, read the generated target plan and identify the selected composition, shell, primitives, adaptations, unresolved decisions, and required states.
+
+Implementation requirements:
+
+- one primary job and at most one dominant primary CTA per workspace view;
+- explicit default/loading/empty/error/stale/permission/success/recovery handling where applicable;
+- accessible names, focus order, keyboard interaction, reduced motion, and non-color-only status cues;
+- visible action consequences, confirmation/impact preview for risky operations, and inexpensive recovery where safe;
+- target-appropriate responsiveness rather than coordinate preservation;
+- no invented customer proof, certifications, data, or product behavior.
+
+Verification sequence:
+
+1. `ksux validate` semantic model;
+2. `ksux plan` with current registry;
+3. `ksux audit` every requested target plan;
+4. repository build and tests;
+5. applicable KS UX/a11y audit and interaction tests;
+6. `traceability.md` with source → semantic role → KS choice → adaptation → code → evidence.
