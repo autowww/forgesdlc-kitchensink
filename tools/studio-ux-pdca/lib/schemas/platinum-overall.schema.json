@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "forge.studio_ux_platinum_score.v1",
+  "title": "Studio UX platinum score",
+  "type": "object",
+  "required": ["schema", "overall", "scoreBand", "coverage"],
+  "properties": {
+    "schema": { "const": "forge.studio_ux_platinum_score.v1" },
+    "phase": { "enum": ["before", "after"] },
+    "overall": { "type": "number", "minimum": 1, "maximum": 100 },
+    "scoreBand": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "dimensions": { "type": "object" },
+    "pdcaAxes": { "type": "object" },
+    "topDamageContributors": { "type": "array" },
+    "coverage": {
+      "type": "object",
+      "required": ["perfectScoreEligible"],
+      "properties": {
+        "perfectScoreEligible": { "type": "boolean" },
+        "effectiveFindingCount": { "type": "number" }
+      }
+    },
+    "legacyGptOverall": { "type": ["number", "null"] },
+    "profile": { "type": "object" }
+  }
+}

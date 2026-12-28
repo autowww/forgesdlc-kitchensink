@@ -8,6 +8,7 @@ import asyncio
 import json
 import mimetypes
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -16,13 +17,22 @@ _LIB = Path(__file__).resolve().parent / "lib"
 if str(_LIB) not in sys.path:
     sys.path.insert(0, str(_LIB))
 
+from matrix_compare_image import (  # noqa: E402
+    after_shot_path,
+    before_shot_path,
+    build_compare_image,
+    compare_highlights_enabled,
+    compare_image_label,
+    compare_output_path,
+    estimate_eta_seconds,
+)
 from matrix_messages import (  # noqa: E402
     build_campaign_message,
-    build_complete_message,
-    build_progress_message,
-    build_start_message,
+    build_live_status_message,
     image_label,
+    load_implement_essence,
     matrix_message_content,
+    matrix_replace_content,
     short_cycle_ref,
 )
 
@@ -49,6 +59,8 @@ def _matrix_config() -> tuple[str, str, str, str, str]:
     room = (
         os.environ.get("FM_STUDIO_UX_MATRIX_ROOM_ID")
         or os.environ.get("MATRIX_STUDIO_UX_ROOM")
+        or os.environ.get("MATRIX_STUDIO_UX_ROOM_ID")
+        or "!XpWhlVkoxnjDQHvYlX:matrix.forgedc.net"
         or os.environ.get("MATRIX_CURSOR_ROOM")
         or os.environ.get("MATRIX_OPS_ROOM")
         or "#studio-ux:matrix.forgedc.net"
@@ -70,7 +82,7 @@ def _campaign_thread_path(cycle_dir: Path) -> Path:
     return cycle_dir / THREAD_FILE
 
 
-def _load_thread_event(cycle_dir: Path) -> str:
+def _load_thread_data(cycle_dir: Path) -> dict[str, Any]:
     for path in (_thread_path(cycle_dir), _campaign_thread_path(cycle_dir)):
         if not path.exists():
             continue
@@ -78,19 +90,30 @@ def _load_thread_event(cycle_dir: Path) -> str:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        event_id = data.get("event_id") or data.get("root_event_id")
-        if event_id:
-            return str(event_id)
-    return ""
+        if isinstance(data, dict):
+            return data
+    return {}
 
 
-def _save_thread_event(cycle_dir: Path, event_id: str, *, also_campaign: bool = False) -> None:
-    payload = {"event_id": event_id, "ref": short_cycle_ref(cycle_dir)}
+def _load_thread_event(cycle_dir: Path) -> str:
+    data = _load_thread_data(cycle_dir)
+    event_id = data.get("event_id") or data.get("root_event_id")
+    return str(event_id) if event_id else ""
+
+
+def _save_thread_data(cycle_dir: Path, data: dict[str, Any], *, also_campaign: bool = False) -> None:
+    payload = {**data, "ref": short_cycle_ref(cycle_dir)}
     _thread_path(cycle_dir).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     if also_campaign:
         camp = _campaign_thread_path(cycle_dir)
         if camp != _thread_path(cycle_dir):
             camp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def _save_thread_event(cycle_dir: Path, event_id: str, *, also_campaign: bool = False) -> None:
+    data = _load_thread_data(cycle_dir)
+    data["event_id"] = event_id
+    _save_thread_data(cycle_dir, data, also_campaign=also_campaign)
 
 
 async def _ensure_client() -> tuple[Any, str]:
@@ -146,6 +169,21 @@ async def _send_content(client: Any, room_id: str, content: dict[str, Any]) -> s
     return str(event_id)
 
 
+async def _edit_content(client: Any, room_id: str, event_id: str, content: dict[str, Any]) -> str:
+    if not event_id:
+        return await _send_content(client, room_id, content)
+    payload = {
+        **content,
+        "m.new_content": {k: v for k, v in content.items() if k != "m.relates_to"},
+        "m.relates_to": {
+            "rel_type": "m.replace",
+            "event_id": event_id,
+        },
+    }
+    resp = await client.room_send(room_id, "m.room.message", payload)
+    return str(getattr(resp, "event_id", None) or event_id)
+
+
 async def _send_text(
     client: Any,
     room_id: str,
@@ -159,16 +197,45 @@ async def _send_text(
     return await _send_content(client, room_id, content)
 
 
-async def _send_image(
-    client: Any,
-    room_id: str,
+def _png_dimensions(image_path: Path) -> tuple[int | None, int | None]:
+    try:
+        data = image_path.read_bytes()
+    except OSError:
+        return None, None
+    if len(data) < 24 or data[1:4] != b"PNG":
+        return None, None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def _image_message_content(
     image_path: Path,
-    *,
     label: str,
-    thread_root: str = "",
-) -> None:
+    *,
+    upload_resp: Any = None,
+) -> dict[str, Any] | None:
     if not image_path.exists():
-        return
+        return None
+    mime, _ = mimetypes.guess_type(str(image_path))
+    mime = mime or "image/png"
+    data = image_path.read_bytes()
+    if upload_resp is None:
+        return None
+    if isinstance(upload_resp, UploadError):
+        return None
+    w, h = _png_dimensions(image_path)
+    info: dict[str, Any] = {"mimetype": mime, "size": len(data)}
+    if w and h:
+        info["w"] = w
+        info["h"] = h
+    return {
+        "msgtype": "m.image",
+        "body": label,
+        "url": upload_resp.content_uri,
+        "info": info,
+    }
+
+
+async def _upload_image(client: Any, image_path: Path) -> Any:
     mime, _ = mimetypes.guess_type(str(image_path))
     mime = mime or "image/png"
     data = image_path.read_bytes()
@@ -178,22 +245,136 @@ async def _send_image(
         filename=image_path.name,
         encrypt=False,
     )
-    if isinstance(resp, UploadError):
+    return resp
+
+
+async def _send_image(
+    client: Any,
+    room_id: str,
+    image_path: Path,
+    *,
+    label: str,
+    thread_root: str = "",
+) -> str:
+    if not image_path.exists():
+        return ""
+    upload_resp = await _upload_image(client, image_path)
+    content = _image_message_content(image_path, label, upload_resp=upload_resp)
+    if content is None:
         await _send_text(
             client,
             room_id,
             f"(screenshot upload failed: {label})",
             thread_root=thread_root,
         )
-        return
-    content: dict[str, Any] = {
-        "msgtype": "m.image",
-        "body": label,
-        "url": resp.content_uri,
-        "info": {"mimetype": mime, "size": len(data)},
-    }
+        return ""
     content = _with_thread(content, thread_root)
-    await _send_content(client, room_id, content)
+    return await _send_content(client, room_id, content)
+
+
+async def _replace_image(
+    client: Any,
+    room_id: str,
+    image_path: Path,
+    *,
+    label: str,
+    event_id: str,
+    thread_root: str = "",
+) -> str:
+    if not image_path.exists():
+        return event_id
+    upload_resp = await _upload_image(client, image_path)
+    content = _image_message_content(image_path, label, upload_resp=upload_resp)
+    if content is None:
+        return event_id
+    content = _with_thread(content, thread_root)
+    return await _edit_content(client, room_id, event_id, content)
+
+
+async def _upsert_compare_image(
+    client: Any,
+    room_id: str,
+    cycle_dir: Path,
+    thread_data: dict[str, Any],
+    *,
+    page_slug: str,
+    thread_root: str,
+    eta_seconds: int | None = None,
+    status: str = "",
+    implement_rank: int | None = None,
+    implement_total: int | None = None,
+    improvement_essence: str = "",
+    caption: str = "",
+    force_new: bool = False,
+) -> dict[str, Any]:
+    before = before_shot_path(cycle_dir)
+    after = after_shot_path(cycle_dir, implement_rank=implement_rank)
+    has_after = after.exists()
+    essence = (improvement_essence or load_implement_essence(cycle_dir, implement_rank=implement_rank)).strip()
+    compare_path = build_compare_image(
+        before,
+        after if has_after else None,
+        eta_seconds=eta_seconds if not has_after else None,
+        status=status,
+        out_path=compare_output_path(cycle_dir, implement_rank=implement_rank),
+    )
+    if compare_path is None:
+        if before.exists() and not thread_data.get("compare_event_id"):
+            event_id = await _send_image(
+                client,
+                room_id,
+                before,
+                label=image_label("before", page_slug),
+                thread_root=thread_root,
+            )
+            if event_id:
+                thread_data["compare_event_id"] = event_id
+        return thread_data
+
+    label = (caption or "").strip()
+    if not label:
+        label = compare_image_label(
+            page_slug,
+            has_after=has_after,
+            eta_seconds=eta_seconds,
+            status=status,
+            implement_rank=implement_rank,
+            implement_total=implement_total,
+            highlighted=has_after and compare_highlights_enabled(),
+            improvement_essence=essence,
+        )
+    compare_events: dict[str, str] = dict(thread_data.get("compare_event_ids") or {})
+    rank_key = f"r{implement_rank:02d}" if implement_rank is not None else ""
+    compare_event_id = ""
+    if rank_key and not force_new:
+        compare_event_id = compare_events.get(rank_key, "")
+    elif not rank_key and not force_new:
+        compare_event_id = str(thread_data.get("compare_event_id") or "")
+
+    if compare_event_id and not force_new:
+        new_id = await _replace_image(
+            client,
+            room_id,
+            compare_path,
+            label=label,
+            event_id=compare_event_id,
+            thread_root=thread_root,
+        )
+        event_id = new_id or compare_event_id
+    else:
+        event_id = await _send_image(
+            client,
+            room_id,
+            compare_path,
+            label=label,
+            thread_root=thread_root,
+        )
+    if event_id:
+        if rank_key:
+            compare_events[rank_key] = event_id
+            thread_data["compare_event_ids"] = compare_events
+        thread_data["compare_event_id"] = event_id
+    return thread_data
 
 
 def _parse_optional_int(value: str | int | None) -> int | None:
@@ -224,6 +405,11 @@ async def _notify_async(
     cursor_applied: int | None = None,
     cursor_total: int | None = None,
     campaign_dir: Path | None = None,
+    implement_rank: int | None = None,
+    implement_total: int | None = None,
+    improvement_essence: str = "",
+    caption: str = "",
+    force_new: bool = False,
 ) -> dict:
     try:
         client, room_id = await _ensure_client()
@@ -233,50 +419,94 @@ async def _notify_async(
         return {"notified": False, "reason": str(exc)}
 
     try:
-        thread_root = ""
-        msgtype = "m.text"
+        thread_data = _load_thread_data(cycle_dir)
+        thread_root = _load_thread_event(cycle_dir)
+        msgtype = "m.notice"
         body = ""
+        phase = event
+        eta_seconds: int | None = None
+        progress_cursor_applied = cursor_applied
+        progress_cursor_total = cursor_total
 
-        if event == "cycle-start":
-            body = build_start_message(
+        if event == "progress":
+            m = re.match(r"cursor\s+(\d+)\s*/\s*(\d+)", (status or "").strip(), re.I)
+            if m:
+                progress_cursor_applied = int(m.group(1))
+                progress_cursor_total = int(m.group(2))
+            eta_seconds = estimate_eta_seconds(
+                status,
+                cursor_applied=progress_cursor_applied,
+                cursor_total=progress_cursor_total,
+            )
+
+        if event == "implement-complete":
+            if implement_rank is None:
+                rank_match = re.match(r"rank\s+(\d+)\s*/\s*(\d+)", (status or "").strip(), re.I)
+                if rank_match:
+                    implement_rank = int(rank_match.group(1))
+                    implement_total = int(rank_match.group(2))
+            shot_root = thread_root or str(thread_data.get("event_id") or "")
+            thread_data = await _upsert_compare_image(
+                client,
+                room_id,
+                cycle_dir,
+                thread_data,
+                page_slug=page_slug,
+                thread_root=shot_root,
+                status=status or "after capture",
+                implement_rank=implement_rank,
+                implement_total=implement_total,
+                improvement_essence=improvement_essence,
+                caption=caption,
+                force_new=force_new,
+            )
+            _save_thread_data(cycle_dir, thread_data, also_campaign=False)
+            posted_caption = (caption or "").strip()
+            if not posted_caption:
+                posted_caption = (improvement_essence or load_implement_essence(cycle_dir, implement_rank=implement_rank)).strip()
+            if not posted_caption:
+                posted_caption = compare_image_label(
+                    page_slug,
+                    has_after=True,
+                    implement_rank=implement_rank,
+                    implement_total=implement_total,
+                    highlighted=compare_highlights_enabled(),
+                )
+            rank_event = ""
+            if implement_rank is not None:
+                rank_event = (thread_data.get("compare_event_ids") or {}).get(f"r{implement_rank:02d}", "")
+            return {
+                "notified": True,
+                "room_id": room_id,
+                "event": event,
+                "body": posted_caption,
+                "event_id": rank_event or thread_data.get("compare_event_id"),
+                "thread_root": thread_data.get("event_id"),
+                "compare_event_id": rank_event or thread_data.get("compare_event_id"),
+            }
+
+        if event in {"cycle-start", "cycle-complete", "progress"}:
+            if event == "cycle-start":
+                eta_seconds = estimate_eta_seconds("assessing")
+            body = build_live_status_message(
                 consumer_id=consumer_id,
                 page_slug=page_slug,
+                iteration=iteration,
+                phase=phase,
+                cycle_dir=cycle_dir,
+                campaign_id=campaign_id,
+                page_index=page_index,
+                page_total=page_total,
                 page_title=page_title,
                 page_path=page_path,
                 purpose=purpose,
-                campaign_id=campaign_id,
-                cycle_dir=cycle_dir,
-                page_index=page_index,
-                page_total=page_total,
-            )
-            msgtype = "m.notice"
-            # Prefer campaign thread when present so pages nest under campaign root.
-            thread_root = _load_thread_event(cycle_dir)
-        elif event == "cycle-complete":
-            body = build_complete_message(
-                consumer_id=consumer_id,
-                page_slug=page_slug,
-                iteration=iteration,
-                cycle_dir=cycle_dir,
-                campaign_id=campaign_id,
-                page_index=page_index,
-                page_total=page_total,
-                cursor_applied=cursor_applied,
-                cursor_total=cursor_total,
-            )
-            thread_root = _load_thread_event(cycle_dir)
-        elif event == "progress":
-            body = build_progress_message(
-                consumer_id=consumer_id,
-                page_slug=page_slug,
-                iteration=iteration,
                 status=status,
                 detail=detail,
-                campaign_id=campaign_id,
+                eta_seconds=eta_seconds,
+                cursor_applied=progress_cursor_applied if event == "progress" else cursor_applied,
+                cursor_total=progress_cursor_total if event == "progress" else cursor_total,
             )
-            msgtype = "m.notice"
-            thread_root = _load_thread_event(cycle_dir)
-        elif event in {"campaign-start", "campaign-complete"}:
+        elif event in {"campaign-start", "campaign-analysis-complete", "campaign-complete"}:
             camp = campaign_dir or cycle_dir
             body = build_campaign_message(
                 consumer_id=consumer_id,
@@ -287,7 +517,6 @@ async def _notify_async(
                 status=status,
                 campaign_dir=camp,
             )
-            msgtype = "m.notice"
             if event == "campaign-complete":
                 thread_root = ""
                 if (camp / THREAD_FILE).exists():
@@ -299,51 +528,56 @@ async def _notify_async(
                         thread_root = ""
         else:
             body = f"[{consumer_id}] unknown event={event}"
-            msgtype = "m.notice"
 
-        event_id = await _send_text(
-            client,
-            room_id,
-            body,
-            msgtype=msgtype,
-            thread_root=thread_root if event != "campaign-start" else "",
-        )
+        status_event_id = str(thread_data.get("status_event_id") or "")
+        use_thread = thread_root if event != "campaign-start" else ""
+
+        if event in {"cycle-start", "progress", "cycle-complete"} and status_event_id:
+            content = matrix_message_content(body, msgtype=msgtype)
+            content = _with_thread(content, use_thread)
+            event_id = await _edit_content(client, room_id, status_event_id, content)
+        else:
+            event_id = await _send_text(
+                client,
+                room_id,
+                body,
+                msgtype=msgtype,
+                thread_root=use_thread,
+            )
 
         if event == "campaign-start" and event_id and campaign_dir is not None:
             (campaign_dir / THREAD_FILE).write_text(
                 json.dumps({"event_id": event_id, "campaign_id": campaign_id}, indent=2) + "\n",
                 encoding="utf-8",
             )
-        if event == "cycle-start" and event_id:
-            # Nest images/progress under this cycle when no campaign root exists.
-            root = thread_root or event_id
-            _save_thread_event(cycle_dir, root, also_campaign=False)
-            if not thread_root:
-                # Standalone cycle: use start as thread root for follow-ups.
-                _save_thread_event(cycle_dir, event_id)
 
-        shot_root = _load_thread_event(cycle_dir) or thread_root or event_id
-        if event == "cycle-start":
-            shot = cycle_dir / "before.png"
-            if shot.exists():
-                await _send_image(
-                    client,
-                    room_id,
-                    shot,
-                    label=image_label("before", page_slug),
-                    thread_root=shot_root,
-                )
-        elif event == "cycle-complete":
-            for kind in ("before", "after"):
-                img = cycle_dir / f"{kind}.png"
-                if img.exists():
-                    await _send_image(
-                        client,
-                        room_id,
-                        img,
-                        label=image_label(kind, page_slug),
-                        thread_root=shot_root,
-                    )
+        if event in {"cycle-start", "progress", "cycle-complete"}:
+            if event == "cycle-start":
+                thread_data["status_event_id"] = event_id
+                root = thread_root or event_id
+                thread_data["event_id"] = root
+                shot_root = root
+            else:
+                shot_root = thread_root or str(thread_data.get("event_id") or event_id)
+                if status_event_id:
+                    thread_data["status_event_id"] = event_id
+
+            compare_status = status or (
+                "complete" if event == "cycle-complete" else "before capture"
+            )
+            if event == "cycle-complete":
+                eta_seconds = None
+            thread_data = await _upsert_compare_image(
+                client,
+                room_id,
+                cycle_dir,
+                thread_data,
+                page_slug=page_slug,
+                thread_root=shot_root,
+                eta_seconds=eta_seconds,
+                status=compare_status,
+            )
+            _save_thread_data(cycle_dir, thread_data, also_campaign=False)
 
         return {
             "notified": True,
@@ -351,7 +585,10 @@ async def _notify_async(
             "event": event,
             "body": body,
             "event_id": event_id,
-            "thread_root": shot_root if event != "campaign-start" else event_id,
+            "thread_root": thread_data.get("event_id") if event in {"cycle-start", "progress", "cycle-complete"} else event_id,
+            "status_event_id": thread_data.get("status_event_id"),
+            "compare_event_id": thread_data.get("compare_event_id"),
+            "eta_seconds": eta_seconds,
         }
     finally:
         await client.close()
@@ -425,7 +662,9 @@ def main() -> int:
             "cycle-start",
             "cycle-complete",
             "progress",
+            "implement-complete",
             "campaign-start",
+            "campaign-analysis-complete",
             "campaign-complete",
         ],
         default="cycle-complete",

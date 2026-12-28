@@ -50,6 +50,21 @@ class EmitValidateTests(unittest.TestCase):
             self.assertIn("Add Svc tabs", body)
             self.assertIn("implement this change only", body)
             self.assertNotIn("pdca_prompt", body)
+            self.assertIn("Re-run DET for this job's rule_id", body)
+
+    def test_validate_accepts_new_good_few_shots(self) -> None:
+        examples = Path(__file__).resolve().parent.parent / "prompts" / "examples"
+        for name in (
+            "good-job-budget-ingest-peer.json",
+            "good-honest-progress-fao.json",
+            "good-record-set-table-dtb.json",
+            "good-empty-outcome-fsb.json",
+        ):
+            item = json.loads((examples / name).read_text(encoding="utf-8"))
+            assessment = {"prioritized_suggestions": [item], "scores": {"wiki_functionality": 100}}
+            result = validate_suggestions(assessment)
+            self.assertEqual(len(result["suggestions"]), 1, msg=name)
+            self.assertFalse(any("laundry-list" in w for w in result["warnings"]), msg=name)
 
     def test_legacy_findings_fallback(self) -> None:
         assessment = {
@@ -148,7 +163,7 @@ class EmitValidateTests(unittest.TestCase):
                     "id": f"s{i}",
                     "title": f"Polish {i}",
                     "axis": "human_outcome",
-                    "rule_id": "null",
+                    "rule_id": "DET.STUDIO.MECHANISM_LEAD",
                     "severity": "minor",
                     "do": [f"polish {i}"],
                 }
@@ -157,6 +172,96 @@ class EmitValidateTests(unittest.TestCase):
         }
         suggestions = normalize_prioritized_suggestions(assessment)
         self.assertLessEqual(len(suggestions), 2)
+
+    def test_validate_skips_duplicate_prior_titles(self) -> None:
+        assessment = {
+            "scores": {"overall": 70, "wiki_functionality": 100},
+            "prioritized_suggestions": [
+                {
+                    "rank": 1,
+                    "id": "a",
+                    "title": "Reduce action row density",
+                    "axis": "control_density",
+                    "rule_id": "DET.BUTTON.GROUP.MAX",
+                    "severity": "major",
+                    "suggested_ks_component": "Sab",
+                    "plan": ["Goal: fewer buttons"],
+                    "do": ["Collapse utilities"],
+                },
+                {
+                    "rank": 2,
+                    "id": "b",
+                    "title": "Move Screen behind tabs",
+                    "axis": "job_budget",
+                    "rule_id": "DET.STUDIO.JOB_BUDGET",
+                    "severity": "major",
+                    "suggested_ks_component": "Svc",
+                    "plan": ["dup"],
+                    "do": ["dup"],
+                },
+            ],
+        }
+        result = validate_suggestions(
+            assessment,
+            prior_suggestion_titles=["Move Screen behind tabs"],
+        )
+        self.assertEqual(len(result["suggestions"]), 1)
+        self.assertEqual(result["suggestions"][0]["title"], "Reduce action row density")
+        self.assertTrue(any("repeats prior title" in w for w in result["warnings"]))
+
+    def test_validate_rejects_major_without_structure(self) -> None:
+        assessment = {
+            "scores": {"overall": 60, "wiki_functionality": 100},
+            "prioritized_suggestions": [
+                {
+                    "rank": 1,
+                    "id": "bad",
+                    "title": "Wiki gap",
+                    "axis": "wiki_functionality",
+                    "rule_id": "null",
+                    "severity": "major",
+                    "do": [],
+                }
+            ],
+        }
+        result = validate_suggestions(assessment)
+        self.assertEqual(len(result["suggestions"]), 0)
+        self.assertTrue(any("missing non-empty do" in w for w in result["warnings"]))
+
+    def test_issuer_route_skips_title_nav_critical(self) -> None:
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cycle = Path(tmp)
+            page = {
+                "path": "/companies/NVDA",
+                "h1": "NVIDIA CORP",
+                "active_rail_label": "Watchlists",
+                "h2_count": 1,
+                "has_tablist": True,
+                "max_action_row_buttons": 2,
+                "primary_cta_count": 1,
+                "lead_text": "Review issuer charts",
+                "ks_hash_count": 3,
+                "testid_count": 2,
+            }
+            (cycle / "page.json").write_text(json.dumps(page), encoding="utf-8")
+            score_script = Path(__file__).resolve().parent.parent / "score-page.mjs"
+            proc = subprocess.run(
+                ["node", str(score_script), str(cycle)],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            payload = json.loads(proc.stdout)
+            self.assertTrue(payload["deterministic_ok"])
+            critical_title = [
+                f
+                for f in payload["deterministic_findings"]
+                if f.get("rule") == "DET.STUDIO.TITLE_NAV_MATCH" and f.get("severity") == "critical"
+            ]
+            self.assertEqual(critical_title, [])
 
 
 if __name__ == "__main__":

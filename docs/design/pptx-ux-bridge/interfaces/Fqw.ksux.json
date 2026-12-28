@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-queue-workbench-interface",
+    "title": "ForgeQueueWorkbench",
+    "sourcePptx": "forge-queue-workbench-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_queue_workbench",
+      "title": "ForgeQueueWorkbench",
+      "archetype": "queue-workbench",
+      "primaryJob": "Operational queue workbench for ENT.APP.05\u2014compose `Ftb`, `Dtb`, and `Sab` with saved views, freshness signal, and bulk selection scope.",
+      "entity": "forge-queue-workbench",
+      "states": [
+        "empty",
+        "error",
+        "loading",
+        "partial-success",
+        "permission-denied",
+        "selection-active",
+        "stale",
+        "success"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-queue-workbench-title",
+          "role": "screen-title",
+          "text": "ForgeQueueWorkbench",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-queue-workbench-summary",
+          "role": "summary",
+          "text": "Operational queue workbench for ENT.APP.05\u2014compose `Ftb`, `Dtb`, and `Sab` with saved views, freshness signal, and bulk selection scope.",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-queue-workbench-filters",
+          "role": "filter",
+          "text": "Status, owner, amount",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Ftb"
+          }
+        },
+        {
+          "id": "forge-queue-workbench-table",
+          "role": "data-table",
+          "text": "Operational records",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Dtb"
+          }
+        },
+        {
+          "id": "forge-queue-workbench-detail",
+          "role": "inspector",
+          "text": "Record evidence",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Foi"
+          }
+        },
+        {
+          "id": "forge-queue-workbench-approve",
+          "role": "primary-action",
+          "text": "Approve selected",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Sab"
+          }
+        },
+        {
+          "id": "forge-queue-workbench-freshness",
+          "role": "freshness",
+          "text": "Updated recently",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Ffi"
+          }
+        },
+        {
+          "id": "forge-queue-workbench-status",
+          "role": "status",
+          "text": "Operational state",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Fsb"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-adaptive-workspace-interface",
+    "title": "ForgeAdaptiveWorkspace",
+    "sourcePptx": "forge-adaptive-workspace-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_adaptive_workspace",
+      "title": "ForgeAdaptiveWorkspace",
+      "archetype": "generic-screen",
+      "primaryJob": "Governed enterprise-app surface for **ENT.APP.07**.",
+      "entity": "forge-adaptive-workspace",
+      "states": [
+        "expert",
+        "guided",
+        "shortcut-available",
+        "standard"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-adaptive-workspace-title",
+          "role": "screen-title",
+          "text": "ForgeAdaptiveWorkspace",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-adaptive-workspace-summary",
+          "role": "summary",
+          "text": "Governed enterprise-app surface for **ENT.APP.07**.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "invoice-approval-redesign",
+    "title": "Invoice approval workbench",
+    "sourcePptx": "invoice-approval-redesign.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "approvals-queue",
+      "slideIndex": 3,
+      "slideId": "slide-approvals-queue",
+      "title": "Invoice approvals",
+      "archetype": "queue-workbench",
+      "primaryJob": "Review blocked invoices and safely approve the selected set",
+      "entity": "invoice",
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "stale",
+        "permission-denied"
+      ],
+      "interactions": [
+        "filter",
+        "sort",
+        "multi-select",
+        "bulk-approve",
+        "inspect-record",
+        "refresh"
+      ],
+      "invariants": [
+        "Selection count and scope remain visible before approval.",
+        "Freshness remains visible whenever queue data can become stale.",
+        "The selected invoice remains identifiable while details are inspected.",
+        "Approval consequences are shown before commit."
+      ],
+      "confidence": 1,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "queue-title",
+          "role": "screen-title",
+          "text": "Invoice approvals",
+          "sourceShapeId": 4,
+          "sourceShapeName": "KSUX::screen-title::queue-title",
+          "confidence": 1
+        },
+        {
+          "id": "queue-summary",
+          "role": "summary",
+          "text": "Review blocked invoices, inspect evidence, and approve only the selected set.",
+          "sourceShapeId": 5,
+          "sourceShapeName": "KSUX::summary::queue-summary",
+          "confidence": 1
+        },
+        {
+          "id": "queue-status",
+          "role": "status",
+          "intent": "operational-state",
+          "text": "3 invoices blocked",
+          "sourceShapeId": 6,
+          "sourceShapeName": "KSUX::status::queue-status",
+          "confidence": 1
+        },
+        {
+          "id": "queue-freshness",
+          "role": "freshness",
+          "intent": "refresh",
+          "text": "Updated 2 minutes ago",
+          "sourceShapeId": 7,
+          "sourceShapeName": "KSUX::freshness::queue-freshness",
+          "confidence": 1
+        },
+        {
+          "id": "queue-filters",
+          "role": "filter",
+          "intent": "full-workbench",
+          "text": "Status, owner, amount, due date",
+          "sourceShapeId": 8,
+          "sourceShapeName": "KSUX::filter::queue-filters",
+          "confidence": 1
+        },
+        {
+          "id": "invoice-table",
+          "role": "data-table",
+          "intent": "read-only-workbench",
+          "sourceShapeId": 9,
+          "sourceShapeName": "KSUX::data-table::invoice-table",
+          "data": {
+            "headers": [
+              "Select",
+              "Invoice",
+              "Supplier",
+              "Amount",
+              "Due",
+              "Status"
+            ],
+            "mobilePriorityFields": [
+              "Invoice",
+              "Supplier",
+              "Amount",
+              "Status"
+            ]
+          },
+          "confidence": 1
+        },
+        {
+          "id": "invoice-detail",
+          "role": "inspector",
+          "intent": "record-evidence",
+          "sourceShapeId": 10,
+          "sourceShapeName": "KSUX::inspector::invoice-detail",
+          "targetOverrides": {
+            "mobile-web": {
+              "presentation": "detail-route"
+            }
+          },
+          "confidence": 1
+        },
+        {
+          "id": "approve-selected",
+          "role": "primary-action",
+          "intent": "approve",
+          "text": "Approve selected",
+          "sourceShapeId": 11,
+          "sourceShapeName": "KSUX::primary-action::approve-selected",
+          "action": {
+            "intent": "approve",
+            "scope": "selected",
+            "effect": "commit",
+            "requiresConfirmation": true,
+            "successState": "receipt",
+            "recovery": "undo"
+          },
+          "confidence": 1
+        },
+        {
+          "id": "export-view",
+          "role": "secondary-action",
+          "intent": "export",
+          "text": "Export view",
+          "sourceShapeId": 12,
+          "sourceShapeName": "KSUX::secondary-action::export-view",
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

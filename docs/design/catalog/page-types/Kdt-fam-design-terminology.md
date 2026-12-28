@@ -16,6 +16,10 @@ source_paths:
   - docs/design/ux-audit/deterministic-design-rules.md
   - docs/design/ux-audit/element-level-ruleset-matrix.md
   - docs/design/ux-audit/industry-standard-page-quality.md
+  - docs/design/pptx-ux-bridge/README.md
+  - docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md
+  - docs/design/pptx-ux-bridge/02-ks-target-translation.md
+  - docs/design/pptx-ux-bridge/03-pptx-visual-fidelity.md
 showcase_url: null
 screenshot_url: null
 screenshot_status: "not-applicable"
@@ -47,6 +51,7 @@ This family does not enumerate three-letter DOM hashes; it **covers the source d
 - `docs/design/wizard-flow-studio.md` — guided-flow expectations.
 - `docs/PAGE-LAYOUT-TAXONOMY.md` — mapping from marketing patterns to KS layouts.
 - `docs/design/ux-audit/` — deterministic vs AI-review principles, element ruleset matrix, taxonomy crosswalks authored with Website UX Auditor runs.
+- `docs/design/pptx-ux-bridge/` — dual-wiki PPTX semantic authoring (Wiki A) and KS target translation (Wiki B) for the PPTX–UX bridge tool.
 
 **Follow-up:** When a new long-lived design doc under `docs/design/` materially affects visuals, **forge-ks** maintainer adds its path to this row’s `source_paths` in `visual-registry.yaml` in the same PR as the doc lands.
 

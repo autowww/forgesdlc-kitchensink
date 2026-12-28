@@ -14,8 +14,21 @@ Visual direction: **[Forge enterprise UI](../forge-enterprise-ui.md)** (`data-fs
 |----------|------|
 | [`tools/studio-ux-pdca/lib/enterprise-app-ruleset.json`](../../tools/studio-ux-pdca/lib/enterprise-app-ruleset.json) | Closed rule pack: axes, DET/AI ids, handbook slugs, KS components |
 | [`tools/studio-ux-pdca/lib/load-ruleset.mjs`](../../tools/studio-ux-pdca/lib/load-ruleset.mjs) | Load pack; build GPT prompt appendix; validate `rule_id` |
-| [`tools/studio-ux-pdca/score-page.mjs`](../../tools/studio-ux-pdca/score-page.mjs) | Deterministic scoring from `page.json` |
-| [`tools/studio-ux-pdca/prompts/assess-studio-ux.txt`](../../tools/studio-ux-pdca/prompts/assess-studio-ux.txt) | ChatGPT assessment contract |
+| [`tools/studio-ux-pdca/score-page.mjs`](../../tools/studio-ux-pdca/score-page.mjs) | Legacy deterministic scoring from `page.json` |
+| [`tools/studio-ux-pdca/score-studio-platinum.mjs`](../../tools/studio-ux-pdca/score-studio-platinum.mjs) | **Platinum overall** — DET + AI findings via scenario log-penalty model |
+| [`tools/studio-ux-pdca/audit-pdca-page.mjs`](../../tools/studio-ux-pdca/audit-pdca-page.mjs) | Page-level DET audit → `pdca-audit-data.json` |
+| [`tools/studio-ux-pdca/prompts/assess-studio-ux.txt`](../../tools/studio-ux-pdca/prompts/assess-studio-ux.txt) | ChatGPT assessment contract (findings only; no authoritative scores) |
+
+## Platinum scoring (replay anchors — fm-ux-full-20260818)
+
+| Page | Legacy GPT overall | Platinum band (replay) |
+|------|-------------------:|------------------------|
+| graph-evidence | 84 | Good (~83) |
+| company-nvda-wiki | 84 | Good (~86) |
+| tickers | 97 | Excellent (~94) |
+| ingest | 99 | Excellent (~95) — may drop to **Good** after **`DET.STUDIO.JOB_BUDGET`** peer-region (`visible_peer_job_regions` ≥ 2: table + ingest form) and **`DET.APP.PROGRESS_BOUND_TO_JOB`** checks land in replay |
+
+Policy: **100 = zero scoreable findings** on the closed pack with full capture coverage. Element operator briefings show **Platinum band** only (Excellent / Good / Fair / Poor / Critical). Re-run **`score-studio-platinum.mjs`** after B01/B02 doc+check alignment; ingest is the most likely route to lose **Excellent** when peer jobs and honest-progress defects score.
 
 Public handbook (when built): `{KS_PUBLIC_BASE}/cases/showcase/ux-audit-rules.html` — filter **Studio** rules via `DET.STUDIO.*` and shared `DET.APP.*` / `AI.APP.*` entries.
 

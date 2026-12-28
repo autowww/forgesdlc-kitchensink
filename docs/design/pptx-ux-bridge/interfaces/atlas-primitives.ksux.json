@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "ks-primitive-atlas",
+    "title": "KS primitive atlas (PPTX wireframes)",
+    "sourcePptx": "ks-primitive-atlas.pptx",
+    "targets": ["web", "electron", "mobile-web"],
+    "mode": "presentation",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "atlas-intro",
+      "title": "Primitive role atlas",
+      "archetype": "presentation-story",
+      "primaryJob": "Review labeled KS primitive roles used in PPTX wireframes",
+      "states": ["default"],
+      "narrativeOnly": true,
+      "elements": []
+    },
+    {
+      "id": "atlas-workbench-roles",
+      "title": "Workbench roles",
+      "archetype": "queue-workbench",
+      "primaryJob": "Map operational roles to KS hashes in annotated decks",
+      "states": ["default"],
+      "interactions": ["filter", "sort", "inspect-record"],
+      "invariants": ["Each drawn control shows a three-letter hash chip."],
+      "reviewRequired": true,
+      "elements": [
+        {"id": "role-filter", "role": "filter", "text": "Filter toolbar", "componentHint": {"hash": "Ftb"}},
+        {"id": "role-table", "role": "data-table", "text": "Data table", "componentHint": {"hash": "Dtb"}},
+        {"id": "role-inspector", "role": "inspector", "text": "Inspector", "componentHint": {"hash": "Foi"}},
+        {"id": "role-action", "role": "primary-action", "text": "Sticky action", "componentHint": {"hash": "Sab"}},
+        {"id": "role-status", "role": "status", "text": "Status banner", "componentHint": {"hash": "Fsb"}},
+        {"id": "role-freshness", "role": "freshness", "text": "Freshness", "componentHint": {"hash": "Ffi"}}
+      ]
+    }
+  ]
+}

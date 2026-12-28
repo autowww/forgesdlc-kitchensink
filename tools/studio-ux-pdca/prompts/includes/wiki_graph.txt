@@ -2,19 +2,40 @@
 
 This page is a **dual-wiki / graph** surface. Weight **wiki_functionality** fully.
 
-### Dual-wiki uplift rubric (rank highest-impact first)
+### Phase 1 — Functionality (wiki context)
 
-| Pattern | Axis | Typical uplift | Rule |
-|---------|------|----------------|------|
-| Article read/edit is the default center job (Svc) | job_budget | high | `DET.STUDIO.JOB_BUDGET` |
-| Human-readable revision + evidence path (not hash-only) | wiki_functionality | high | `null` |
-| Plain-language Domain vs System in lead or inspector | wiki_functionality | high | `null` |
-| One canonical backlink/impact list (dedupe center vs inspector) | wiki_functionality | medium | `null` |
-| One state-aware primary CTA + ≤2 lifecycle actions | control_density | high | `DET.APP.PRIMARY_CTA` |
-| Graph rails expose Explorer / Hierarchies / Search outcomes | wiki_functionality | medium | `null` |
+Before scoring, summarize from the wiki feature map:
 
-When `wiki_functionality` < 85, include **at least one** wiki-axis item in `prioritized_suggestions`.
+- What **operator job** this graph/wiki route supports (explore hierarchy, read article, trace evidence, run scenario — not API names).
+- Which **FM-WIKI / FM-GRAPH** affordances must be visible (cross-links, revision path, Domain vs System, Explorer/Hierarchies/Search rails).
+- Record in `functionality_summary` — do not invent capabilities beyond the excerpt.
 
-Acceptance reference: `studio-ui/tests/dual-wiki-walkthrough.spec.ts` (wiki list → detail → graph Explorer/Hierarchies/Search/MCP/Scenarios/Bundle).
+### Phase 2 — Layout / IA (screenshot)
+
+From the **full studio screenshot**, rank layout fixes first:
+
+| Pattern | Phase | Axis | Typical KS |
+|---------|-------|------|------------|
+| One primary graph/wiki job in first viewport; modes behind `Svc` | layout | job_budget | `Svc` |
+| Chart matches analytical question (time series vs distribution) | layout | human_outcome | viz spec / `AI.APP.VIZ_QUESTION_FIT` |
+| Workflow continuity to wiki, ASCII, evidence (`Cap` block) | layout | wiki_functionality | `Cap` |
+| Plain-language Domain vs System in lead or inspector | layout | wiki_functionality | `Cap` |
+| Page identity / H1 matches route job | layout | page_identity | copy |
+| Deduped backlink/impact list (one canonical surface) | layout | wiki_functionality | `Cap` |
+
+When `wiki_functionality` < 85, include **at least one layout-phase** wiki item in `prioritized_suggestions`.
+
+### Phase 3 — Controls (after layout)
+
+| Pattern | Phase | Axis | Rule |
+|---------|-------|------|------|
+| ≤3 visible actions per group; one primary CTA | controls | control_density | `DET.BUTTON.GROUP.MAX`, `DET.APP.PRIMARY_CTA` |
+| Outcome-led lead copy | polish | human_outcome | `DET.STUDIO.MECHANISM_LEAD` |
+
+Do **not** rank six equal mode chips as rank-1 **control_density** without a **layout** `Svc` remount suggestion first.
+
+**Foi** (object inspector) beside a selected table row is **not** a second peer job — do not cite **`DET.STUDIO.JOB_BUDGET`** for inspector + table alone.
+
+Acceptance reference: `studio-ui/tests/dual-wiki-walkthrough.spec.ts`.
 
 Do **not** invent FM-WIKI / FM-GRAPH capabilities beyond the feature map excerpt in wiki context.

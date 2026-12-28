@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-13T02:54:48.948Z",
+  "generatedAt": "2026-08-21T09:33:31.384Z",
   "blender": {
     "version": 1,
     "entry": "design-rules/blender/design-rules-blender.mjs"
   },
-  "fingerprint": "aef1de6082cf0f50d463783c843dee0ffb9132fbd5ed4ea6e5bb3f031f359c72",
+  "fingerprint": "ec144b379fbfe71fd73493f7dbd92fc5d2d7a52f889a9db120ad1313f5a68916",
   "sources": {
     "deterministicRulesDoc": {
       "path": "docs/design/ux-audit/deterministic-design-rules.md",
-      "sha256": "185a9b1976d0b44138998725eb3f9445000e4f0313befb803e52d13ba2b579e6"
+      "sha256": "bd2f3450168ffc092a82ec17883d34f2896b7b0a5f5c86bd88affe3b979074aa"
     },
     "aiRulesDoc": {
       "path": "docs/design/ux-audit/ai-enabled-design-principles.md",
-      "sha256": "c586562a697520783a963545aed5f1171d11684d07f0e64c1d82213671a5cf57"
+      "sha256": "d895eeb13937de0c7c28468c6e5a7ba46388f04178af6c687e19f7fa3d0bb06e"
     },
     "matrixDoc": {
       "path": "docs/design/ux-audit/element-level-ruleset-matrix.md",
-      "sha256": "e70352ef58908f8aa58ea7e3c402dd0f856530c487dbf5f2e125f68649544d9b"
+      "sha256": "ae8992d44388961e609c947ca7ad3c9e085a660cababf3fe3735ba86c79779a3"
     },
     "taxonomyDoc": {
       "path": "docs/design/ux-audit/component-design-ruleset-taxonomy.md",
-      "sha256": "29919b0a7f2710a7596099c1cb1a4ead76047c28d085f08e019482f66d1e49d8"
+      "sha256": "34c84a792002f3682dce23c9696531d4684f3488d88d51f920b3f2bdfec38407"
     },
     "mappingFile": {
       "path": "tools/website-ux-auditor/design-rules/blender/rule-mappings.js"
@@ -30,25 +30,25 @@
   "aiSelectionPolicy": {
     "mode": "explicit-only",
     "description": "Only AI rules explicitly referenced as AI-enabled principles in matrix/taxonomy are emitted for AI review.",
-    "fromMatrixCount": 24,
-    "fromTaxonomyCount": 30,
-    "fromAiDocCount": 35,
-    "selectedCount": 30
+    "fromMatrixCount": 29,
+    "fromTaxonomyCount": 33,
+    "fromAiDocCount": 38,
+    "selectedCount": 33
   },
   "versioning": {
-    "deterministicRulesVersion": "185a9b1976d0b44138998725eb3f9445000e4f0313befb803e52d13ba2b579e6",
-    "aiRulesVersion": "0508ef13ef8485765d6f84fda8e2374320c8a426d3bd41ce54465e3fb42413e8",
+    "deterministicRulesVersion": "bd2f3450168ffc092a82ec17883d34f2896b7b0a5f5c86bd88affe3b979074aa",
+    "aiRulesVersion": "71b76f52199e480d578ef94e035066dc9624c0da7b37745ca88a83b7cc12fd27",
     "overrideVersionApplied": false,
     "policy": "Generated files are not rewritten when embedded rules-version matches, unless --override-version is passed."
   },
   "generatedLibrary": {
-    "deterministicChecksGenerated": 18,
-    "aiPromptsGenerated": 16
+    "deterministicChecksGenerated": 0,
+    "aiPromptsGenerated": 15
   },
   "deterministicCoverage": {
-    "documentedRuleCount": 108,
-    "implementedCount": 90,
-    "stubCount": 18,
+    "documentedRuleCount": 112,
+    "implementedCount": 95,
+    "stubCount": 17,
     "implementedRuleIds": [
       "DET.AMBIENT.Z_INDEX",
       "DET.APP.AI_PROVENANCE",
@@ -56,11 +56,13 @@
       "DET.APP.CLIENT_ERROR_LOG_CLEAN",
       "DET.APP.CONTROL_A11Y",
       "DET.APP.DATA_REFRESH_STALENESS",
+      "DET.APP.DEFAULT_LENS_NO_DEMO",
       "DET.APP.DEMO_DISCLOSURE",
       "DET.APP.DISABLED_REASON",
       "DET.APP.EMPTY_LOADING_ERROR_SUCCESS",
       "DET.APP.ERROR_BOUNDARY_RECOVERY",
       "DET.APP.FOCUS_TRAP",
+      "DET.APP.LIFECYCLE_NOT_WIZARD",
       "DET.APP.MODAL_DISMISSAL_GUARD",
       "DET.APP.PERSISTENT_CHROME",
       "DET.APP.PRIMARY_CTA",
@@ -68,6 +70,8 @@
       "DET.APP.PRIMITIVE_MARKERS",
       "DET.APP.PRIMITIVE_SOURCE",
       "DET.APP.PRIMITIVE_STYLES",
+      "DET.APP.PROGRESS_BOUND_TO_JOB",
+      "DET.APP.RECORD_SET_TABLE",
       "DET.APP.ROUTE_DEEPLINK_STATE",
       "DET.APP.SHELL_INTEGRATION",
       "DET.APP.TAB_PANEL",
@@ -134,6 +138,7 @@
       "DET.SECTION.SINGLE_JOB",
       "DET.SPATIAL.HASH_ROOT",
       "DET.STATUS.FEEDBACK_REGION",
+      "DET.STUDIO.JOB_BUDGET",
       "DET.SURFACE.ELEVATION_TOKEN",
       "DET.TABLE.RESPONSIVE_CONTROLS",
       "DET.THEME.CONTRAST_MIN",
@@ -154,7 +159,6 @@
       "DET.STUDIO.FULLPAGE_SHOT",
       "DET.STUDIO.H1",
       "DET.STUDIO.HASH",
-      "DET.STUDIO.JOB_BUDGET",
       "DET.STUDIO.MECHANISM_LEAD",
       "DET.STUDIO.TESTID",
       "DET.STUDIO.TITLE_NAV_MATCH",
@@ -162,7 +166,7 @@
       "DET.THEME.SPACING_TOKEN_DRIFT"
     ],
     "byImplementationSource": {
-      "explicit-map": 90
+      "explicit-map": 95
     }
   },
   "requiredAiFindingMetadata": [
@@ -308,6 +312,20 @@
       "implementationSource": "explicit-map"
     },
     {
+      "id": "DET.APP.DEFAULT_LENS_NO_DEMO",
+      "lane": "deterministic",
+      "status": "implemented",
+      "phase": "metrics",
+      "area": "trustAndEcosystemTruth",
+      "scoreDimension": "trustAndEcosystemTruth",
+      "defaultSeverity": "major",
+      "priorityWeight": 9,
+      "scope": "generic",
+      "modulePath": "design-rules/deterministic/generated/det-app-default-lens-no-demo.check.js",
+      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-default-lens-no-demo",
+      "implementationSource": "explicit-map"
+    },
+    {
       "id": "DET.APP.DEMO_DISCLOSURE",
       "lane": "deterministic",
       "status": "implemented",
@@ -375,6 +393,20 @@
       "scope": "generic",
       "modulePath": "design-rules/deterministic/generated/det-app-focus-trap.check.js",
       "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-focus-trap",
+      "implementationSource": "explicit-map"
+    },
+    {
+      "id": "DET.APP.LIFECYCLE_NOT_WIZARD",
+      "lane": "deterministic",
+      "status": "implemented",
+      "phase": "metrics",
+      "area": "workflowContinuity",
+      "scoreDimension": "workflowContinuity",
+      "defaultSeverity": "major",
+      "priorityWeight": 9,
+      "scope": "generic",
+      "modulePath": "design-rules/deterministic/generated/det-app-lifecycle-not-wizard.check.js",
+      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-lifecycle-not-wizard",
       "implementationSource": "explicit-map"
     },
     {
@@ -473,6 +505,34 @@
       "scope": "generic",
       "modulePath": "design-rules/deterministic/generated/det-app-primitive-styles.check.js",
       "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-primitive_styles",
+      "implementationSource": "explicit-map"
+    },
+    {
+      "id": "DET.APP.PROGRESS_BOUND_TO_JOB",
+      "lane": "deterministic",
+      "status": "implemented",
+      "phase": "metrics",
+      "area": "stateFeedbackRecovery",
+      "scoreDimension": "stateFeedbackRecovery",
+      "defaultSeverity": "major",
+      "priorityWeight": 10,
+      "scope": "generic",
+      "modulePath": "design-rules/deterministic/generated/det-app-progress-bound-to-job.check.js",
+      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-progress-bound-to-job",
+      "implementationSource": "explicit-map"
+    },
+    {
+      "id": "DET.APP.RECORD_SET_TABLE",
+      "lane": "deterministic",
+      "status": "implemented",
+      "phase": "metrics",
+      "area": "dataActionability",
+      "scoreDimension": "dataActionability",
+      "defaultSeverity": "major",
+      "priorityWeight": 10,
+      "scope": "generic",
+      "modulePath": "design-rules/deterministic/generated/det-app-record-set-table.check.js",
+      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-app-record-set-table",
       "implementationSource": "explicit-map"
     },
     {
@@ -1558,15 +1618,16 @@
     {
       "id": "DET.STUDIO.JOB_BUDGET",
       "lane": "deterministic",
-      "status": "stub",
+      "status": "implemented",
       "phase": "metrics",
-      "area": null,
-      "scoreDimension": null,
-      "defaultSeverity": "minor",
-      "priorityWeight": 0,
+      "area": "informationArchitecture",
+      "scoreDimension": "visualRhythmFirstScreen",
+      "defaultSeverity": "major",
+      "priorityWeight": 12,
+      "scope": "generic",
       "modulePath": "design-rules/deterministic/generated/det-studio-job-budget.check.js",
-      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-studio-job_budget",
-      "implementationSource": "generated-stub-locked"
+      "sourceRule": "docs/design/ux-audit/deterministic-design-rules.md#det-studio-job-budget",
+      "implementationSource": "explicit-map"
     },
     {
       "id": "DET.STUDIO.MECHANISM_LEAD",
@@ -1727,6 +1788,13 @@
       "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-ambient-readability-conflict"
     },
     {
+      "id": "AI.APP.CONTROL_TYPE_FIT",
+      "lane": "ai",
+      "status": "implemented",
+      "promptPath": "design-rules/ai/prompts/ai-app-control-type-fit.md",
+      "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-app-control-type-fit"
+    },
+    {
       "id": "AI.APP.DENSITY_BALANCE",
       "lane": "ai",
       "status": "generated",
@@ -1734,11 +1802,25 @@
       "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-app-density-balance"
     },
     {
+      "id": "AI.APP.HONEST_PROGRESS",
+      "lane": "ai",
+      "status": "implemented",
+      "promptPath": "design-rules/ai/prompts/ai-app-honest-progress.md",
+      "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-app-honest-progress"
+    },
+    {
       "id": "AI.APP.PRIMITIVE_CONSISTENCY",
       "lane": "ai",
-      "status": "generated",
-      "promptPath": "design-rules/ai/prompts/generated/ai-app-primitive-consistency.md",
+      "status": "implemented",
+      "promptPath": "design-rules/ai/prompts/ai-app-primitive-consistency.md",
       "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-app-primitive-consistency"
+    },
+    {
+      "id": "AI.APP.VIZ_QUESTION_FIT",
+      "lane": "ai",
+      "status": "implemented",
+      "promptPath": "design-rules/ai/prompts/ai-app-viz-question-fit.md",
+      "sourceRule": "docs/design/ux-audit/ai-enabled-design-principles.md#ai-app-viz-question-fit"
     },
     {
       "id": "AI.APP.WORKFLOW_CONTINUITY",

@@ -41,8 +41,9 @@ def render() -> str:
 
 <section id="sec-dt-table" class="ks-section" hash="Dtb" data-ks-hash="Dtb">
   <h2 class="ks-section-title">Data table</h2>
-  <p class="forge-support mb-3">Sortable headers with <code>aria-sort</code>, responsive scroll wrapper, and pagination.</p>
+  <p class="forge-support mb-3">Sortable headers with <code>aria-sort</code>, optional header-row text/select filters, responsive scroll wrapper, and pagination.</p>
   <div id="demo-data-table"></div>
+  <pre id="demo-table-filter-state" class="forge-support mt-2"></pre>
 </section>
 
 <section id="sec-dt-org-tree" class="ks-section" hash="Ott" data-ks-hash="Ott">
@@ -70,15 +71,20 @@ const tenants = [
   { slug: "umbrella", display_name: "Umbrella", status: "active", created_at: "2026-03-01" },
 ];
 
-let tableState = { q: "", status: "", sort: "slug", order: "asc", page: 1 };
+let tableState = { filters: {}, sort: "slug", order: "asc", page: 1 };
+
+function matchTenantFilters(row, filters) {
+  const globalQ = (filters.display_name || "").toLowerCase();
+  if (globalQ) {
+    const hay = `${row.slug} ${row.display_name}`.toLowerCase();
+    if (!hay.includes(globalQ)) return false;
+  }
+  if (filters.status && row.status !== filters.status) return false;
+  return true;
+}
 
 function paintTenantTable() {
-  let rows = tenants.slice();
-  if (tableState.q) {
-    const q = tableState.q.toLowerCase();
-    rows = rows.filter((r) => r.slug.includes(q) || r.display_name.toLowerCase().includes(q));
-  }
-  if (tableState.status) rows = rows.filter((r) => r.status === tableState.status);
+  let rows = tenants.slice().filter((row) => matchTenantFilters(row, tableState.filters));
   rows.sort((a, b) => {
     const av = a[tableState.sort];
     const bv = b[tableState.sort];
@@ -91,8 +97,25 @@ function paintTenantTable() {
   createDataTable(document.getElementById("demo-data-table"), {
     columns: [
       { key: "slug", label: "Slug", sortable: true },
-      { key: "display_name", label: "Name", sortable: true },
-      { key: "status", label: "Status", sortable: true },
+      {
+        key: "display_name",
+        label: "Name",
+        sortable: true,
+        filter: { type: "text", scope: "global", placeholder: "Search slug or name…" },
+      },
+      {
+        key: "status",
+        label: "Status",
+        sortable: true,
+        filter: {
+          type: "select",
+          emptyLabel: "All statuses",
+          options: [
+            { value: "active", label: "Active" },
+            { value: "suspended", label: "Suspended" },
+          ],
+        },
+      },
       { key: "created_at", label: "Created", sortable: true },
     ],
     rows: pageRows,
@@ -101,6 +124,14 @@ function paintTenantTable() {
     page: tableState.page,
     pageSize,
     total,
+    filters: tableState.filters,
+    filterDebounceMs: 200,
+    onFilterChange: (filters) => {
+      tableState.filters = { ...filters };
+      tableState.page = 1;
+      document.getElementById("demo-table-filter-state").textContent = JSON.stringify(filters, null, 2);
+      paintTenantTable();
+    },
     onSort: (sort, order) => { tableState.sort = sort; tableState.order = order; tableState.page = 1; paintTenantTable(); },
     onPageChange: (page) => { tableState.page = page; paintTenantTable(); },
   });
@@ -119,11 +150,7 @@ createFilterToolbar(document.getElementById("demo-filter-toolbar"), {
   }],
   debounceMs: 200,
   onChange: (state) => {
-    tableState.q = state.q;
-    tableState.status = state.filters.status || "";
-    tableState.page = 1;
     document.getElementById("demo-filter-state").textContent = JSON.stringify(state, null, 2);
-    paintTenantTable();
   },
 });
 

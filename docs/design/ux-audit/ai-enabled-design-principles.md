@@ -107,6 +107,9 @@ Tooling **normalizes** legacy `principleId` values to the canonical ids above be
 | `AI.APP.WORKFLOW_CONTINUITY` | Do panels, tabs, and routes preserve sense of place? | Orientation cues; stable chrome |
 | `AI.APP.DENSITY_BALANCE` | Is information dense without feeling chaotic (ops/console contexts)? | Grouping, labeling, affordances |
 | `AI.APP.WORKFLOW_RISK_GUARDRAILS` | Are destructive or irreversible actions guarded proportionately? | Confirm steps; scope labels; undo where feasible |
+| `AI.APP.HONEST_PROGRESS` | Does the default lens avoid performing “done” (fake %, mock completeness, idle green bars)? | Progress copy vs empty/idle workspace; decorative completion without job receipt |
+| `AI.APP.CONTROL_TYPE_FIT` | Is the right primitive used for the job (table vs tiles, `Swz` vs `Fwb`, inspector vs second page)? | Record-set gallery where operators need scan/compare; lifecycle bar used as wizard |
+| `AI.APP.VIZ_QUESTION_FIT` | Does chart topology match the analytical question (time series vs exposure matrix vs rank table)? | Wrong graph type for stated question; unlabeled node-link where table/heatmap fits |
 
 ## Forms, dashboards, and states
 

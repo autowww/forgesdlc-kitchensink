@@ -1,0 +1,2 @@
+# Optional: enables YAML in [KSUX] speaker-note blocks.
+PyYAML>=6,<7

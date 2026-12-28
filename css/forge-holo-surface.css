@@ -1,0 +1,36 @@
+/**
+ * Hol — ForgeHoloSurface operator accent (subtle depth, reduced-motion safe).
+ */
+.forge-holo-surface {
+  position: relative;
+  border-radius: 10px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.35),
+    rgba(217, 119, 6, 0.25),
+    rgba(6, 182, 212, 0.2)
+  );
+}
+
+.forge-holo-surface__inner {
+  border-radius: 9px;
+  background: var(--forge-surface, #fff);
+  padding: 0.85rem 1rem;
+  min-height: 3.5rem;
+}
+
+.forge-holo-surface--interactive {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forge-holo-surface--interactive:hover {
+    transform: translateY(-1px);
+  }
+}
+
+[data-bs-theme='dark'] .forge-holo-surface__inner {
+  background: var(--forge-surface, #111827);
+}

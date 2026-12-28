@@ -52,7 +52,39 @@
               "wiki_functionality": { "type": "number" }
             }
           },
-          "requires_dual_wiki_gate": { "type": "boolean", "default": false }
+          "requires_dual_wiki_gate": { "type": "boolean", "default": false },
+          "purpose": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "description": "Ordered scenario steps; when omitted, path + actions form one implicit step.",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["type"],
+                    "properties": {
+                      "type": { "enum": ["click", "wait", "goto_tab", "goto_rail", "fill"] },
+                      "selector": { "type": "string" },
+                      "role": { "type": "string" },
+                      "name": { "type": "string" },
+                      "name_regex": { "type": "string" },
+                      "ms": { "type": "integer" },
+                      "value": { "type": "string" },
+                      "within": { "type": "string" },
+                      "exact": { "type": "boolean" },
+                      "first": { "type": "boolean" }
+                    }
+                  }
+                },
+                "capture": { "type": "boolean", "default": true }
+              }
+            }
+          }
         }
       }
     }

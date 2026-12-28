@@ -1,0 +1,44 @@
+id: ENT.APP.11
+title: Earn data trust through provenance and honest hydration
+
+related_principles:
+  - ENT.APP.03
+
+recommended_components:
+  - ForgeProvenancePanel
+  - ForgeFreshnessIndicator
+  - ForgeJobCenter
+  - ForgeStatusBanner
+  - ForgeDiagnosticPanel
+  - ForgeKeyValueGrid
+  - ForgeOperationProgress
+
+recommended_composition:
+  - name: ForgeAsyncOperation
+    status: shipped
+    module: js/ks-async-operation.js
+    hash: Fao
+  - name: ForgeJobCenter
+    status: shipped
+    module: js/ks-job-center.js
+    hash: Fjc
+
+required_states:
+  - cached
+  - hydrating
+  - fresh
+  - stale
+  - loading
+  - partial
+  - error
+  - provenance-visible
+  - predictive-refresh-pending
+
+audit_rules:
+  - DET.APP.DATA_PROVENANCE
+  - DET.APP.SECTION_LOAD_STATE
+  - DET.APP.DATA_REFRESH_STALENESS
+  - AI.APP.DATA_TRUST_CLARITY
+
+known_gaps:
+  - Predictive refresh scheduling remains a consumer integration concern; KS exposes freshness and job-center hooks only.

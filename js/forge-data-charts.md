@@ -31,3 +31,12 @@
 
 - `ForgeDataCharts.mount(container, { kind, data?, url?, options? })`
 - `ForgeDataCharts.mountAll(document)` — finds `[data-ks-chart][data-ks-chart-kind]` with optional `data-ks-chart-url` or `data-ks-chart-json`.
+
+## Live candle grid (`forge-live-candles.js`)
+
+High-frequency **5-second** slices aggregated to **5-minute** OHLC in a **Web Worker**; one shared canvas paints many ticker slots (default **26** bars = `2 × L13`). Load after chart CSS:
+
+- `ForgeLiveCandles.mount(container, { seriesIds, labels, visibleBars, workerUrl, height })`
+- Returns `{ ingest, setClosedBars, patchForming, playTape, destroy, getFrameMs }`
+
+Worker: `forge-live-candles-worker.js` (same directory as the main script or `/vendor/ks-charts/js/`).

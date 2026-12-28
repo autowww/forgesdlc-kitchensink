@@ -6,7 +6,9 @@ import {
   buildAiAuditBatches,
   extractJsonFromAgentText,
   filterScoreableAiFindings,
+  MARKETING_AI_PRINCIPLE_IDS,
   normalizeAiFinding,
+  resolveAiReviewContract,
   selectLikelySourceFiles,
   shouldMergeAiFindingForScoreGate,
 } from '../lib/ai-audit-batches.js';
@@ -166,4 +168,14 @@ test('aggregateAiAuditResults normalizes findings and parse errors', () => {
   assert.equal(data.findings[0].screenshotOrDomEvidence, 'Hero lacks governance strip');
   assert.equal(data.findings[0].confidence, 0.85);
   assert.match(markdown, /Candidate deterministic rule:/);
+});
+
+test('resolveAiReviewContract app scope uses Studio pack AI ids not marketing six', () => {
+  const app = resolveAiReviewContract('app');
+  assert.ok(app.principleIds.includes('AI.APP.DENSITY_BALANCE'));
+  assert.ok(app.principleIds.includes('AI.APP.HONEST_PROGRESS'));
+  assert.ok(!app.principleIds.includes('AI.CREDIBILITY.NO_OVERCLAIM'));
+  assert.notDeepEqual(app.principleIds, MARKETING_AI_PRINCIPLE_IDS);
+  const marketing = resolveAiReviewContract('marketing');
+  assert.deepEqual(marketing.principleIds, MARKETING_AI_PRINCIPLE_IDS);
 });

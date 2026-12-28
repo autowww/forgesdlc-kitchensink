@@ -1,0 +1,14 @@
+## UX lane: layout
+
+Assess **layout and information architecture only** for this pass.
+
+Focus:
+- One primary job in the first viewport (`DET.STUDIO.JOB_BUDGET`, `DET.APP.TAB_PANEL`)
+- Page identity and rail alignment (`DET.STUDIO.H1`, `DET.STUDIO.TITLE_NAV_MATCH`, `DET.APP.PERSISTENT_CHROME`)
+- Peer jobs behind tabs or lenses (`Svc`, `Wlc`, `Cap`)
+- Record-set surfaces (`DET.APP.RECORD_SET_TABLE`, `Dtb`, `Fqw`)
+- Structural wiki/graph continuity on wiki routes only
+
+Do **not** emit component-density, flow-sequence, or copy-polish suggestions in this lane.
+
+Emit at most **3** `prioritized_suggestions` for this lane only. Set `ux_lane: "layout"` on every suggestion.

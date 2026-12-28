@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-workflow-metrics-interface",
+    "title": "ForgeWorkflowMetrics",
+    "sourcePptx": "forge-workflow-metrics-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_workflow_metrics",
+      "title": "ForgeWorkflowMetrics",
+      "archetype": "generic-screen",
+      "primaryJob": "Governed enterprise-app surface for **ENT.APP.10**.",
+      "entity": "forge-workflow-metrics",
+      "states": [
+        "drilldown-available",
+        "empty",
+        "error",
+        "loading"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-workflow-metrics-title",
+          "role": "screen-title",
+          "text": "ForgeWorkflowMetrics",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-workflow-metrics-summary",
+          "role": "summary",
+          "text": "Governed enterprise-app surface for **ENT.APP.10**.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

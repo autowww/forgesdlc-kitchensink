@@ -2,7 +2,18 @@
 
 This page is a **Studio operations** surface (lists, filings, ingest, analysis, company hub sub-tabs).
 
-- **wiki_functionality** axis: score **N/A as 100** — do not penalize missing wiki affordances.
-- Primary job examples: review one list scope; run one pipeline stage; inspect one issuer summary.
-- Secondary jobs belong behind **Svc** tabs (Screen, Alerts, Compare, Charts) — not simultaneous peer panels.
+### Phase 1 — Functionality
+
+- Infer the **single operator job** from route title + wiki cross-links (if any). Record in `functionality_summary.intended_job`.
+- **wiki_functionality** axis: score **N/A as 100** — do not penalize missing dual-wiki affordances.
+
+### Phase 2 — Layout / IA (screenshot first)
+
+- Primary job in first viewport; secondary jobs behind **Svc** tabs (Screen, Alerts, Compare, Charts) — not simultaneous peer panels.
+- **Ingest-as-mode:** MCP/harvest/pipeline configuration is not the analyst default lens — tuck behind **Wlc** Advanced or a secondary **Svc** tab (`AI.ONBOARDING.PROGRESSIVE_DISCLOSURE`).
+- Rank `job_budget` / `page_identity` **layout-phase** suggestions before control-density fixes.
+
+### Phase 3 — Controls and copy
+
+- Button groups, primary CTA, outcome-led lead copy — **after** layout items.
 - Cross-links to wiki/graph are fine; do not require dual-wiki evidence paths on non-wiki pages.

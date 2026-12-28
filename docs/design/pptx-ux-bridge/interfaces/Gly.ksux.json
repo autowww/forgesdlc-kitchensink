@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "layout-gallery-interface",
+    "title": "Gallery layout",
+    "sourcePptx": "layout-gallery-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "docs",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "layout_gallery",
+      "title": "Gallery layout",
+      "archetype": "gallery",
+      "primaryJob": "Figure-first browse experience for thumbnails, screenshots, or catalog tiles with optional captions.",
+      "entity": "layout-gallery",
+      "states": [
+        "**Default:** stable layout chrome and main content visible.",
+        "**Interactive:** expand/collapse, modal, or nav open states only where the page or chrome contract includes those behaviors\u2014preserve focus management documented under Accessibility.",
+        "**Loading / empty:** museum pages should still render landmarks if a section has no examples; consumer pages should print helpful empty copy (not blank silence).",
+        "**Reduced motion:** decorative motion (backgrounds, carousels) must degrade when users prefer reduced motion (`Ksj` / `Ksc` coordination)."
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.55,
+      "reviewRequired": true,
+      "elements": [
+        {
+          "id": "layout-gallery-title",
+          "role": "screen-title",
+          "text": "Gallery layout",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-gallery-summary",
+          "role": "summary",
+          "text": "Figure-first browse experience for thumbnails, screenshots, or catalog tiles with optional captions.",
+          "confidence": 0.85
+        },
+        {
+          "id": "layout-gallery-nav",
+          "role": "navigation",
+          "text": "Persistent navigation",
+          "confidence": 0.85,
+          "componentHint": {
+            "hash": "Hbk"
+          }
+        }
+      ]
+    }
+  ]
+}

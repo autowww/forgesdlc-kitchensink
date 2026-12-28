@@ -135,6 +135,49 @@ Scoped to **KS-driven** sites (`rulesScope` `ks` / `auto` when repo or DOM detec
 | `DET.APP.BULK_ACTION_SCOPE` | Bulk/destructive toolbars state selected count/scope before execution. | DOM |
 | `DET.APP.DATA_REFRESH_STALENESS` | Data-heavy panels show last-updated/stale signal and refresh/retry action. | DOM |
 | `DET.APP.CLIENT_ERROR_LOG_CLEAN` | Scenario step interactions produce no console/page errors (post-step capture). | Playwright |
+| `DET.APP.PROGRESS_BOUND_TO_JOB` | Progress bars/gauges must not show complete (≥99% or “100%”/“complete”) while workspace is empty, idle, or error. | DOM / `Fao` |
+| `DET.APP.DEFAULT_LENS_NO_DEMO` | Default lens/route must not show visible `[data-demo]`/`[data-mock]` or primary Demo/Sample/Mock CTA without Advanced/`Svc` sample mode. | DOM |
+| `DET.APP.RECORD_SET_TABLE` | Scan/compare/bulk on ≥8 selectable records needs primary `table`/`[role=table]` (`Dtb`/`Fqw`), not a tile gallery with bulk toolbar. | DOM |
+| `DET.APP.LIFECYCLE_NOT_WIZARD` | `Fwb` stage bar must not be the only Back/Next stepper—use `Swz` for user-driven steps. | DOM |
+| `DET.APP.DATA_PROVENANCE` | Data regions expose source, scope, and as-of timestamp (or cached/served-from labels). | DOM |
+| `DET.APP.SECTION_LOAD_STATE` | Each `[data-studio-region]` or major panel shows its own loading/stale/error state—not only page chrome. | DOM |
+| `DET.APP.GLOSSARY_A11Y` | Domain terms on the page link to definition (`Fch`, `abbr[title]`, or glossary anchor) before heavy reuse. | DOM |
+
+### det-app-progress-bound-to-job
+
+`DET.APP.PROGRESS_BOUND_TO_JOB` fails when `[role=progressbar]`, `.progress-bar`, or `Fao` surfaces show completion while `[data-studio-primary-state="empty"|"idle"|"error"]` (or equivalent empty/error region) is visible. Bind async progress to real job receipts; hide or reset when idle.
+
+Handbook: [`rule-pages/det-app-progress-bound-to-job.md`](rule-pages/det-app-progress-bound-to-job.md). Residual judgment: **`AI.APP.HONEST_PROGRESS`**.
+
+### det-app-default-lens-no-demo
+
+Sibling of **`DET.APP.DEMO_DISCLOSURE`**: disclosure labels sample regions on any lens; this rule guards the **default** analyst path. Sample data on an explicitly selected Advanced/Sample tab with visible labeling passes.
+
+Handbook: [`rule-pages/det-app-default-lens-no-demo.md`](rule-pages/det-app-default-lens-no-demo.md).
+
+### det-app-record-set-table
+
+When the primary job is row scan, compare, or bulk actions on a comparable record set (select-all, bulk toolbar, ≥8 selectable cards) and no primary table is present, fail. Do **not** overload **`DET.APP.TILE_AFFORDANCE`** for record-set jobs.
+
+Handbook: [`rule-pages/det-app-record-set-table.md`](rule-pages/det-app-record-set-table.md). Residual judgment: **`AI.APP.CONTROL_TYPE_FIT`**.
+
+### det-app-lifecycle-not-wizard
+
+`Fwb` / `.ks-fe-stagebar` models **system lifecycle** (pipeline stages), not user-driven wizards. Fail when Back/Next (or “Step N”) are the only primary navigation and no `Swz` step list exists. True wizards remain under **`DET.APP.WIZARD_PROGRESS_CONTROLS`**.
+
+Handbook: [`rule-pages/det-app-lifecycle-not-wizard.md`](rule-pages/det-app-lifecycle-not-wizard.md). Residual judgment: **`AI.APP.CONTROL_TYPE_FIT`**.
+
+### det-app-data-provenance
+
+`DET.APP.DATA_PROVENANCE` fails when a data-heavy region shows values without source, scope, or as-of metadata (`Fpv`, `data-provenance`, or equivalent). Cached snapshots must be labeled until live hydration completes. Sibling of **`DET.APP.DATA_REFRESH_STALENESS`** under **`ENT.APP.11`**.
+
+### det-app-section-load-state
+
+`DET.APP.SECTION_LOAD_STATE` fails when only page-level chrome shows loading/stale/error while nested panels (`[data-studio-region]`, tables, charts, inspectors) appear fully loaded or blank. Each major region owns its state per **`ENT.APP.11`**. Residual judgment: **`AI.APP.DATA_TRUST_CLARITY`**.
+
+### det-app-glossary-a11y
+
+`DET.APP.GLOSSARY_A11Y` fails when domain terms or acronyms repeat without an in-context definition (`Fch`, `abbr[title]`, or glossary link). Residual judgment: **`AI.APP.TERM_EXPLAINABILITY`**.
 
 ## Studio / enterprise operator apps (`DET.STUDIO.*`)
 
@@ -146,11 +189,13 @@ Scoped to **Studio SPAs** (`main.fc-main`, `.fc-app-rail`, `[data-studio-workspa
 |---------|-------------------------|------------------|
 | `DET.STUDIO.H1` | Workspace exposes a visible `h1` with non-empty text. | DOM (`page.json`) |
 | `DET.STUDIO.TITLE_NAV_MATCH` | Normalized `h1` matches active app-rail label (`.fc-app-rail__btn--active` or `[aria-current="page"]`). | DOM |
-| `DET.STUDIO.JOB_BUDGET` | Without `[role=tablist]`: ≤2 `h2` (warn), ≤4 `h2` (pass). Without tabs: >4 `h2` fails (competing scroll jobs). With tablist: secondary jobs may live in panels. | DOM |
+| `DET.STUDIO.JOB_BUDGET` | Without `[role=tablist]`: ≤2 `h2` (warn), >4 `h2` (fail). Without tabs: **`visible_peer_job_regions` ≥ 2** fails (table + ingest form + graph canvas counted as peer regions). **`Foi` inspector beside a table is one job, not a peer.** With tablist: secondary jobs may live in hidden panels. **Studio shell only** (`main.fc-main`, `[data-studio-workspace]`, `.fc-app-rail`). | DOM / `page.json` |
 | `DET.STUDIO.MECHANISM_LEAD` | Lead paragraph (after `h1`) uses outcome verbs before mechanism-only vocabulary (harvest, API, pipeline, EDGAR, XBRL). | Text heuristic |
 | `DET.STUDIO.FULLPAGE_SHOT` | Nested scroll root expanded for capture; screenshot height ≥ 90% of scroll height when content > 900px. | `capture-page.mjs` |
 | `DET.STUDIO.HASH` | At least one `data-ks-hash` on governed roots. | DOM |
 | `DET.STUDIO.TESTID` | At least one `data-testid` for automation anchors. | DOM |
+
+**Peer job regions:** `capture-page.mjs` emits `visible_peer_job_regions` by counting simultaneously visible **table** (`table` / `[role=table]`), **ingest/form** (`[data-studio-ingest]`, `.fm-ingest-panel`, …), and **graph** (`canvas[data-studio-graph]`, `.fm-graph-canvas`) inside the workspace. Hidden/unselected `Svc` panels and **`Foi`** inspector panes are excluded. Marketing landings without Studio shell skip this check.
 
 **Machine pack:** `tools/studio-ux-pdca/lib/enterprise-app-ruleset.json`. **Standard:** [`forge-enterprise-app-ux-standard.md`](../forge-enterprise-app-ux-standard.md).
 

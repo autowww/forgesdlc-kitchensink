@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-inspection-workspace-interface",
+    "title": "ForgeInspectionWorkspace",
+    "sourcePptx": "forge-inspection-workspace-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_inspection_workspace",
+      "title": "ForgeInspectionWorkspace",
+      "archetype": "generic-screen",
+      "primaryJob": "Governed enterprise-app surface for **ENT.APP.08**.",
+      "entity": "forge-inspection-workspace",
+      "states": [
+        "assign",
+        "comment-thread-open",
+        "compare",
+        "handoff-pending",
+        "inspect"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-inspection-workspace-title",
+          "role": "screen-title",
+          "text": "ForgeInspectionWorkspace",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-inspection-workspace-summary",
+          "role": "summary",
+          "text": "Governed enterprise-app surface for **ENT.APP.08**.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

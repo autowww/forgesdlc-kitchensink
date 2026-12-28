@@ -1,0 +1,25 @@
+{
+  "rank": 1,
+  "id": "ingest-peer-jobs-behind-tabs",
+  "implementation_phase": "layout",
+  "title": "Hide ingest form behind Wlc Advanced tab",
+  "axis": "job_budget",
+  "rule_id": "DET.STUDIO.JOB_BUDGET",
+  "severity": "major",
+  "expected_uplift": "high",
+  "uplift_rationale": "Analyst table and ingest form are both expanded — two peer jobs on one scroll",
+  "suggested_ks_component": "Wlc",
+  "evidence": "Above-fold: filings table and ingest MCP panel both visible without tabs",
+  "plan": [
+    "Goal: one primary analyst table job on default lens",
+    "Rule: DET.STUDIO.JOB_BUDGET",
+    "KS: Wlc lens selector — Standard vs Advanced ingest"
+  ],
+  "do": [
+    "Remount ingest MCP panel behind Wlc Advanced lens",
+    "Keep filings table as the only visible peer region on Standard lens",
+    "Preserve deep link to ingest via ?lens=advanced"
+  ],
+  "check": ["pytest -q"],
+  "adjust": ["If Advanced users need ingest visible, use Svc tab not simultaneous panels"]
+}

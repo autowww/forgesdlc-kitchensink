@@ -27,6 +27,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Hbk.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -55,6 +57,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Chp.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -83,6 +87,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Prd.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -111,6 +117,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Shw.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -139,6 +147,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Ldg.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -167,6 +177,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Mkt.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -195,6 +207,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Lst.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -223,6 +237,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Gly.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: layouts
     aliases: []
     parent_hash: null
@@ -251,6 +267,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Spl.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -279,6 +297,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Idx.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -307,6 +327,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Tkn.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -335,6 +357,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Ctr.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -363,6 +387,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Nav.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -391,6 +417,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Srf.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -419,6 +447,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Pnz.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -447,6 +477,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Enm.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -475,6 +507,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fag.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -503,6 +537,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Lyt.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -531,6 +567,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Slt.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -559,6 +597,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Ndr.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -587,6 +627,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Frp.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -615,6 +657,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Rpl.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -643,6 +687,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Kcm.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -671,6 +717,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Dcs.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -699,6 +747,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Dca.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -727,6 +777,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Dce.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -755,6 +807,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Dgm.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -783,6 +837,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Sgb.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -811,6 +867,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Mtn.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -839,6 +897,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fam.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: showcase-pages
     aliases: []
     parent_hash: null
@@ -867,6 +927,68 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Lvg.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: page
+    emits_html: true
+  - family: showcase-pages
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Uxi
+    name: UX interface spokes
+    slug: ux-interface
+    type: page
+    status: active
+    source_paths:
+      - generator/pages/ux_interface.py
+    source_symbols:
+      - ux_interface
+    root_selector: main#main
+    contract: docs/design/catalog/pages/Uxi-ux-interface.md
+    contract_status: own
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/ux-interface.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    category: page
+    emits_html: true
+  - family: showcase-pages
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: wKG
+    name: PPTX UX bridge
+    slug: pptx-ux-bridge
+    type: page
+    status: active
+    source_paths:
+      - generator/pages/pptx_ux_bridge.py
+    source_symbols:
+      - pptx_ux_bridge
+    root_selector: main#main
+    contract: docs/design/catalog/pages/wKG-pptx-ux-bridge.md
+    contract_status: own
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/pptx-ux-bridge.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/wKG.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    category: page
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -895,6 +1017,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vsp.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -923,6 +1047,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vhb.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -951,6 +1077,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vcp.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -979,6 +1107,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vpd.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -1007,6 +1137,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vmk.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -1035,6 +1167,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vlg.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: layout-previews
     aliases: []
     parent_hash: null
@@ -1063,6 +1197,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Vln.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: layout-preview
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1091,6 +1227,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Tdc.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1119,6 +1257,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fkg.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1147,6 +1287,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fsb.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1175,6 +1317,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fvw.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1203,6 +1347,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fdg.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1231,6 +1377,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fwb.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1259,6 +1407,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fen.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1287,6 +1437,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Frh.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1315,6 +1467,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fda.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1343,6 +1497,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Wlc.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1371,6 +1527,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fes.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1399,6 +1557,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fas.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1427,6 +1587,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fdr.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1455,6 +1617,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fsm.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1483,6 +1647,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Fop.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1511,6 +1677,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Ffi.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1539,6 +1707,8 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Foi.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1567,6 +1737,38 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Far.png
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
+  - family: react-primitives
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: Zoom toolbar buttons are named. Edge titles repeat the link label and weight.
+    responsive_notes: The canvas fills the viewport and scrolls by pan rather than growing the page.
+    owner: forge-ks
+    last_reviewed: null
+    notes: Stroke width uses a numeric weight only. A missing weight stays thin.
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Gwt
+    name: ForgeWeightedGraph
+    slug: forge-weighted-graph
+    type: react-primitive
+    status: active
+    source_paths:
+      - react/ForgeWeightedGraph.tsx
+    source_symbols:
+      - ForgeWeightedGraph
+    root_selector: "[data-ks-react-root]"
+    contract: docs/design/catalog/primitives/FAM-react-primitives.md
+    contract_status: family-covered
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/forge-react-primitives.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Gwt.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    category: react-primitive
+    emits_html: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -1589,6 +1791,7 @@ entries:
       - Ffi
       - Foi
       - Far
+      - Gwt
     accessibility_notes: null
     responsive_notes: null
     owner: forge-ks
@@ -1621,6 +1824,7 @@ entries:
       - react/ForgeFreshnessIndicator.tsx
       - react/ForgeObjectInspector.tsx
       - react/ForgeAccessReason.tsx
+      - react/ForgeWeightedGraph.tsx
     source_symbols:
       - TileDropdownControl
       - ForgeKeyValueGrid
@@ -1640,6 +1844,7 @@ entries:
       - ForgeFreshnessIndicator
       - ForgeObjectInspector
       - ForgeAccessReason
+      - ForgeWeightedGraph
     root_selector: null
     contract: docs/design/catalog/primitives/FAM-react-primitives.md
     contract_status: own
@@ -1647,6 +1852,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: primitive-family
+    emits_html: false
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1675,6 +1882,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1703,6 +1912,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1731,6 +1942,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1759,6 +1972,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1787,6 +2002,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1815,6 +2032,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1843,6 +2062,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1871,6 +2092,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1899,6 +2122,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1927,6 +2152,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1955,6 +2182,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -1983,6 +2212,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2011,6 +2242,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2039,6 +2272,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2067,6 +2302,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2095,6 +2332,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2123,6 +2362,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2151,6 +2392,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2179,6 +2422,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2207,6 +2452,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2235,6 +2482,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2263,6 +2512,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2291,6 +2542,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2319,6 +2572,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2347,6 +2602,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2375,6 +2632,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2403,6 +2662,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2431,6 +2692,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2459,6 +2722,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2487,6 +2752,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: enterprise-app
     aliases: []
     parent_hash: null
@@ -2515,6 +2782,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: true
+    category: app-composition
+    emits_html: true
   - family: css-styles
     aliases: []
     parent_hash: null
@@ -2564,6 +2833,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: stylesheet-family
+    emits_html: false
   - family: js-modules
     aliases: []
     parent_hash: null
@@ -2639,6 +2910,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: interaction-family
+    emits_html: false
   - family: svg-assets
     aliases: []
     parent_hash: null
@@ -2744,6 +3017,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: diagram-family
+    emits_html: false
   - family: python-components
     aliases: []
     parent_hash: null
@@ -2780,6 +3055,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: python-renderer-family
+    emits_html: false
   - family: docs-terminology
     aliases: []
     parent_hash: null
@@ -2804,6 +3081,10 @@ entries:
       - docs/design/lenses-studio-shell.md
       - docs/design/wizard-flow-studio.md
       - docs/PAGE-LAYOUT-TAXONOMY.md
+      - docs/design/pptx-ux-bridge/README.md
+      - docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md
+      - docs/design/pptx-ux-bridge/02-ks-target-translation.md
+      - docs/design/pptx-ux-bridge/03-pptx-visual-fidelity.md
     source_symbols: []
     root_selector: null
     contract: docs/design/catalog/page-types/Kdt-fam-design-terminology.md
@@ -2812,6 +3093,8 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: design-documentation
+    emits_html: false
   - family: showcase-react-app
     aliases: []
     parent_hash: null
@@ -2839,6 +3122,8 @@ entries:
     screenshot_url: null
     screenshot_status: planned
     emit_marker_in_showcase: false
+    category: showcase-app
+    emits_html: false
   - family: museum
     aliases: []
     parent_hash: null
@@ -2866,6 +3151,39 @@ entries:
     screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Msm.png
     screenshot_status: planned
     emit_marker_in_showcase: false
+    category: desktop-interface
+    emits_html: true
+  - family: forge-live-candles
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: Canvas grid; ticker labels are text-only.
+    responsive_notes: ResizeObserver reflows slot grid on container resize.
+    owner: forge-ks
+    last_reviewed: null
+    notes: Mock IBKR 5s stream experiment; 26-bar cap (2x L13).
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Lcv
+    name: Live candle grid
+    slug: live-candle-grid
+    type: component
+    status: active
+    source_paths:
+      - js/forge-live-candles.js
+      - js/forge-live-candles-worker.js
+    source_symbols:
+      - ForgeLiveCandles.mount
+    root_selector: canvas[data-ks-type="live-candle-grid"]
+    contract: docs/design/catalog/components/Lcv-live-candle-grid.md
+    contract_status: own
+    showcase_url: null
+    screenshot_url: null
+    screenshot_status: planned
+    emit_marker_in_showcase: false
+    category: component
+    emits_html: true
   - family: forge-autodoc
     aliases: []
     parent_hash: null
@@ -2894,3 +3212,5 @@ entries:
     screenshot_url: null
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
+    category: library-consumer
+    emits_html: true

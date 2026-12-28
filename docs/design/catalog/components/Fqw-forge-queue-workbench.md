@@ -4,6 +4,8 @@
 
 Filter toolbar + data table + selection-scoped sticky actions + saved views. Implemented in `js/ks-queue-workbench.js`. Showcase: `enterprise-app-compositions.html` `#sec-eac-queue`.
 
+**PPTX–UX bridge seed:** [`docs/design/pptx-ux-bridge/interfaces/Fqw.ksux.json`](../../pptx-ux-bridge/interfaces/Fqw.ksux.json) (machine contract; regenerate PPTX via `tools/pptx-ux-bridge/harness/bin/ksux.mjs`).
+
 ## Purpose
 
 Operational queue workbench for ENT.APP.05—compose `Ftb`, `Dtb`, and `Sab` with saved views, freshness signal, and bulk selection scope.

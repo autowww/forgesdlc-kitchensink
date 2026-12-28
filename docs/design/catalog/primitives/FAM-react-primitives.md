@@ -22,6 +22,7 @@ source_paths:
   - react/ForgeFreshnessIndicator.tsx
   - react/ForgeObjectInspector.tsx
   - react/ForgeAccessReason.tsx
+  - react/ForgeWeightedGraph.tsx
 showcase_url: "https://ks.forgesdlc.com/showcase/forge-react-primitives.html"
 screenshot_url: null
 screenshot_status: "not-applicable"
@@ -67,10 +68,13 @@ Each child hash uses **contract_status: family-covered** pointing to this file:
 | Ffi | ForgeFreshnessIndicator | Data freshness + refresh |
 | Foi | ForgeObjectInspector | Desktop side-panel inspector |
 | Far | ForgeAccessReason | Permission/read-only explanation |
+| Gwt | ForgeWeightedGraph | Zoomable graph; stroke width follows a present numeric weight |
 
 ## Expected look
 
-Dark Forge studio chrome: readable sans-serif body, monospace accents where data literals appear, cyan/amber signals for state—not traffic-light carnival. Components align to a 4px baseline grid; shadows and borders stay subtle. Matches [forge-enterprise-ai-website-standard.md](../../../design/forge-enterprise-ai-website-standard.md).
+Dark Forge studio chrome is the default: readable sans-serif body, monospace accents where data literals appear, cyan/amber signals for state—not traffic-light carnival. Components align to a 4px baseline grid; shadows and borders stay subtle. Matches [forge-enterprise-ai-website-standard.md](../../../design/forge-enterprise-ai-website-standard.md).
+
+Light mode (`html[data-bs-theme="light"]`, `css/forge-light-theme.css`) maps `--le-*` to `--forge-surface` / `--forge-text` so `Fsb` banners, inspectors, stage bars, and tables stay dark-on-light. Do not leave charcoal `--le-bg-elevated` fallbacks when Forge light tokens are active.
 
 ## Anatomy
 
@@ -126,6 +130,7 @@ Dark Forge studio chrome: readable sans-serif body, monospace accents where data
 | Ffi | Stale data signal + refresh | ENT.APP.03, ENT.APP.05 | `DET.APP.DATA_REFRESH_STALENESS` |
 | Foi | Desktop object inspector panel | ENT.APP.08 | `AI.APP.WORKFLOW_CONTINUITY` |
 | Far | Why read-only / denied | ENT.APP.06 | `DET.APP.DISABLED_REASON` |
+| Gwt | Navigate a directed graph: zoom, pan, select a node or link. Stroke width uses the edge weight when a number is present; a missing weight stays thin. `demand_signal` and `lineage` links are dashed. | ENT.APP.08 | — |
 
 YAML contracts: [`enterprise-app/README.md`](../../enterprise-app/README.md).
 

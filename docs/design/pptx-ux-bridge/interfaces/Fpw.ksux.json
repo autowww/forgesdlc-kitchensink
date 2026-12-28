@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-persistent-workspace-interface",
+    "title": "ForgePersistentWorkspace",
+    "sourcePptx": "forge-persistent-workspace-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_persistent_workspace",
+      "title": "ForgePersistentWorkspace",
+      "archetype": "generic-screen",
+      "primaryJob": "Governed enterprise-app surface for **ENT.APP.02**.",
+      "entity": "forge-persistent-workspace",
+      "states": [
+        "conflict",
+        "dirty",
+        "draft-available",
+        "restored",
+        "saved",
+        "saving"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-persistent-workspace-title",
+          "role": "screen-title",
+          "text": "ForgePersistentWorkspace",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-persistent-workspace-summary",
+          "role": "summary",
+          "text": "Governed enterprise-app surface for **ENT.APP.02**.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

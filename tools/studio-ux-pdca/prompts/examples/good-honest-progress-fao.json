@@ -1,0 +1,25 @@
+{
+  "rank": 1,
+  "id": "honest-progress-fao",
+  "implementation_phase": "layout",
+  "title": "Bind progress bar to active ingest job",
+  "axis": "job_budget",
+  "rule_id": "DET.APP.PROGRESS_BOUND_TO_JOB",
+  "severity": "major",
+  "expected_uplift": "high",
+  "uplift_rationale": "Progress shows 100% while pipeline workspace is empty — operators cannot trust status",
+  "suggested_ks_component": "Fao",
+  "evidence": "Below-fold: aria-valuenow=100 on progressbar while empty-state heading is visible",
+  "plan": [
+    "Goal: progress reflects real job receipts only",
+    "Rule: DET.APP.PROGRESS_BOUND_TO_JOB",
+    "KS: ForgeAsyncOperation (Fao)"
+  ],
+  "do": [
+    "Remount ingest status as Fao tied to job id from API",
+    "Hide or reset progress when workspace primary state is empty",
+    "Show last-updated timestamp when idle"
+  ],
+  "check": ["pytest -q"],
+  "adjust": ["Keep indeterminate spinner for unknown state instead of fake 100%"]
+}

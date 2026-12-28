@@ -42,6 +42,7 @@ Use **`type(scope): imperative summary`**. Common **scopes**:
 | `css` | `css/` themes |
 | `js` | `js/` client scripts |
 | `generator` | `generator/build-showcase.py` and related |
+| `pptx-ux-bridge` | `tools/pptx-ux-bridge/`, `docs/design/pptx-ux-bridge/`, `.cursor/rules/*ksux*`, showcase hub `pptx-ux-bridge` (`wKG`) |
 | `forge_autodoc` | `forge-autodoc/forge_autodoc/` — Markdown handbook builder (tests under `forge-autodoc/tests/`) |
 | `assets` | `assets/svg/` and shared static assets |
 

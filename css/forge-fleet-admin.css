@@ -795,3 +795,72 @@
       font-size: 0.78rem;
       line-height: 1.35;
     }
+
+    /* Cluster tab — Bootstrap tokens + light-theme contrast (readable labels/metrics) */
+    #fleet-tab-cluster .table {
+      --bs-table-color: var(--bs-body-color);
+    }
+    #fleet-cluster-mesh-strip .border.rounded {
+      background: var(--forge-surface-2, var(--bs-secondary-bg));
+      border-color: var(--forge-border, var(--bs-border-color)) !important;
+    }
+    #fleet-cluster-mesh-strip .fw-semibold,
+    #fleet-cluster-nodes .h6 {
+      color: var(--bs-body-color);
+    }
+    [data-bs-theme="light"] #fleet-tab-cluster {
+      color: #0f172a;
+    }
+    [data-bs-theme="light"] #fleet-tab-cluster .text-body-secondary,
+    [data-bs-theme="light"] #fleet-tab-cluster .fleet-mono {
+      color: #334155 !important;
+    }
+    [data-bs-theme="light"] #fleet-cluster-mesh-strip .border.rounded {
+      background: #f8fafc;
+      border-color: #94a3b8 !important;
+    }
+    [data-bs-theme="light"] #fleet-tab-cluster .table {
+      --bs-table-color: #0f172a;
+      --bs-table-striped-color: #0f172a;
+      --bs-table-hover-color: #0f172a;
+    }
+    [data-bs-theme="light"] #fleet-tab-cluster .small.text-warning {
+      color: #b45309 !important;
+    }
+
+/* App shell shared with Forge Fleet admin: dark rail, wordmark, paper workspace. */
+body.fleet-admin-body:has(.fleet-app-shell) { padding-top: 0; margin: 0; background: #f4f7fc; color: #14233c; }
+.fleet-app-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; align-items: stretch; }
+.fleet-app-rail { background: #101d32; color: #e3ebfb; padding: 22px 14px 16px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.fleet-app-rail .logo { display: flex; align-items: center; gap: 11px; padding: 0 9px; }
+.fleet-app-rail .logoicon { width: 35px; height: 35px; border-radius: 11px; display: grid; place-items: center; background: #3478f5; color: #fff; font-weight: 900; font-size: 18px; }
+.fleet-app-rail .logoname { font-size: 17px; font-weight: 850; letter-spacing: -0.65px; line-height: 1.1; color: #e3ebfb; }
+.fleet-app-rail .logosub { font-size: 10px; color: #8e9db6; margin-top: 3px; letter-spacing: 0.08em; }
+.fleet-app-rail .navtitle { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: #7486a4; text-transform: uppercase; padding: 0 12px; margin-bottom: 8px; }
+.fleet-app-rail .nav { display: flex; flex-direction: column; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.fleet-app-rail .nav-item { list-style: none; }
+.fleet-app-rail a.nav-link,
+.fleet-app-rail .nav-link,
+.fleet-app-rail .navbtn { border: 0; background: transparent; color: #a6b5cc; text-align: left; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 670; width: 100%; font-size: 13px; }
+.fleet-app-rail a.nav-link:hover,
+.fleet-app-rail .nav-link:hover,
+.fleet-app-rail .navbtn:hover { color: #fff; background: #1b2c49; }
+.fleet-app-rail a.nav-link.active,
+.fleet-app-rail .nav-link.active,
+.fleet-app-rail .navbtn.active { background: #263e64; color: #fff; }
+.fleet-app-rail .asidebottom { margin-top: auto; background: #1b2a45; border-radius: 12px; padding: 12px 14px; color: #93a6c6; font-size: 11px; }
+.fleet-app-rail .asidebottom b { color: #e8f0ff; }
+.fleet-app-main { min-width: 0; background: #f4f7fc; color: #14233c; padding: 22px 28px 56px; }
+.fleet-app-main .card { background: #fff; color: #14233c; border-color: #e3eaf3; border-radius: 15px; }
+html[data-bs-theme="dark"] body.fleet-admin-body:has(.fleet-app-shell) { background: #0f1727; color: #e6edf8; }
+html[data-bs-theme="dark"] .fleet-app-main { background: #0f1727; color: #e6edf8; }
+html[data-bs-theme="dark"] .fleet-app-main .card { background: #16213a; color: #e6edf8; border-color: #243352; }
+@media (max-width: 920px) {
+  .fleet-app-shell { grid-template-columns: 1fr; }
+  .fleet-app-rail { position: relative; height: auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+  .fleet-app-rail .nav { flex-direction: row; flex-wrap: wrap; }
+  .fleet-app-rail a.nav-link,
+  .fleet-app-rail .nav-link,
+  .fleet-app-rail .navbtn { width: auto; }
+  .fleet-app-rail .asidebottom { display: none; }
+}

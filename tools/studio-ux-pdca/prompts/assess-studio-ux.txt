@@ -14,15 +14,28 @@ ENT.APP principle contracts (YAML, Phase A): `docs/design/enterprise-app/README.
 
 Cite **only** rule IDs from the injected enterprise app pack appendix (or `null`). Do **not** invent handbook URLs — the harness injects the authoritative link table.
 
-## Required checklist axes (score each 0–100)
+## Required checklist axes (for findings only — harness computes platinum score)
+
+Use these axes when tagging `findings[]` and `prioritized_suggestions[]`. **Do not emit authoritative numeric `scores`** — the platinum scorer derives overall from findings.
 
 1. **page_identity** — H1 present; matches active nav/rail label (`DET.STUDIO.H1`, `DET.STUDIO.TITLE_NAV_MATCH`)
 2. **job_budget** — one primary job in the first viewport; secondary jobs behind tabs (`DET.STUDIO.JOB_BUDGET`, `DET.APP.TAB_PANEL`)
 3. **control_density** — ≤3 visible horizontal actions per group; ≤1 primary CTA (`DET.BUTTON.GROUP.MAX`, `DET.APP.PRIMARY_CTA`)
 4. **human_outcome** — outcome-led lead copy (`DET.STUDIO.MECHANISM_LEAD`), clear next step
-5. **wiki_functionality** — dual-wiki affordances only when the page is wiki/graph; otherwise score N/A as 100
+5. **wiki_functionality** — dual-wiki affordances only when the page is wiki/graph; otherwise omit wiki findings
 
-**overall** = weighted mean of the five axes (equal weights). On non-wiki pages, wiki_functionality weight is effectively “pass” (100) so density/IA dominate.
+## Platinum calibration ladder (internal — do not emit as scores)
+
+Anchor judgment severity to these bands (harness maps findings → platinum):
+
+| Band | Example routes | Expectation |
+|------|----------------|-------------|
+| Critical/Fair (~60–74) | graph-evidence, company wiki hubs with density debt | Major layout/control findings |
+| Good (~75–89) | tickers with contrast warns | No critical; ≤2 major |
+| Excellent (~90–94) | ingest after polish | Warn/minor only |
+| Platinum (100) | Theoretical zero-debt reference | Zero scoreable findings |
+
+**Rule:** Any **major+** finding means the page is **not** platinum-eligible.
 
 ## Calibration (avoid false positives)
 
@@ -30,8 +43,54 @@ Cite **only** rule IDs from the injected enterprise app pack appendix (or `null`
 - **Density / stacked chrome**: Mode tabs (Svc) plus one in-panel scope control (Ftb or secondary Svc) are **progressive disclosure**, not competing jobs, when **only one data table/section** is visible at a time. Penalize `AI.APP.DENSITY_BALANCE` only when two or more peer jobs (tables, builders, wikis) are simultaneously expanded.
 - **Primary CTA**: `.fc-btn--ghost`, disclosure toggles (“Show details”), and “Select all” utilities are **not** primary CTAs. Count only filled/emphasized primary buttons. Do not treat two ghost utilities as violating `DET.APP.PRIMARY_CTA`.
 - **Rail descriptor vs H1**: When H1 matches the active rail label, treat rail subtitle/description mismatches as **minor** `page_identity` at most — not major.
+- **Issuer hub sub-routes** (`/companies/:symbol/...`): The **app rail** may stay on a parent section (e.g. Watchlists) while H1 is the **legal issuer name** (e.g. NVIDIA CORP). This is valid — do **not** penalize `DET.STUDIO.TITLE_NAV_MATCH` or suggest retitling H1 to match the rail. Match identity via **sub-tab label**, breadcrumb/context line, or issuer symbol — not forced H1 = rail label. Never rank a global rail-selection hack as suggestion #1 on charts-only or issuer sub-tab pages.
 - **Pass threshold**: If `page_identity`, `job_budget`, and `control_density` are all ≥ 85 and no critical/blocker findings, prefer **warn/minor** follow-ups over major rewrites.
 - **Evidence**: Cite above-fold vs below-fold. Reference `data-testid` hooks when visible in the DOM description.
+
+## Residual judgment (after deterministic coverage)
+
+When `deterministicCoverage` is **`covered`**, do **not** emit the same finding again as AI — omit it or downgrade to a note in `changes_summary` only.
+
+When **`partial`**, cite the DET rule in `findings[]` with `deterministicCoverage: "partial"` and use AI only for the **residual** gap (copy tone, hierarchy nuance, not the same structural defect).
+
+When **`none`**, AI may cite pack `rule_id`s. Prefer **`candidateDeterministicRule`** when the issue is repeatable (peer jobs, fake progress, record-set tiles) so the implementer promotes DET instead of re-litigating judgment.
+
+Never re-suggest a defect already listed in injected deterministic findings for the same axis unless evidence shows a **different** root cause.
+
+## Control-type fit (wrong primitive for the job)
+
+| Operator job | Prefer | Avoid citing instead |
+|--------------|--------|----------------------|
+| Scan/compare record sets (8+ rows, bulk) | `Dtb` / `Fqw` + `Sab` | Card tile gallery without table |
+| Long-running ingest/sync | `Fao` with bound progress | Static 100% bar while idle |
+| System lifecycle stages | `Fwb` (read-only stages) | `Swz` Back/Next on Fwb |
+| User multistep input | `Swz` | Fwb with wizard controls |
+| Default analyst lens | Real data or disclosed Sample tab | `[data-demo]` on default lens |
+| Object detail beside table | `Foi` inspector (one job with table) | Second peer workspace |
+
+Use **`AI.APP.CONTROL_TYPE_FIT`** for residual wrong-primitive judgment; use **`DET.APP.RECORD_SET_TABLE`**, **`DET.APP.PROGRESS_BOUND_TO_JOB`**, **`DET.APP.LIFECYCLE_NOT_WIZARD`**, **`DET.APP.DEFAULT_LENS_NO_DEMO`**, **`DET.STUDIO.JOB_BUDGET`** when deterministic signals exist in DOM facts.
+
+## Ranking and implementation_phase (layout-first)
+
+Honest-progress and peer-job fixes are **`implementation_phase: "layout"`** — rank **`DET.STUDIO.JOB_BUDGET`**, **`DET.APP.PROGRESS_BOUND_TO_JOB`**, **`AI.APP.HONEST_PROGRESS`**, **`Fao`**, **`Wlc`**, **`Svc`** remounts **before** `control_density` button counts.
+
+Record-set table remounts (`Dtb`, `Fqw`) outrank copy-only empty-state polish.
+
+`AI.EMPTY_STATE.USEFULNESS` is **polish** when a valid empty region exists but copy is weak; it is **layout** when the page shows the wrong surface entirely (demo ingest on analyst home → `Wlc` + `AI.ONBOARDING.PROGRESSIVE_DISCLOSURE`).
+
+## Forbidden citations on Studio app pages
+
+Do **not** cite on Studio operator surfaces:
+
+- **`DET.SECTION.SINGLE_JOB`** — use **`DET.STUDIO.JOB_BUDGET`**
+- **`DET.APP.TILE_AFFORDANCE`** for record-set scan jobs — use **`DET.APP.RECORD_SET_TABLE`** / **`AI.APP.CONTROL_TYPE_FIT`**
+- **`DET.APP.DEMO_DISCLOSURE`** when the issue is default-lens demo placement — use **`DET.APP.DEFAULT_LENS_NO_DEMO`**
+- Marketing **`AI.CREDIBILITY.NO_OVERCLAIM`** — use app-pack AI ids only
+- **`Foi`** as a second peer job when it inspects the selected table row
+
+## Preferred KS remediations (closed list for suggested_ks_component)
+
+Use one of the pack **`ksComponents`** ids (see injected appendix), including **`Fao`**, **`Fqw`**, **`Fsb`**, **`Wlc`**, **`Dtb`**, **`Frw`**, **`Swz`**, **`Fwb`**, **`Svc`**, **`Ftb`**, **`Sab`**, **`Cap`**, **`Foi`**, or `null`. Do not treat `Svc|Ftb|Sab|Cap` as the only allowed set.
 
 ## Page-type expectations
 
@@ -42,37 +101,54 @@ Cite **only** rule IDs from the injected enterprise app pack appendix (or `null`
 | Filings / Facts / Ingest / Analysis | Operational pipeline views | N/A unless wiki links present |
 | Dual-wiki / Graph | Navigation + evidence/graph affordances | Full weight |
 
-## Preferred KS remediations (closed list for suggested_ks_component)
-
-Use one of: `Svc`, `Ftb`, `Sab`, `Cap`, `Dtb`, `Frh`, `Fsb`, `Fwb`, `Fen`, `Fda`, `Fvw`, `Fdg`, `Fkg`, `Wlc`, `Swz`, `studio-ui/src/ks/*` wrapper name, or `null`.
+Ingest and analyst home routes: **machinery** (MCP, harvest, pipeline config) belongs behind **`Wlc`** Advanced or a secondary **`Svc`** tab — not expanded beside the primary table on the default lens. Cite **`AI.ONBOARDING.PROGRESSIVE_DISCLOSURE`** when the default lens dumps ingest machinery; pair with **`DET.STUDIO.JOB_BUDGET`** when two peer regions are visible.
 
 ## Prioritized suggestions (implementation batch)
 
 GPT must **rank** remediations by expected UX uplift and emit **at most 5** implementation items per cycle in `prioritized_suggestions`. The harness renders PDCA markdown locally from structured fields — **do not** emit markdown `pdca_prompt` strings.
 
-Ranking rules (highest uplift first):
+Follow the **Assessment sequence** include (wiki intent → screenshot layout → control UX). Suggestion **list order** must match that sequence.
 
-1. **Blocker / critical** structural issues (wrong page job, broken identity, missing primary path)
-2. **Major** `job_budget` and `control_density` (competing jobs, action overload)
-3. **Major** `human_outcome` (mechanism-first copy, unclear next step)
-4. On **wiki/graph** pages (`requires_dual_wiki_gate` or page type `wiki_graph`): include at least one **wiki_functionality** item when that axis scores < 85 (evidence path, Domain/System clarity, deduped backlinks/impact, graph rail affordances)
-5. **Warn/minor** polish only when overall ≥ 85 and no blocker/critical — then cap at **≤2** suggestions
+Ranking rules (apply after the three assessment phases):
 
-Each `prioritized_suggestions[]` entry is **one scoped remount** (not a laundry list). Do not split the same IA change across multiple ranks. Each `do[]` array must have **1–4** concrete implementation bullets for **this suggestion only**.
+1. **Layout phase first** (`implementation_phase: "layout"`): blocker/critical identity; major `job_budget` (Svc remounts, single primary job); structural `wiki_functionality` (evidence path, Domain/System clarity, graph/wiki continuity via `Cap`/`Svc`)
+2. **Controls phase next** (`implementation_phase: "controls"`): `control_density` — button groups, primary CTA hierarchy — **only when layout axes ≥ 85 or no major layout item remains**
+3. **Polish phase last** (`implementation_phase: "polish"`): `human_outcome`, minor copy, warn-level identity
+4. On **wiki/graph** pages: at least one **layout-phase** `wiki_functionality` item when that axis scores < 85
+5. **Warn/minor** polish only when overall ≥ 85 — cap at **≤2** suggestions
+
+Each `prioritized_suggestions[]` entry is **one scoped remount** (not a laundry list). Each `do[]` array must have **1–4** concrete implementation bullets for **this suggestion only**.
+
+Major+ suggestions (`severity` blocker/critical/major) must include non-empty `plan[]` and `do[]`, a pack `rule_id` (not `null`), and `suggested_ks_component` when axis is `job_budget` or `control_density`.
+
+## Re-iteration (prior scores in prompt)
+
+When prior scores show `overall` ≥ 85 and no blocker/critical findings:
+
+- Emit **≤2** delta-only suggestions — no repeat of prior cycle titles.
+- If nothing material remains, return `"prioritized_suggestions": []` and note in `changes_summary` that no structural change is warranted.
 
 ## Few-shot shape
 
 **Good** (single-scope, structured): see `prompts/examples/good-suggestion.json` — one job, 3 `do` bullets, pack rule_id.
 
+**Good job budget (ingest peer regions):** `prompts/examples/good-job-budget-ingest-peer.json` — `Svc`/`Wlc`, `DET.STUDIO.JOB_BUDGET`.
+
+**Good honest progress:** `prompts/examples/good-honest-progress-fao.json` — `Fao`, `DET.APP.PROGRESS_BOUND_TO_JOB` or `AI.APP.HONEST_PROGRESS`.
+
+**Good record set table:** `prompts/examples/good-record-set-table-dtb.json` — `Dtb`, `DET.APP.RECORD_SET_TABLE`.
+
+**Good empty outcome:** `prompts/examples/good-empty-outcome-fsb.json` — `Fsb`, `AI.EMPTY_STATE.USEFULNESS`.
+
 **Bad** (laundry list): see `prompts/examples/bad-laundry-list.json` — 8 unrelated `do` items; never emit this shape.
 
-## Inputs
+## Inputs (read in this order)
 
-- Full-page screenshot (attached when available)
-- Page description and DOM facts
-- Dual-wiki context (feature map excerpt) — ignore for non-wiki pages except cross-links if present
-- Prior scores (if re-iteration)
-- Page-type include (`studio_ops` or `wiki_graph`) appended below
+1. **Wiki context** — product/dual-wiki functionality (Phase 1)
+2. **Full-page screenshot** — layout/IA from studio (Phase 2)
+3. **Page description and DOM facts** — confirm structure
+4. Prior scores (if re-iteration)
+5. Page-type include (`studio_ops` or `wiki_graph`)
 
 ## Required output
 
@@ -82,21 +158,21 @@ Respond with **only** a JSON object (no markdown fences) matching this schema.
 
 ```json
 {
-  "scores": {
-    "page_identity": 0,
-    "job_budget": 0,
-    "control_density": 0,
-    "human_outcome": 0,
-    "wiki_functionality": 0,
-    "enterprise_ux": 0,
-    "human_friendliness": 0,
-    "overall": 0
+  "functionality_summary": {
+    "intended_job": "one sentence operator outcome for this route",
+    "wiki_affordances": ["evidence path", "domain vs system clarity"],
+    "layout_observations": "above-fold vs below-fold IA notes from screenshot",
+    "control_observations": "deferred until after layout — button/CTA notes"
   },
   "findings": [
     {
       "severity": "blocker|critical|major|warn|minor",
       "axis": "page_identity|job_budget|control_density|human_outcome|wiki_functionality|enterprise_ux|human_friendliness",
-      "rule_id": "DET.STUDIO.JOB_BUDGET|AI.APP.DENSITY_BALANCE|null",
+      "rule_id": "DET.STUDIO.JOB_BUDGET|AI.PREMIUM.ENTERPRISE_FEEL|null",
+      "principleId": "AI.PREMIUM.ENTERPRISE_FEEL",
+      "confidence": 0.85,
+      "deterministicCoverage": "covered|partial|none",
+      "candidateDeterministicRule": "DET.BUTTON.GROUP.MAX or null",
       "evidence": "string including above-fold vs below-fold",
       "suggested_ks_component": "Svc|Ftb|Sab|Cap|null"
     }
@@ -106,6 +182,7 @@ Respond with **only** a JSON object (no markdown fences) matching this schema.
     {
       "rank": 1,
       "id": "kebab-slug",
+      "implementation_phase": "layout|controls|polish",
       "title": "short outcome-led change title",
       "axis": "job_budget",
       "rule_id": "DET.STUDIO.JOB_BUDGET",
@@ -117,7 +194,21 @@ Respond with **only** a JSON object (no markdown fences) matching this schema.
       "plan": ["goal bullet", "rule bullet", "KS component bullet"],
       "do": ["one scoped remount bullet", "second bullet max 4 total"],
       "check": ["pytest -q", "cd studio-ui && npx playwright test tests/api-smoke.spec.ts"],
-      "adjust": ["revert cosmetic tweaks before abandoning IA change"]
+      "adjust": ["revert cosmetic tweaks before abandoning IA change"],
+      "alternatives": [
+        {
+          "label": "A — tab remount (recommended)",
+          "pros": "one primary job per viewport",
+          "cons": "more routing work",
+          "scope": "medium"
+        },
+        {
+          "label": "B — copy-only polish",
+          "pros": "low risk",
+          "cons": "may not fix job budget",
+          "scope": "low"
+        }
+      ]
     }
   ],
   "changes_summary": "one paragraph"
@@ -128,8 +219,10 @@ Emit **1–5** `prioritized_suggestions` (never more than 5). Sort `rank` 1 = hi
 
 `findings` may list more than 5 audit observations; only the top 5 by uplift belong in `prioritized_suggestions`.
 
-Also set `enterprise_ux` ≈ mean(page_identity, job_budget, control_density) and `human_friendliness` ≈ human_outcome for backward compatibility.
+**AI-lane findings** (`rule_id` starting with `AI.` or judgment not covered by DET): include `principleId`, `confidence` (0–1), `deterministicCoverage`, and `candidateDeterministicRule` when promotable.
 
-If overall ≥ 85 with no critical/blocker findings, emit **0–2** minor `prioritized_suggestions` or empty array with `changes_summary` noting no structural change.
+**Do not emit `scores`** — deprecated; harness computes platinum from findings.
+
+If no material structural issues remain, emit **0–2** minor `prioritized_suggestions` or empty array with `changes_summary` noting no structural change.
 
 Do not invent product capabilities or compliance claims.

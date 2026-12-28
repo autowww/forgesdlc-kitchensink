@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-22",
+  "generatedAt": "2026-08-20",
   "repoRoot": "/home/lzvyahin/Code/forgesdlc-kitchensink",
   "summary": {
-    "total": 1201,
+    "total": 1344,
     "byType": {
       "layout": 9,
       "chrome-region": 6,
-      "page-instance": 35,
+      "page-instance": 48,
       "layout-preview": 7,
-      "component": 158,
+      "component": 172,
       "visual-helper": 1,
       "python-component-anchor": 5,
-      "primitive": 10,
+      "primitive": 20,
       "showcase-app-source": 1,
-      "visual-style": 34,
-      "interaction-module": 60,
+      "visual-style": 37,
+      "interaction-module": 97,
       "diagram-or-asset": 82,
-      "design-terminology": 725,
-      "generated-showcase-page": 43,
+      "design-terminology": 778,
+      "generated-showcase-page": 56,
       "museum-surface-asset": 23,
       "desktop-interface": 1,
       "library-consumer": 1
@@ -273,6 +273,149 @@
       "notes": "PAGE slug from generator/pages module"
     },
     {
+      "proposed_name": "Showcase page: data-charts-api",
+      "proposed_slug": "data-charts-api",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_api.py",
+      "source_symbol": "data_charts_api",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-api.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-comparison",
+      "proposed_slug": "data-charts-comparison",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_comparison.py",
+      "source_symbol": "data_charts_comparison",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-comparison.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-correlation",
+      "proposed_slug": "data-charts-correlation",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_correlation.py",
+      "source_symbol": "data_charts_correlation",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-correlation.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-distribution",
+      "proposed_slug": "data-charts-distribution",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_distribution.py",
+      "source_symbol": "data_charts_distribution",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-distribution.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-filters",
+      "proposed_slug": "data-charts-filters",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_filters.py",
+      "source_symbol": "data_charts_filters",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-filters.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts",
+      "proposed_slug": "data-charts",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_hub.py",
+      "source_symbol": "data_charts_hub",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-kpi",
+      "proposed_slug": "data-charts-kpi",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_kpi.py",
+      "source_symbol": "data_charts_kpi",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-kpi.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-part-to-whole",
+      "proposed_slug": "data-charts-part-to-whole",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_part_to_whole.py",
+      "source_symbol": "data_charts_part_to_whole",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-part-to-whole.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-static",
+      "proposed_slug": "data-charts-static",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_static.py",
+      "source_symbol": "data_charts_static",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-static.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-tables",
+      "proposed_slug": "data-charts-tables",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_tables.py",
+      "source_symbol": "data_charts_tables",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-tables.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: data-charts-trend",
+      "proposed_slug": "data-charts-trend",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/data_charts_trend.py",
+      "source_symbol": "data_charts_trend",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/data-charts-trend.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
       "proposed_name": "Showcase page: data-tables",
       "proposed_slug": "data-tables",
       "proposed_type": "page-instance",
@@ -306,6 +449,19 @@
       "source_symbol": "diagrams",
       "visual_root_selector": "main#main or main",
       "showcase_path_guess": "showcase/diagrams.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: enterprise-app-compositions",
+      "proposed_slug": "enterprise-app-compositions",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/enterprise_app_compositions.py",
+      "source_symbol": "enterprise_app_compositions",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/enterprise-app-compositions.html",
       "needs_own_contract": false,
       "family_group": "showcase-pages",
       "confidence": "high",
@@ -475,6 +631,19 @@
       "source_symbol": "overlays_transitions",
       "visual_root_selector": "main#main or main",
       "showcase_path_guess": "showcase/overlays-transitions.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-pages",
+      "confidence": "high",
+      "notes": "PAGE slug from generator/pages module"
+    },
+    {
+      "proposed_name": "Showcase page: pptx-ux-bridge",
+      "proposed_slug": "pptx-ux-bridge",
+      "proposed_type": "page-instance",
+      "source_path": "generator/pages/pptx_ux_bridge.py",
+      "source_symbol": "pptx_ux_bridge",
+      "visual_root_selector": "main#main or main",
+      "showcase_path_guess": "showcase/pptx-ux-bridge.html",
       "needs_own_contract": false,
       "family_group": "showcase-pages",
       "confidence": "high",
@@ -975,6 +1144,32 @@
       "notes": ""
     },
     {
+      "proposed_name": "components/components.py:render_policy_badge",
+      "proposed_slug": "components-render-policy-badge",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_policy_badge",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/components.py:render_platform_hub_callout",
+      "proposed_slug": "components-render-platform-hub-callout",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_platform_hub_callout",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
       "proposed_name": "components/components.py:render_handbook_doc_header",
       "proposed_slug": "components-render-handbook-doc-header",
       "proposed_type": "component",
@@ -1248,6 +1443,58 @@
       "notes": ""
     },
     {
+      "proposed_name": "components/components.py:render_data_table_mount",
+      "proposed_slug": "components-render-data-table-mount",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_data_table_mount",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/components.py:render_filter_toolbar_mount",
+      "proposed_slug": "components-render-filter-toolbar-mount",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_filter_toolbar_mount",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/components.py:render_tree_combobox_mount",
+      "proposed_slug": "components-render-tree-combobox-mount",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_tree_combobox_mount",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/components.py:render_governed_combobox_mount",
+      "proposed_slug": "components-render-governed-combobox-mount",
+      "proposed_type": "component",
+      "source_path": "components/components.py",
+      "source_symbol": "render_governed_combobox_mount",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
       "proposed_name": "components/consumer_marketing.py:render_centered_display_hero",
       "proposed_slug": "consumer_marketing-render-centered-display-hero",
       "proposed_type": "component",
@@ -1396,6 +1643,110 @@
       "proposed_type": "component",
       "source_path": "components/enterprise_marketing.py",
       "source_symbol": "render_listing_empty_state",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_evidence_spine",
+      "proposed_slug": "handbook_landing-render-evidence-spine",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_evidence_spine",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_layer_strata",
+      "proposed_slug": "handbook_landing-render-layer-strata",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_layer_strata",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_layer_flow_chart",
+      "proposed_slug": "handbook_landing-render-layer-flow-chart",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_layer_flow_chart",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_layer_card_rail",
+      "proposed_slug": "handbook_landing-render-layer-card-rail",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_layer_card_rail",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_role_path_rail",
+      "proposed_slug": "handbook_landing-render-role-path-rail",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_role_path_rail",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_trust_deck",
+      "proposed_slug": "handbook_landing-render-trust-deck",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_trust_deck",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_steps_band",
+      "proposed_slug": "handbook_landing-render-steps-band",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_steps_band",
+      "visual_root_selector": "section, div, figure (caller-dependent)",
+      "showcase_path_guess": "showcase/*.html",
+      "needs_own_contract": false,
+      "family_group": "python-components",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "proposed_name": "components/handbook_landing.py:render_landing_block",
+      "proposed_slug": "handbook_landing-render-landing-block",
+      "proposed_type": "component",
+      "source_path": "components/handbook_landing.py",
+      "source_symbol": "render_landing_block",
       "visual_root_selector": "section, div, figure (caller-dependent)",
       "showcase_path_guess": "showcase/*.html",
       "needs_own_contract": false,
@@ -2886,6 +3237,32 @@
       "notes": "No public render_* or _page symbol surfaced by main inventory pass; anchor for registry ↔ module mapping"
     },
     {
+      "proposed_name": "React ForgeAccessReason",
+      "proposed_slug": "ForgeAccessReason",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeAccessReason.tsx",
+      "source_symbol": "ForgeAccessReason",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeAutosaveStatus",
+      "proposed_slug": "ForgeAutosaveStatus",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeAutosaveStatus.tsx",
+      "source_symbol": "ForgeAutosaveStatus",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
       "proposed_name": "React ForgeDecisionActionBar",
       "proposed_slug": "ForgeDecisionActionBar",
       "proposed_type": "primitive",
@@ -2912,6 +3289,32 @@
       "notes": ""
     },
     {
+      "proposed_name": "React ForgeDraftRecovery",
+      "proposed_slug": "ForgeDraftRecovery",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeDraftRecovery.tsx",
+      "source_symbol": "ForgeDraftRecovery",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeErrorSummary",
+      "proposed_slug": "ForgeErrorSummary",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeErrorSummary.tsx",
+      "source_symbol": "ForgeErrorSummary",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
       "proposed_name": "React ForgeEventTimeline",
       "proposed_slug": "ForgeEventTimeline",
       "proposed_type": "primitive",
@@ -2925,11 +3328,63 @@
       "notes": ""
     },
     {
+      "proposed_name": "React ForgeFreshnessIndicator",
+      "proposed_slug": "ForgeFreshnessIndicator",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeFreshnessIndicator.tsx",
+      "source_symbol": "ForgeFreshnessIndicator",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeHoloSurface",
+      "proposed_slug": "ForgeHoloSurface",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeHoloSurface.tsx",
+      "source_symbol": "ForgeHoloSurface",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
       "proposed_name": "React ForgeKeyValueGrid",
       "proposed_slug": "ForgeKeyValueGrid",
       "proposed_type": "primitive",
       "source_path": "react/ForgeKeyValueGrid.tsx",
       "source_symbol": "ForgeKeyValueGrid",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeObjectInspector",
+      "proposed_slug": "ForgeObjectInspector",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeObjectInspector.tsx",
+      "source_symbol": "ForgeObjectInspector",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeOperationProgress",
+      "proposed_slug": "ForgeOperationProgress",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeOperationProgress.tsx",
+      "source_symbol": "ForgeOperationProgress",
       "visual_root_selector": "component root",
       "showcase_path_guess": "showcase (embed) or forge-react-primitives",
       "needs_own_contract": false,
@@ -2964,11 +3419,37 @@
       "notes": ""
     },
     {
+      "proposed_name": "React ForgeSavedViewManager",
+      "proposed_slug": "ForgeSavedViewManager",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeSavedViewManager.tsx",
+      "source_symbol": "ForgeSavedViewManager",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
       "proposed_name": "React ForgeStatusBanner",
       "proposed_slug": "ForgeStatusBanner",
       "proposed_type": "primitive",
       "source_path": "react/ForgeStatusBanner.tsx",
       "source_symbol": "ForgeStatusBanner",
+      "visual_root_selector": "component root",
+      "showcase_path_guess": "showcase (embed) or forge-react-primitives",
+      "needs_own_contract": false,
+      "family_group": "react-primitives",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "proposed_name": "React ForgeStudioAppNav",
+      "proposed_slug": "ForgeStudioAppNav",
+      "proposed_type": "primitive",
+      "source_path": "react/ForgeStudioAppNav.tsx",
+      "source_symbol": "ForgeStudioAppNav",
       "visual_root_selector": "component root",
       "showcase_path_guess": "showcase (embed) or forge-react-primitives",
       "needs_own_contract": false,
@@ -3120,6 +3601,19 @@
       "notes": "class: component-or-surface-style"
     },
     {
+      "proposed_name": "css/forge-enterprise-compositions.css",
+      "proposed_slug": "forge-enterprise-compositions",
+      "proposed_type": "visual-style",
+      "source_path": "css/forge-enterprise-compositions.css",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "css-styles",
+      "confidence": "high",
+      "notes": "class: component-or-surface-style"
+    },
+    {
       "proposed_name": "css/forge-fleet-admin.css",
       "proposed_slug": "forge-fleet-admin",
       "proposed_type": "visual-style",
@@ -3131,6 +3625,19 @@
       "family_group": "css-styles",
       "confidence": "high",
       "notes": "class: desktop-app-style"
+    },
+    {
+      "proposed_name": "css/forge-holo-surface.css",
+      "proposed_slug": "forge-holo-surface",
+      "proposed_type": "visual-style",
+      "source_path": "css/forge-holo-surface.css",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "css-styles",
+      "confidence": "high",
+      "notes": "class: component-or-surface-style"
     },
     {
       "proposed_name": "css/forge-light-theme.css",
@@ -3150,6 +3657,19 @@
       "proposed_slug": "forge-react-primitives",
       "proposed_type": "visual-style",
       "source_path": "css/forge-react-primitives.css",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "css-styles",
+      "confidence": "high",
+      "notes": "class: component-or-surface-style"
+    },
+    {
+      "proposed_name": "css/forge-studio-app-nav.css",
+      "proposed_slug": "forge-studio-app-nav",
+      "proposed_type": "visual-style",
+      "source_path": "css/forge-studio-app-nav.css",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -3731,6 +4251,45 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-adaptive-workspace.js",
+      "proposed_slug": "ks-adaptive-workspace",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-adaptive-workspace.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-ai-label.js",
+      "proposed_slug": "ks-ai-label",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-ai-label.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-ai-suggestion-review.js",
+      "proposed_slug": "ks-ai-suggestion-review",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-ai-suggestion-review.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-anchor-jump.js",
       "proposed_slug": "ks-anchor-jump",
       "proposed_type": "interaction-module",
@@ -3748,6 +4307,32 @@
       "proposed_slug": "ks-animated-backgrounds",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-animated-backgrounds.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-assignment-control.js",
+      "proposed_slug": "ks-assignment-control",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-assignment-control.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-async-operation.js",
+      "proposed_slug": "ks-async-operation",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-async-operation.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -3787,6 +4372,58 @@
       "proposed_slug": "ks-command-palette",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-command-palette.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-comment-thread.js",
+      "proposed_slug": "ks-comment-thread",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-comment-thread.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-confidence-indicator.js",
+      "proposed_slug": "ks-confidence-indicator",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-confidence-indicator.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-confirmation-guard.js",
+      "proposed_slug": "ks-confirmation-guard",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-confirmation-guard.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-context-help.js",
+      "proposed_slug": "ks-context-help",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-context-help.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -3861,10 +4498,127 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-editable-grid-adapter.js",
+      "proposed_slug": "ks-editable-grid-adapter",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-editable-grid-adapter.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-filter-chip-scroller.js",
+      "proposed_slug": "ks-filter-chip-scroller",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-filter-chip-scroller.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-filter-toolbar.js",
       "proposed_slug": "ks-filter-toolbar",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-filter-toolbar.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-form-controller.js",
+      "proposed_slug": "ks-form-controller",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-form-controller.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-governed-combobox.js",
+      "proposed_slug": "ks-governed-combobox",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-governed-combobox.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-governed-form.js",
+      "proposed_slug": "ks-governed-form",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-governed-form.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-handoff-summary.js",
+      "proposed_slug": "ks-handoff-summary",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-handoff-summary.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-impact-preview.js",
+      "proposed_slug": "ks-impact-preview",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-impact-preview.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-inspection-workspace.js",
+      "proposed_slug": "ks-inspection-workspace",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-inspection-workspace.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-job-center.js",
+      "proposed_slug": "ks-job-center",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-job-center.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -3965,6 +4719,19 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-pagination-tactile.js",
+      "proposed_slug": "ks-pagination-tactile",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-pagination-tactile.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-peek-rail.js",
       "proposed_slug": "ks-peek-rail",
       "proposed_type": "interaction-module",
@@ -3978,10 +4745,127 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-permission-boundary.js",
+      "proposed_slug": "ks-permission-boundary",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-permission-boundary.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-persistent-workspace.js",
+      "proposed_slug": "ks-persistent-workspace",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-persistent-workspace.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-pointer-depth.js",
       "proposed_slug": "ks-pointer-depth",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-pointer-depth.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-provenance-panel.js",
+      "proposed_slug": "ks-provenance-panel",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-provenance-panel.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-queue-workbench.js",
+      "proposed_slug": "ks-queue-workbench",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-queue-workbench.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-readonly-field-group.js",
+      "proposed_slug": "ks-readonly-field-group",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-readonly-field-group.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-recent-items.js",
+      "proposed_slug": "ks-recent-items",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-recent-items.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-record-workspace.js",
+      "proposed_slug": "ks-record-workspace",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-record-workspace.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-result-receipt.js",
+      "proposed_slug": "ks-result-receipt",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-result-receipt.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-revert-action.js",
+      "proposed_slug": "ks-revert-action",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-revert-action.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -4043,6 +4927,19 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-role-preset.js",
+      "proposed_slug": "ks-role-preset",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-role-preset.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-section-swimlanes.js",
       "proposed_slug": "ks-section-swimlanes",
       "proposed_type": "interaction-module",
@@ -4060,6 +4957,32 @@
       "proposed_slug": "ks-segmented-control",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-segmented-control.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-shortcut-registry.js",
+      "proposed_slug": "ks-shortcut-registry",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-shortcut-registry.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-smart-default.js",
+      "proposed_slug": "ks-smart-default",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-smart-default.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -4134,10 +5057,49 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-sticky-action-bar.js",
+      "proposed_slug": "ks-sticky-action-bar",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-sticky-action-bar.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-studio-app-nav.js",
+      "proposed_slug": "ks-studio-app-nav",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-studio-app-nav.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-tab-swimlane.js",
       "proposed_slug": "ks-tab-swimlane",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-tab-swimlane.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-template-picker.js",
+      "proposed_slug": "ks-template-picker",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-template-picker.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -4173,10 +5135,49 @@
       "notes": "interaction-module"
     },
     {
+      "proposed_name": "js/ks-undo-toast.js",
+      "proposed_slug": "ks-undo-toast",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-undo-toast.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-version-history.js",
+      "proposed_slug": "ks-version-history",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-version-history.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
       "proposed_name": "js/ks-view-transitions.js",
       "proposed_slug": "ks-view-transitions",
       "proposed_type": "interaction-module",
       "source_path": "js/ks-view-transitions.js",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "various",
+      "needs_own_contract": false,
+      "family_group": "js-modules",
+      "confidence": "medium",
+      "notes": "interaction-module"
+    },
+    {
+      "proposed_name": "js/ks-workflow-metrics.js",
+      "proposed_slug": "ks-workflow-metrics",
+      "proposed_type": "interaction-module",
+      "source_path": "js/ks-workflow-metrics.js",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "various",
@@ -9854,6 +10855,45 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/catalog/components/Fac-forge-assignment-control.md",
+      "proposed_slug": "Fac-forge-assignment-control",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fac-forge-assignment-control.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fai-forge-ai-suggestion-review.md",
+      "proposed_slug": "Fai-forge-ai-suggestion-review",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fai-forge-ai-suggestion-review.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fal-forge-ai-label.md",
+      "proposed_slug": "Fal-forge-ai-label",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fal-forge-ai-label.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/catalog/components/Fan-card-fan.md",
       "proposed_slug": "Fan-card-fan",
       "proposed_type": "design-terminology",
@@ -9867,10 +10907,75 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/catalog/components/Fao-forge-async-operation.md",
+      "proposed_slug": "Fao-forge-async-operation",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fao-forge-async-operation.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Faw-forge-adaptive-workspace.md",
+      "proposed_slug": "Faw-forge-adaptive-workspace",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Faw-forge-adaptive-workspace.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fcg-forge-confirmation-guard.md",
+      "proposed_slug": "Fcg-forge-confirmation-guard",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fcg-forge-confirmation-guard.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/catalog/components/Fch-flip-choice.md",
       "proposed_slug": "Fch-flip-choice",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/catalog/components/Fch-flip-choice.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fch-forge-context-help.md",
+      "proposed_slug": "Fch-forge-context-help",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fch-forge-context-help.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fci-forge-confidence-indicator.md",
+      "proposed_slug": "Fci-forge-confidence-indicator",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fci-forge-confidence-indicator.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -9897,6 +11002,97 @@
       "proposed_slug": "Fcs-filter-chip-scroller",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/catalog/components/Fcs-filter-chip-scroller.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fct-forge-comment-thread.md",
+      "proposed_slug": "Fct-forge-comment-thread",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fct-forge-comment-thread.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Feg-forge-editable-grid-adapter.md",
+      "proposed_slug": "Feg-forge-editable-grid-adapter",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Feg-forge-editable-grid-adapter.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fgf-forge-governed-form.md",
+      "proposed_slug": "Fgf-forge-governed-form",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fgf-forge-governed-form.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fhs-forge-handoff-summary.md",
+      "proposed_slug": "Fhs-forge-handoff-summary",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fhs-forge-handoff-summary.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fip-forge-impact-preview.md",
+      "proposed_slug": "Fip-forge-impact-preview",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fip-forge-impact-preview.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fix-forge-inspection-workspace.md",
+      "proposed_slug": "Fix-forge-inspection-workspace",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fix-forge-inspection-workspace.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fjc-forge-job-center.md",
+      "proposed_slug": "Fjc-forge-job-center",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fjc-forge-job-center.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -9958,6 +11154,162 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/catalog/components/Fpb-forge-permission-boundary.md",
+      "proposed_slug": "Fpb-forge-permission-boundary",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fpb-forge-permission-boundary.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fpv-forge-provenance-panel.md",
+      "proposed_slug": "Fpv-forge-provenance-panel",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fpv-forge-provenance-panel.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fpw-forge-persistent-workspace.md",
+      "proposed_slug": "Fpw-forge-persistent-workspace",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fpw-forge-persistent-workspace.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fqw-forge-queue-workbench.md",
+      "proposed_slug": "Fqw-forge-queue-workbench",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fqw-forge-queue-workbench.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fra-forge-revert-action.md",
+      "proposed_slug": "Fra-forge-revert-action",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fra-forge-revert-action.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Frg-forge-readonly-field-group.md",
+      "proposed_slug": "Frg-forge-readonly-field-group",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Frg-forge-readonly-field-group.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fri-forge-recent-items.md",
+      "proposed_slug": "Fri-forge-recent-items",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fri-forge-recent-items.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Frl-forge-role-preset.md",
+      "proposed_slug": "Frl-forge-role-preset",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Frl-forge-role-preset.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Frt-forge-result-receipt.md",
+      "proposed_slug": "Frt-forge-result-receipt",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Frt-forge-result-receipt.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Frw-forge-record-workspace.md",
+      "proposed_slug": "Frw-forge-record-workspace",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Frw-forge-record-workspace.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fsd-forge-smart-default.md",
+      "proposed_slug": "Fsd-forge-smart-default",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fsd-forge-smart-default.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fsr-forge-shortcut-registry.md",
+      "proposed_slug": "Fsr-forge-shortcut-registry",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fsr-forge-shortcut-registry.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/catalog/components/Fsw-section-swimlanes.md",
       "proposed_slug": "Fsw-section-swimlanes",
       "proposed_type": "design-terminology",
@@ -9975,6 +11327,58 @@
       "proposed_slug": "Ftb-filter-toolbar",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/catalog/components/Ftb-filter-toolbar.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Ftp-forge-template-picker.md",
+      "proposed_slug": "Ftp-forge-template-picker",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Ftp-forge-template-picker.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fut-forge-undo-toast.md",
+      "proposed_slug": "Fut-forge-undo-toast",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fut-forge-undo-toast.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fvh-forge-version-history.md",
+      "proposed_slug": "Fvh-forge-version-history",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fvh-forge-version-history.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/Fwm-forge-workflow-metrics.md",
+      "proposed_slug": "Fwm-forge-workflow-metrics",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/Fwm-forge-workflow-metrics.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -10404,6 +11808,19 @@
       "proposed_slug": "Sab-sticky-action-bar",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/catalog/components/Sab-sticky-action-bar.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/catalog/components/San-forge-studio-app-nav.md",
+      "proposed_slug": "San-forge-studio-app-nav",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/components/San-forge-studio-app-nav.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -11466,6 +12883,19 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/catalog/pages/wKG-pptx-ux-bridge.md",
+      "proposed_slug": "wKG-pptx-ux-bridge",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/catalog/pages/wKG-pptx-ux-bridge.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/catalog/primitives/FAM-react-primitives.md",
       "proposed_slug": "FAM-react-primitives",
       "proposed_type": "design-terminology",
@@ -11609,6 +13039,58 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/dynamic-ui/API.md",
+      "proposed_slug": "API",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/dynamic-ui/API.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/enterprise-app/PHASE-B-BACKLOG.md",
+      "proposed_slug": "PHASE-B-BACKLOG",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/enterprise-app/PHASE-B-BACKLOG.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/enterprise-app/README.md",
+      "proposed_slug": "README",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/enterprise-app/README.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/enterprise-app/a11y-state-matrices.md",
+      "proposed_slug": "a11y-state-matrices",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/enterprise-app/a11y-state-matrices.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/forge-enterprise-ai-website-standard-v2-addendum.md",
       "proposed_slug": "forge-enterprise-ai-website-standard-v2-addendum",
       "proposed_type": "design-terminology",
@@ -11626,6 +13108,19 @@
       "proposed_slug": "forge-enterprise-ai-website-standard",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/forge-enterprise-ai-website-standard.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/forge-enterprise-app-ux-standard.md",
+      "proposed_slug": "forge-enterprise-app-ux-standard",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/forge-enterprise-app-ux-standard.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -11986,6 +13481,45 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md",
+      "proposed_slug": "01-pptx-semantic-authoring",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/pptx-ux-bridge/02-ks-target-translation.md",
+      "proposed_slug": "02-ks-target-translation",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/pptx-ux-bridge/02-ks-target-translation.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/pptx-ux-bridge/README.md",
+      "proposed_slug": "README",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/pptx-ux-bridge/README.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/roadmap/API.md",
       "proposed_slug": "API",
       "proposed_type": "design-terminology",
@@ -12003,6 +13537,19 @@
       "proposed_slug": "README",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/roadmap/README.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/scroll-overflow-policy.md",
+      "proposed_slug": "scroll-overflow-policy",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/scroll-overflow-policy.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -12974,6 +14521,19 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/ux-audit/enterprise-app-ux-rules.md",
+      "proposed_slug": "enterprise-app-ux-rules",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/enterprise-app-ux-rules.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/ux-audit/harness/CURRENT-COVERAGE.md",
       "proposed_slug": "CURRENT-COVERAGE",
       "proposed_type": "design-terminology",
@@ -13741,6 +15301,19 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-app-ai-provenance.md",
+      "proposed_slug": "det-app-ai-provenance",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-app-ai-provenance.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-app-bulk-action-scope.md",
       "proposed_slug": "det-app-bulk-action-scope",
       "proposed_type": "design-terminology",
@@ -14027,6 +15600,19 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-app-work-state-persistence.md",
+      "proposed_slug": "det-app-work-state-persistence",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-app-work-state-persistence.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-button-group-max.md",
       "proposed_slug": "det-button-group-max",
       "proposed_type": "design-terminology",
@@ -14226,6 +15812,19 @@
       "proposed_slug": "det-diagram-labels",
       "proposed_type": "design-terminology",
       "source_path": "docs/design/ux-audit/rule-pages/det-diagram-labels.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-form-label-error-summary.md",
+      "proposed_slug": "det-form-label-error-summary",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-form-label-error-summary.md",
       "source_symbol": null,
       "visual_root_selector": "n/a",
       "showcase_path_guess": "n/a",
@@ -14651,6 +16250,97 @@
       "notes": "Reference for ontology"
     },
     {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-fullpage-shot.md",
+      "proposed_slug": "det-studio-fullpage-shot",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-fullpage-shot.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-h1.md",
+      "proposed_slug": "det-studio-h1",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-h1.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-hash.md",
+      "proposed_slug": "det-studio-hash",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-hash.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-job-budget.md",
+      "proposed_slug": "det-studio-job-budget",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-job-budget.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-mechanism-lead.md",
+      "proposed_slug": "det-studio-mechanism-lead",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-mechanism-lead.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-testid.md",
+      "proposed_slug": "det-studio-testid",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-testid.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
+      "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-studio-title-nav-match.md",
+      "proposed_slug": "det-studio-title-nav-match",
+      "proposed_type": "design-terminology",
+      "source_path": "docs/design/ux-audit/rule-pages/det-studio-title-nav-match.md",
+      "source_symbol": null,
+      "visual_root_selector": "n/a",
+      "showcase_path_guess": "n/a",
+      "needs_own_contract": false,
+      "family_group": "docs-terminology",
+      "confidence": "medium",
+      "notes": "Reference for ontology"
+    },
+    {
       "proposed_name": "Design doc docs/design/ux-audit/rule-pages/det-surface-elevation-token.md",
       "proposed_slug": "det-surface-elevation-token",
       "proposed_type": "design-terminology",
@@ -14807,6 +16497,149 @@
       "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
     },
     {
+      "proposed_name": "Generated showcase HTML: data-charts-api.html",
+      "proposed_slug": "data-charts-api",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-api.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-api.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-comparison.html",
+      "proposed_slug": "data-charts-comparison",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-comparison.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-comparison.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-correlation.html",
+      "proposed_slug": "data-charts-correlation",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-correlation.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-correlation.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-distribution.html",
+      "proposed_slug": "data-charts-distribution",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-distribution.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-distribution.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-filters.html",
+      "proposed_slug": "data-charts-filters",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-filters.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-filters.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-kpi.html",
+      "proposed_slug": "data-charts-kpi",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-kpi.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-kpi.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-part-to-whole.html",
+      "proposed_slug": "data-charts-part-to-whole",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-part-to-whole.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-part-to-whole.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-static.html",
+      "proposed_slug": "data-charts-static",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-static.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-static.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-tables.html",
+      "proposed_slug": "data-charts-tables",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-tables.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-tables.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts-trend.html",
+      "proposed_slug": "data-charts-trend",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts-trend.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts-trend.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: data-charts.html",
+      "proposed_slug": "data-charts",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/data-charts.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/data-charts.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
       "proposed_name": "Generated showcase HTML: data-tables.html",
       "proposed_slug": "data-tables",
       "proposed_type": "generated-showcase-page",
@@ -14840,6 +16673,19 @@
       "source_symbol": null,
       "visual_root_selector": "main, body",
       "showcase_path_guess": "showcase/diagrams.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: enterprise-app-compositions.html",
+      "proposed_slug": "enterprise-app-compositions",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/enterprise-app-compositions.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/enterprise-app-compositions.html",
       "needs_own_contract": false,
       "family_group": "showcase-output",
       "confidence": "high",
@@ -15009,6 +16855,19 @@
       "source_symbol": null,
       "visual_root_selector": "main, body",
       "showcase_path_guess": "showcase/overlays-transitions.html",
+      "needs_own_contract": false,
+      "family_group": "showcase-output",
+      "confidence": "high",
+      "notes": "Static output from generator/build-showcase.py (regenerate after source changes)"
+    },
+    {
+      "proposed_name": "Generated showcase HTML: pptx-ux-bridge.html",
+      "proposed_slug": "pptx-ux-bridge",
+      "proposed_type": "generated-showcase-page",
+      "source_path": "showcase/pptx-ux-bridge.html",
+      "source_symbol": null,
+      "visual_root_selector": "main, body",
+      "showcase_path_guess": "showcase/pptx-ux-bridge.html",
       "needs_own_contract": false,
       "family_group": "showcase-output",
       "confidence": "high",
@@ -15641,58 +17500,61 @@
   ],
   "catalogCrosswalk": {
     "registry": {
-      "row_count": 193,
-      "generatedAt": "2026-07-22T07:24:42.198Z",
+      "row_count": 97,
+      "generatedAt": null,
       "by_type": {
-        "layout": 10,
-        "page": 29,
+        "layout": 9,
+        "page": 23,
         "layout-preview": 7,
-        "chrome-region": 6,
-        "react-primitive": 10,
+        "react-primitive": 18,
         "primitive-family": 1,
-        "style-family": 5,
-        "visual-style": 5,
+        "app-composition": 31,
+        "style-family": 1,
         "script-family": 1,
-        "interaction-script": 5,
         "diagram-family": 1,
-        "diagram-asset-group": 5,
         "python-renderer-family": 1,
-        "python-component-module": 11,
         "docs-family": 1,
         "showcase-app-family": 1,
         "desktop-interface": 1,
-        "museum-chrome-asset": 1,
-        "library-consumer": 1,
-        "component": 91
+        "library-consumer": 1
       },
-      "active_rows": 193
+      "active_rows": 97
     },
     "showcase_dir": "showcase",
-    "emitted_hash_count": 166,
+    "emitted_hash_count": 186,
     "emitted_hashes": [
       "Abx",
       "Ajm",
+      "Anl",
       "Bbl",
       "Bdt",
       "Bkf",
       "Bkm",
       "Bsc",
+      "Cap",
       "Cbg",
       "Cdh",
       "Cgb",
       "Chp",
       "Clf",
-      "Cns",
       "Cpb",
       "Cps",
       "Crg",
       "Ctr",
       "Cur",
       "Dbf",
+      "Dca",
       "Dcb",
+      "Dcc",
+      "Dcd",
       "Dce",
+      "Dcf",
+      "Dch",
       "Dck",
+      "Dco",
+      "Dcp",
       "Dcs",
+      "Dct",
       "Dgm",
       "Dil",
       "Dot",
@@ -15703,25 +17565,39 @@
       "Epr",
       "Erc",
       "Fag",
+      "Fai",
       "Fam",
       "Fan",
+      "Fao",
+      "Faw",
       "Fch",
       "Fck",
       "Fcs",
       "Fda",
       "Fdg",
+      "Feg",
       "Fen",
+      "Fgf",
+      "Fip",
+      "Fix",
+      "Fjc",
       "Fkg",
       "Fld",
       "Flh",
       "Flp",
+      "Fpb",
+      "Fpw",
+      "Fqw",
       "Frh",
       "Frp",
+      "Frw",
       "Fsb",
       "Fsw",
       "Ftb",
+      "Fut",
       "Fvw",
       "Fwb",
+      "Fwm",
       "Gcb",
       "Glb",
       "Gly",
@@ -15791,16 +17667,11 @@
       "Shw",
       "Slp",
       "Slt",
-      "SpX",
       "Spl",
       "Spr",
       "Srf",
       "Srl",
-      "Ssa",
-      "Ssc",
       "Ssd",
-      "Ssf",
-      "Ssr",
       "Stb",
       "Stc",
       "Stf",
@@ -15831,112 +17702,294 @@
       "Vtc",
       "Vth",
       "Wlc",
+      "Wls",
+      "Xsc",
+      "Xyz",
+      "Zfg",
+      "Zzg",
+      "Zzz",
+      "wKG"
+    ],
+    "registry_hash_count": 97,
+    "registry_hashes_not_in_showcase_scan": [
+      "Fac",
+      "Fad",
+      "Fal",
+      "Far",
+      "Fas",
+      "Fcg",
+      "Fci",
+      "Fct",
+      "Fdr",
+      "Fes",
+      "Ffi",
+      "Fhs",
+      "Foi",
+      "Fop",
+      "Fpv",
+      "Fra",
+      "Frg",
+      "Fri",
+      "Frl",
+      "Frt",
+      "Fsd",
+      "Fsm",
+      "Fsr",
+      "Ftp",
+      "Fvh",
+      "Kdt",
+      "Kpr",
+      "Kra",
+      "Ksc",
+      "Ksv",
+      "Rpf"
+    ],
+    "showcase_hashes_not_in_registry": [
+      "Abx",
+      "Ajm",
+      "Anl",
+      "Bbl",
+      "Bdt",
+      "Bkf",
+      "Bkm",
+      "Bsc",
+      "Cap",
+      "Cbg",
+      "Cdh",
+      "Cgb",
+      "Clf",
+      "Cpb",
+      "Cps",
+      "Crg",
+      "Cur",
+      "Dbf",
+      "Dcb",
+      "Dcc",
+      "Dcd",
+      "Dcf",
+      "Dch",
+      "Dck",
+      "Dco",
+      "Dcp",
+      "Dct",
+      "Dil",
+      "Dot",
+      "Dpt",
+      "Dst",
+      "Dtb",
+      "Epr",
+      "Erc",
+      "Fan",
+      "Fck",
+      "Fcs",
+      "Fld",
+      "Flh",
+      "Flp",
+      "Fsw",
+      "Ftb",
+      "Gcb",
+      "Glb",
+      "Gtc",
+      "Hbd",
+      "Hex",
+      "Hiw",
+      "Hol",
+      "How",
+      "Hud",
+      "Ifn",
+      "Iso",
+      "KCt",
+      "KEm",
+      "Kbc",
+      "Kbd",
+      "Kco",
+      "Kpn",
+      "Ksf",
+      "Ksr",
+      "Ktx",
+      "Lgt",
+      "Lnf",
+      "Mch",
+      "Mmd",
+      "Mme",
+      "Mmg",
+      "Mms",
+      "Mns",
+      "Mph",
+      "Mpx",
+      "Msc",
+      "Nsw",
+      "Opg",
+      "Orb",
+      "Ott",
+      "Out",
+      "Pgt",
+      "Pmg",
+      "Pry",
+      "Pst",
+      "Ref",
+      "Rmd",
+      "Rme",
+      "Rms",
+      "Rng",
+      "Rxp",
+      "Sab",
+      "Sec",
+      "Slp",
+      "Spr",
+      "Srl",
+      "Ssd",
+      "Stb",
+      "Stc",
+      "Stf",
+      "Stn",
+      "Svc",
+      "Swz",
+      "Tcb",
+      "Thm",
+      "Tlj",
+      "Tlz",
+      "Tmb",
+      "Tru",
+      "Tsw",
+      "Tun",
+      "Twr",
+      "Vnl",
+      "Vrk",
+      "Vsw",
+      "Vtc",
+      "Vth",
+      "Wls",
       "Xsc",
       "Xyz",
       "Zfg",
       "Zzg",
       "Zzz"
     ],
-    "registry_hash_count": 193,
-    "registry_hashes_not_in_showcase_scan": [
-      "ARv",
-      "Agt",
-      "Bru",
-      "Cap",
-      "DVN",
-      "Dca",
-      "Ech",
-      "FXK",
-      "Fad",
-      "Flw",
-      "Gtf",
-      "Hdc",
-      "Kdt",
-      "Kfr",
-      "Khx",
-      "Kmm",
-      "Knl",
-      "Kpr",
-      "Kra",
-      "Krm",
-      "Ksc",
-      "Ksp",
-      "Ksv",
-      "LJa",
-      "LkY",
-      "Mar",
-      "Rpf",
-      "TNH",
-      "TXK",
-      "VPc",
-      "VtQ",
-      "Zmg",
-      "Zxd",
-      "bNG",
-      "hMR",
-      "nzA",
-      "pUW",
-      "pvx",
-      "qrv",
-      "rJd",
-      "vYA",
-      "vZr"
-    ],
-    "showcase_hashes_not_in_registry": [
-      "Abx",
-      "Gtc",
-      "Hiw",
-      "How",
-      "KCt",
-      "Lnf",
-      "Out",
-      "Ref",
-      "Rxp",
-      "Sec",
-      "Tcb",
-      "Thm",
-      "Tru",
-      "Xyz",
-      "Zzz"
-    ],
     "emit_marker_gaps": [
       {
-        "hash": "Dca",
-        "name": "Data charts API",
-        "slug": "data-charts-api"
+        "hash": "Fes",
+        "name": "ForgeErrorSummary",
+        "slug": "forge-error-summary"
+      },
+      {
+        "hash": "Fas",
+        "name": "ForgeAutosaveStatus",
+        "slug": "forge-autosave-status"
+      },
+      {
+        "hash": "Fdr",
+        "name": "ForgeDraftRecovery",
+        "slug": "forge-draft-recovery"
+      },
+      {
+        "hash": "Fsm",
+        "name": "ForgeSavedViewManager",
+        "slug": "forge-saved-view-manager"
+      },
+      {
+        "hash": "Fop",
+        "name": "ForgeOperationProgress",
+        "slug": "forge-operation-progress"
+      },
+      {
+        "hash": "Ffi",
+        "name": "ForgeFreshnessIndicator",
+        "slug": "forge-freshness-indicator"
+      },
+      {
+        "hash": "Foi",
+        "name": "ForgeObjectInspector",
+        "slug": "forge-object-inspector"
+      },
+      {
+        "hash": "Far",
+        "name": "ForgeAccessReason",
+        "slug": "forge-access-reason"
+      },
+      {
+        "hash": "Fri",
+        "name": "ForgeRecentItems",
+        "slug": "forge-recent-items"
+      },
+      {
+        "hash": "Frt",
+        "name": "ForgeResultReceipt",
+        "slug": "forge-result-receipt"
+      },
+      {
+        "hash": "Fcg",
+        "name": "ForgeConfirmationGuard",
+        "slug": "forge-confirmation-guard"
+      },
+      {
+        "hash": "Fvh",
+        "name": "ForgeVersionHistory",
+        "slug": "forge-version-history"
+      },
+      {
+        "hash": "Frg",
+        "name": "ForgeReadOnlyFieldGroup",
+        "slug": "forge-read-only-field-group"
+      },
+      {
+        "hash": "Frl",
+        "name": "ForgeRolePreset",
+        "slug": "forge-role-preset"
+      },
+      {
+        "hash": "Fsr",
+        "name": "ForgeShortcutRegistry",
+        "slug": "forge-shortcut-registry"
+      },
+      {
+        "hash": "Ftp",
+        "name": "ForgeTemplatePicker",
+        "slug": "forge-template-picker"
+      },
+      {
+        "hash": "Fsd",
+        "name": "ForgeSmartDefault",
+        "slug": "forge-smart-default"
+      },
+      {
+        "hash": "Fac",
+        "name": "ForgeAssignmentControl",
+        "slug": "forge-assignment-control"
+      },
+      {
+        "hash": "Fct",
+        "name": "ForgeCommentThread",
+        "slug": "forge-comment-thread"
+      },
+      {
+        "hash": "Fhs",
+        "name": "ForgeHandoffSummary",
+        "slug": "forge-handoff-summary"
+      },
+      {
+        "hash": "Fal",
+        "name": "ForgeAILabel",
+        "slug": "forge-a-i-label"
+      },
+      {
+        "hash": "Fpv",
+        "name": "ForgeProvenancePanel",
+        "slug": "forge-provenance-panel"
+      },
+      {
+        "hash": "Fci",
+        "name": "ForgeConfidenceIndicator",
+        "slug": "forge-confidence-indicator"
+      },
+      {
+        "hash": "Fra",
+        "name": "ForgeRevertAction",
+        "slug": "forge-revert-action"
       }
     ],
     "contracts": {
-      "missing_or_empty": [
-        {
-          "hash": "Ssf",
-          "name": "Spatial Surfaces",
-          "slug": "spatial-surfaces",
-          "contract": "docs/design/catalog/pages/Ssf-spatial-surfaces.md",
-          "reason": "file missing"
-        },
-        {
-          "hash": "Ssc",
-          "name": "Spatial Controls",
-          "slug": "spatial-controls",
-          "contract": "docs/design/catalog/pages/Ssc-spatial-controls.md",
-          "reason": "file missing"
-        },
-        {
-          "hash": "Ssa",
-          "name": "Spatial Ambient",
-          "slug": "spatial-ambient",
-          "contract": "docs/design/catalog/pages/Ssa-spatial-ambient.md",
-          "reason": "file missing"
-        },
-        {
-          "hash": "Ssr",
-          "name": "Spatial Rails",
-          "slug": "spatial-rails",
-          "contract": "docs/design/catalog/pages/Ssr-spatial-rails.md",
-          "reason": "file missing"
-        }
-      ],
+      "missing_or_empty": [],
       "stub_warnings_by_contract": []
     },
     "screenshots": {
@@ -15944,154 +17997,203 @@
       "showcase_dir_rel": "showcase/screenshots",
       "rows_Expecting_png_but_no_local_file": [
         {
-          "hash": "Cap",
+          "hash": "wKG",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Agt",
+          "hash": "Fes",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Flw",
+          "hash": "Fas",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Ftb",
+          "hash": "Fdr",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Dtb",
+          "hash": "Fsm",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Ott",
+          "hash": "Fop",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Cns",
+          "hash": "Ffi",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Cdh",
+          "hash": "Foi",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Stb",
+          "hash": "Far",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Zfg",
+          "hash": "Fqw",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Msc",
+          "hash": "Fgf",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Fsw",
+          "hash": "Fao",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Ksp",
+          "hash": "Frw",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "SpX",
+          "hash": "Fpb",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Flp",
+          "hash": "Fut",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Tlz",
+          "hash": "Feg",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Hol",
+          "hash": "Fpw",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Zzg",
+          "hash": "Fix",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Dpt",
+          "hash": "Faw",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Cgb",
+          "hash": "Fwm",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Vsw",
+          "hash": "Fai",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Rng",
+          "hash": "Fjc",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Fip",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Fri",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Frt",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Fcg",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Fvh",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Frg",
+          "registry_status": "planned",
+          "catalog_png": false,
+          "showcase_png": false,
+          "expect_committed_png": true
+        },
+        {
+          "hash": "Frl",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
@@ -16105,322 +18207,84 @@
           "expect_committed_png": true
         },
         {
-          "hash": "Hbd",
+          "hash": "Fsr",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Mpx",
+          "hash": "Ftp",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Cbg",
+          "hash": "Fsd",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Dcb",
+          "hash": "Fac",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Tun",
+          "hash": "Fct",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Pst",
+          "hash": "Fhs",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Iso",
+          "hash": "Fal",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Flh",
+          "hash": "Fpv",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Dil",
+          "hash": "Fci",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Nsw",
+          "hash": "Fra",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Srl",
+          "hash": "Kra",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
           "expect_committed_png": true
         },
         {
-          "hash": "Fck",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Tlj",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Pmg",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Vrk",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Bkm",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Kbd",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Clf",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Lgt",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Crg",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Opg",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Stn",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Vtc",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Bkf",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Fld",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Fan",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Dck",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Vnl",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Stf",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Erc",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Mph",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Tmb",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Hex",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Glb",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Orb",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Slp",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Cur",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Twr",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Ifn",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Mch",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Dot",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Xsc",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Bbl",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Hud",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Pry",
-          "registry_status": "planned",
-          "catalog_png": false,
-          "showcase_png": false,
-          "expect_committed_png": true
-        },
-        {
-          "hash": "Dbf",
+          "hash": "Msm",
           "registry_status": "planned",
           "catalog_png": false,
           "showcase_png": false,
@@ -16428,48 +18292,14 @@
         }
       ],
       "summary": {
-        "registry_rows_with_hash": 193,
+        "registry_rows_with_hash": 97,
         "with_catalog_png": 48,
         "with_showcase_png": 0,
-        "expecting_but_missing_both": 69
+        "expecting_but_missing_both": 42
       }
     },
     "family": {
       "parents_with_children": [
-        {
-          "hash": "Ndr",
-          "name": "Nested roadmap",
-          "type": "page",
-          "slug": "nested-roadmap",
-          "child_hashes": [
-            "Rms",
-            "Rmd",
-            "Rme"
-          ],
-          "child_labels": [
-            "Roadmap static (Rms)",
-            "Roadmap dynamic (Rmd)",
-            "Roadmap editable (Rme)"
-          ],
-          "contract": "docs/design/catalog/pages/Ndr-nested-roadmap.md"
-        },
-        {
-          "hash": "Kcm",
-          "name": "KS creation mindmap",
-          "type": "page",
-          "slug": "ks-creation-mindmap",
-          "child_hashes": [
-            "Mms",
-            "Mmd",
-            "Mme"
-          ],
-          "child_labels": [
-            "Mind-map static (Mms)",
-            "Mind-map dynamic (Mmd)",
-            "Mind-map editable (Mme)"
-          ],
-          "contract": "docs/design/catalog/pages/Kcm-ks-creation-mindmap.md"
-        },
         {
           "hash": "Rpf",
           "name": "React primitives family",
@@ -16485,7 +18315,15 @@
             "Fen",
             "Frh",
             "Fda",
-            "Wlc"
+            "Wlc",
+            "Fes",
+            "Fas",
+            "Fdr",
+            "Fsm",
+            "Fop",
+            "Ffi",
+            "Foi",
+            "Far"
           ],
           "child_labels": [
             "TileDropdownControl (Tdc)",
@@ -16497,290 +18335,17 @@
             "ForgeEventTimeline (Fen)",
             "ForgeRunHeader (Frh)",
             "ForgeDecisionActionBar (Fda)",
-            "WorkspaceLensControl (Wlc)"
+            "WorkspaceLensControl (Wlc)",
+            "ForgeErrorSummary (Fes)",
+            "ForgeAutosaveStatus (Fas)",
+            "ForgeDraftRecovery (Fdr)",
+            "ForgeSavedViewManager (Fsm)",
+            "ForgeOperationProgress (Fop)",
+            "ForgeFreshnessIndicator (Ffi)",
+            "ForgeObjectInspector (Foi)",
+            "ForgeAccessReason (Far)"
           ],
           "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
-        },
-        {
-          "hash": "Ksc",
-          "name": "Kitchen Sink stylesheets",
-          "type": "style-family",
-          "slug": "fam-styles",
-          "child_hashes": [
-            "Ech",
-            "Mar",
-            "DVN",
-            "FXK",
-            "KEm"
-          ],
-          "child_labels": [
-            "Core site themes (Ech)",
-            "Theme packs and light theme (Mar)",
-            "Shared UI and diagram surfaces (DVN)",
-            "Desktop app chrome styles (FXK)",
-            "Ambient and atmospheric styles (KEm)"
-          ],
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
-        },
-        {
-          "hash": "Ksj",
-          "name": "Kitchen Sink interaction scripts",
-          "type": "script-family",
-          "slug": "fam-scripts",
-          "child_hashes": [
-            "LJa",
-            "TNH",
-            "Kfr",
-            "pUW",
-            "Bru"
-          ],
-          "child_labels": [
-            "Portal, docs, and nav interactions (LJa)",
-            "Theme, ambient, and motion (TNH)",
-            "Diagram and chart interactions (Kfr)",
-            "Roadmap interactions (pUW)",
-            "Tiles and presentation (Bru)"
-          ],
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
-        },
-        {
-          "hash": "Ksv",
-          "name": "Kitchen Sink SVG diagram & schematic assets",
-          "type": "diagram-family",
-          "slug": "fam-svg",
-          "child_hashes": [
-            "hMR",
-            "TXK",
-            "LkY",
-            "Zmg",
-            "Zxd"
-          ],
-          "child_labels": [
-            "Ambient SVG motifs (hMR)",
-            "Background SVG library (TXK)",
-            "Layout schematic SVGs (LkY)",
-            "Living background SVGs (Zmg)",
-            "Diagram template SVGs (Zxd)"
-          ],
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "Kpr",
-          "name": "Python HTML renderer helpers",
-          "type": "python-renderer-family",
-          "slug": "fam-python-renderers",
-          "child_hashes": [
-            "VtQ",
-            "pvx",
-            "rJd",
-            "VPc",
-            "ARv",
-            "Gtf",
-            "qrv",
-            "vZr",
-            "bNG",
-            "nzA",
-            "Khx"
-          ],
-          "child_labels": [
-            "Python module components (VtQ)",
-            "Python module presentation (pvx)",
-            "Python module enterprise_marketing (rJd)",
-            "Python module marketing_sections (VPc)",
-            "Python module nested_roadmap (ARv)",
-            "Python module diagram_catalog (Gtf)",
-            "Python module transforms (qrv)",
-            "Python module living_background (vZr)",
-            "Python module roadmap_date_editor (bNG)",
-            "Python module diagram_modal_fragment (nzA)",
-            "KS hash and catalog attribute helpers (Khx)"
-          ],
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "Msm",
-          "name": "Museum studio desktop shell",
-          "type": "desktop-interface",
-          "slug": "museum-studio",
-          "child_hashes": [
-            "vYA"
-          ],
-          "child_labels": [
-            "Museum studio chrome graphics (vYA)"
-          ],
-          "contract": "docs/design/catalog/desktop-interfaces/Msm-museum-studio.md"
-        },
-        {
-          "hash": "Ftb",
-          "name": "Filter toolbar",
-          "type": "component",
-          "slug": "filter-toolbar",
-          "child_hashes": [
-            "Dtb",
-            "Ott"
-          ],
-          "child_labels": [
-            "Data table (Dtb)",
-            "Org tree table (Ott)"
-          ],
-          "contract": "docs/design/catalog/components/Ftb-filter-toolbar.md"
-        },
-        {
-          "hash": "Cns",
-          "name": "Consumer marketing",
-          "type": "page",
-          "slug": "consumer-marketing",
-          "child_hashes": [
-            "Cdh",
-            "Stb",
-            "Zfg",
-            "Msc"
-          ],
-          "child_labels": [
-            "Centered display hero (Cdh)",
-            "Steps band (Stb)",
-            "Alternating feature row (Zfg)",
-            "Media showcase grid (Msc)"
-          ],
-          "contract": "docs/design/catalog/pages/Cns-consumer-marketing.md"
-        },
-        {
-          "hash": "Ksp",
-          "name": "Kitchen Sink spatial primitives",
-          "type": "style-family",
-          "slug": "fam-spatial",
-          "child_hashes": [
-            "Flp",
-            "Tlz",
-            "Hol",
-            "Zzg",
-            "Dpt",
-            "Cgb",
-            "Vsw",
-            "Rng",
-            "Fch",
-            "Hbd",
-            "Mpx",
-            "Cbg",
-            "Dcb",
-            "Tun",
-            "Pst",
-            "Iso",
-            "Flh",
-            "Dil",
-            "Nsw",
-            "Srl",
-            "SpX"
-          ],
-          "child_labels": [
-            "Flip Card (Flp)",
-            "Tilt Css (Tlz)",
-            "Holo Card (Hol)",
-            "Zigzag Divider (Zzg)",
-            "Display Depth (Dpt)",
-            "Cube Glow Button (Cgb)",
-            "Volumetric Switch (Vsw)",
-            "Tactile Range (Rng)",
-            "Flip Choice (Fch)",
-            "Holo Badge (Hbd)",
-            "Media Frame Parallax (Mpx)",
-            "Cube Gallery (Cbg)",
-            "Draggable Cube (Dcb)",
-            "Tunnel Ambient (Tun)",
-            "Perspective Stage (Pst)",
-            "Isometric Tile (Iso)",
-            "Floating Header (Flh)",
-            "Depth Dial (Dil)",
-            "Neumorphic Switch (Nsw)",
-            "Spatial Rail (Srl)",
-            "Spatial effects showcase (SpX)"
-          ],
-          "contract": "docs/design/catalog/styles/Ksp-fam-spatial.md"
-        },
-        {
-          "hash": "Knl",
-          "name": "Nav & Layout Controls",
-          "type": "style-family",
-          "slug": "nav-layout",
-          "child_hashes": [
-            "Ssd",
-            "Stc",
-            "Cpb",
-            "Bdt",
-            "Mns",
-            "Mmg",
-            "Svc",
-            "Swz",
-            "Pgt",
-            "Fcs",
-            "Gcb",
-            "Dst",
-            "Spr",
-            "Ajm",
-            "Tsw",
-            "Sab",
-            "Cps",
-            "Bsc",
-            "Vth",
-            "Epr"
-          ],
-          "child_labels": [
-            "Sticky Section Dock (Ssd)",
-            "Scroll Spy Toc (Stc)",
-            "Chapter Progress (Cpb)",
-            "Breadcrumb Depth (Bdt)",
-            "Mobile Nav Sheet (Mns)",
-            "Mega Menu (Mmg)",
-            "Segmented Control (Svc)",
-            "Stepper Wizard (Swz)",
-            "Pagination Tactile (Pgt)",
-            "Filter Chip Scroller (Fcs)",
-            "Governed Combobox (Gcb)",
-            "Disclosure Stack (Dst)",
-            "Split Pane Resizer (Spr)",
-            "Anchor Jump Menu (Ajm)",
-            "Tab Swimlane Sync (Tsw)",
-            "Sticky Action Bar (Sab)",
-            "Command Palette (Cps)",
-            "Bottom Sheet (Bsc)",
-            "View Transition Hero (Vth)",
-            "Editorial Peek Rail (Epr)"
-          ],
-          "contract": "docs/design/catalog/styles/Knl-fam-nav-layout.md"
-        },
-        {
-          "hash": "Kmm",
-          "name": "Mind-map family",
-          "type": "style-family",
-          "slug": "fam-mindmap",
-          "child_hashes": [
-            "Mms",
-            "Mmd",
-            "Mme"
-          ],
-          "child_labels": [
-            "Mind-map static (Mms)",
-            "Mind-map dynamic (Mmd)",
-            "Mind-map editable (Mme)"
-          ],
-          "contract": "docs/design/catalog/styles/Kmm-fam-mindmap.md"
-        },
-        {
-          "hash": "Krm",
-          "name": "Roadmap family",
-          "type": "style-family",
-          "slug": "fam-roadmap",
-          "child_hashes": [
-            "Rms",
-            "Rmd",
-            "Rme"
-          ],
-          "child_labels": [
-            "Roadmap static (Rms)",
-            "Roadmap dynamic (Rmd)",
-            "Roadmap editable (Rme)"
-          ],
-          "contract": "docs/design/catalog/styles/Krm-fam-roadmap.md"
         }
       ],
       "family_covered_rows": [
@@ -16865,374 +18430,71 @@
           "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "Ech",
-          "name": "Core site themes",
-          "type": "visual-style",
-          "family": "css-styles",
-          "parent_hash": "Ksc",
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
+          "hash": "Fes",
+          "name": "ForgeErrorSummary",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "Mar",
-          "name": "Theme packs and light theme",
-          "type": "visual-style",
-          "family": "css-styles",
-          "parent_hash": "Ksc",
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
+          "hash": "Fas",
+          "name": "ForgeAutosaveStatus",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "DVN",
-          "name": "Shared UI and diagram surfaces",
-          "type": "visual-style",
-          "family": "css-styles",
-          "parent_hash": "Ksc",
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
+          "hash": "Fdr",
+          "name": "ForgeDraftRecovery",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "FXK",
-          "name": "Desktop app chrome styles",
-          "type": "visual-style",
-          "family": "css-styles",
-          "parent_hash": "Ksc",
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
+          "hash": "Fsm",
+          "name": "ForgeSavedViewManager",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "KEm",
-          "name": "Ambient and atmospheric styles",
-          "type": "visual-style",
-          "family": "css-styles",
-          "parent_hash": "Ksc",
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md"
+          "hash": "Fop",
+          "name": "ForgeOperationProgress",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "LJa",
-          "name": "Portal, docs, and nav interactions",
-          "type": "interaction-script",
-          "family": "js-modules",
-          "parent_hash": "Ksj",
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
+          "hash": "Ffi",
+          "name": "ForgeFreshnessIndicator",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "TNH",
-          "name": "Theme, ambient, and motion",
-          "type": "interaction-script",
-          "family": "js-modules",
-          "parent_hash": "Ksj",
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
+          "hash": "Foi",
+          "name": "ForgeObjectInspector",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         },
         {
-          "hash": "Kfr",
-          "name": "Diagram and chart interactions",
-          "type": "interaction-script",
-          "family": "js-modules",
-          "parent_hash": "Ksj",
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
-        },
-        {
-          "hash": "pUW",
-          "name": "Roadmap interactions",
-          "type": "interaction-script",
-          "family": "js-modules",
-          "parent_hash": "Ksj",
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
-        },
-        {
-          "hash": "Bru",
-          "name": "Tiles and presentation",
-          "type": "interaction-script",
-          "family": "js-modules",
-          "parent_hash": "Ksj",
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md"
-        },
-        {
-          "hash": "hMR",
-          "name": "Ambient SVG motifs",
-          "type": "diagram-asset-group",
-          "family": "svg-assets",
-          "parent_hash": "Ksv",
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "TXK",
-          "name": "Background SVG library",
-          "type": "diagram-asset-group",
-          "family": "svg-assets",
-          "parent_hash": "Ksv",
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "LkY",
-          "name": "Layout schematic SVGs",
-          "type": "diagram-asset-group",
-          "family": "svg-assets",
-          "parent_hash": "Ksv",
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "Zmg",
-          "name": "Living background SVGs",
-          "type": "diagram-asset-group",
-          "family": "svg-assets",
-          "parent_hash": "Ksv",
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "Zxd",
-          "name": "Diagram template SVGs",
-          "type": "diagram-asset-group",
-          "family": "svg-assets",
-          "parent_hash": "Ksv",
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md"
-        },
-        {
-          "hash": "VtQ",
-          "name": "Python module components",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "pvx",
-          "name": "Python module presentation",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "rJd",
-          "name": "Python module enterprise_marketing",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "VPc",
-          "name": "Python module marketing_sections",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "ARv",
-          "name": "Python module nested_roadmap",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "Gtf",
-          "name": "Python module diagram_catalog",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "qrv",
-          "name": "Python module transforms",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "vZr",
-          "name": "Python module living_background",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "bNG",
-          "name": "Python module roadmap_date_editor",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "nzA",
-          "name": "Python module diagram_modal_fragment",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "Khx",
-          "name": "KS hash and catalog attribute helpers",
-          "type": "python-component-module",
-          "family": "python-components",
-          "parent_hash": "Kpr",
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md"
-        },
-        {
-          "hash": "vYA",
-          "name": "Museum studio chrome graphics",
-          "type": "museum-chrome-asset",
-          "family": "museum",
-          "parent_hash": "Msm",
-          "contract": "docs/design/catalog/desktop-interfaces/Msm-museum-studio.md"
-        },
-        {
-          "hash": "SpX",
-          "name": "Spatial effects showcase",
-          "type": "page",
-          "family": "pages",
-          "parent_hash": "Ksp",
-          "contract": "docs/design/catalog/pages/SpX-spatial-effects.md"
+          "hash": "Far",
+          "name": "ForgeAccessReason",
+          "type": "react-primitive",
+          "family": "react-primitives",
+          "parent_hash": null,
+          "contract": "docs/design/catalog/primitives/FAM-react-primitives.md"
         }
       ],
       "broad_family_candidates": [
-        {
-          "hash": "Ksp",
-          "name": "Kitchen Sink spatial primitives",
-          "type": "style-family",
-          "slug": "fam-spatial",
-          "child_hashes": [
-            "Flp",
-            "Tlz",
-            "Hol",
-            "Zzg",
-            "Dpt",
-            "Cgb",
-            "Vsw",
-            "Rng",
-            "Fch",
-            "Hbd",
-            "Mpx",
-            "Cbg",
-            "Dcb",
-            "Tun",
-            "Pst",
-            "Iso",
-            "Flh",
-            "Dil",
-            "Nsw",
-            "Srl",
-            "SpX"
-          ],
-          "child_labels": [
-            "Flip Card (Flp)",
-            "Tilt Css (Tlz)",
-            "Holo Card (Hol)",
-            "Zigzag Divider (Zzg)",
-            "Display Depth (Dpt)",
-            "Cube Glow Button (Cgb)",
-            "Volumetric Switch (Vsw)",
-            "Tactile Range (Rng)",
-            "Flip Choice (Fch)",
-            "Holo Badge (Hbd)",
-            "Media Frame Parallax (Mpx)",
-            "Cube Gallery (Cbg)",
-            "Draggable Cube (Dcb)",
-            "Tunnel Ambient (Tun)",
-            "Perspective Stage (Pst)",
-            "Isometric Tile (Iso)",
-            "Floating Header (Flh)",
-            "Depth Dial (Dil)",
-            "Neumorphic Switch (Nsw)",
-            "Spatial Rail (Srl)",
-            "Spatial effects showcase (SpX)"
-          ],
-          "contract": "docs/design/catalog/styles/Ksp-fam-spatial.md",
-          "child_count": 21,
-          "risk": "high"
-        },
-        {
-          "hash": "Knl",
-          "name": "Nav & Layout Controls",
-          "type": "style-family",
-          "slug": "nav-layout",
-          "child_hashes": [
-            "Ssd",
-            "Stc",
-            "Cpb",
-            "Bdt",
-            "Mns",
-            "Mmg",
-            "Svc",
-            "Swz",
-            "Pgt",
-            "Fcs",
-            "Gcb",
-            "Dst",
-            "Spr",
-            "Ajm",
-            "Tsw",
-            "Sab",
-            "Cps",
-            "Bsc",
-            "Vth",
-            "Epr"
-          ],
-          "child_labels": [
-            "Sticky Section Dock (Ssd)",
-            "Scroll Spy Toc (Stc)",
-            "Chapter Progress (Cpb)",
-            "Breadcrumb Depth (Bdt)",
-            "Mobile Nav Sheet (Mns)",
-            "Mega Menu (Mmg)",
-            "Segmented Control (Svc)",
-            "Stepper Wizard (Swz)",
-            "Pagination Tactile (Pgt)",
-            "Filter Chip Scroller (Fcs)",
-            "Governed Combobox (Gcb)",
-            "Disclosure Stack (Dst)",
-            "Split Pane Resizer (Spr)",
-            "Anchor Jump Menu (Ajm)",
-            "Tab Swimlane Sync (Tsw)",
-            "Sticky Action Bar (Sab)",
-            "Command Palette (Cps)",
-            "Bottom Sheet (Bsc)",
-            "View Transition Hero (Vth)",
-            "Editorial Peek Rail (Epr)"
-          ],
-          "contract": "docs/design/catalog/styles/Knl-fam-nav-layout.md",
-          "child_count": 20,
-          "risk": "high"
-        },
-        {
-          "hash": "Kpr",
-          "name": "Python HTML renderer helpers",
-          "type": "python-renderer-family",
-          "slug": "fam-python-renderers",
-          "child_hashes": [
-            "VtQ",
-            "pvx",
-            "rJd",
-            "VPc",
-            "ARv",
-            "Gtf",
-            "qrv",
-            "vZr",
-            "bNG",
-            "nzA",
-            "Khx"
-          ],
-          "child_labels": [
-            "Python module components (VtQ)",
-            "Python module presentation (pvx)",
-            "Python module enterprise_marketing (rJd)",
-            "Python module marketing_sections (VPc)",
-            "Python module nested_roadmap (ARv)",
-            "Python module diagram_catalog (Gtf)",
-            "Python module transforms (qrv)",
-            "Python module living_background (vZr)",
-            "Python module roadmap_date_editor (bNG)",
-            "Python module diagram_modal_fragment (nzA)",
-            "KS hash and catalog attribute helpers (Khx)"
-          ],
-          "contract": "docs/design/catalog/components/Kpr-fam-python-renderers.md",
-          "child_count": 11,
-          "risk": "high"
-        },
         {
           "hash": "Rpf",
           "name": "React primitives family",
@@ -17248,7 +18510,15 @@
             "Fen",
             "Frh",
             "Fda",
-            "Wlc"
+            "Wlc",
+            "Fes",
+            "Fas",
+            "Fdr",
+            "Fsm",
+            "Fop",
+            "Ffi",
+            "Foi",
+            "Far"
           ],
           "child_labels": [
             "TileDropdownControl (Tdc)",
@@ -17260,198 +18530,53 @@
             "ForgeEventTimeline (Fen)",
             "ForgeRunHeader (Frh)",
             "ForgeDecisionActionBar (Fda)",
-            "WorkspaceLensControl (Wlc)"
+            "WorkspaceLensControl (Wlc)",
+            "ForgeErrorSummary (Fes)",
+            "ForgeAutosaveStatus (Fas)",
+            "ForgeDraftRecovery (Fdr)",
+            "ForgeSavedViewManager (Fsm)",
+            "ForgeOperationProgress (Fop)",
+            "ForgeFreshnessIndicator (Ffi)",
+            "ForgeObjectInspector (Foi)",
+            "ForgeAccessReason (Far)"
           ],
           "contract": "docs/design/catalog/primitives/FAM-react-primitives.md",
-          "child_count": 10,
+          "child_count": 18,
           "risk": "high"
-        },
-        {
-          "hash": "Ksc",
-          "name": "Kitchen Sink stylesheets",
-          "type": "style-family",
-          "slug": "fam-styles",
-          "child_hashes": [
-            "Ech",
-            "Mar",
-            "DVN",
-            "FXK",
-            "KEm"
-          ],
-          "child_labels": [
-            "Core site themes (Ech)",
-            "Theme packs and light theme (Mar)",
-            "Shared UI and diagram surfaces (DVN)",
-            "Desktop app chrome styles (FXK)",
-            "Ambient and atmospheric styles (KEm)"
-          ],
-          "contract": "docs/design/catalog/styles/Ksc-fam-styles.md",
-          "child_count": 5,
-          "risk": "medium"
-        },
-        {
-          "hash": "Ksj",
-          "name": "Kitchen Sink interaction scripts",
-          "type": "script-family",
-          "slug": "fam-scripts",
-          "child_hashes": [
-            "LJa",
-            "TNH",
-            "Kfr",
-            "pUW",
-            "Bru"
-          ],
-          "child_labels": [
-            "Portal, docs, and nav interactions (LJa)",
-            "Theme, ambient, and motion (TNH)",
-            "Diagram and chart interactions (Kfr)",
-            "Roadmap interactions (pUW)",
-            "Tiles and presentation (Bru)"
-          ],
-          "contract": "docs/design/catalog/interactions/Ksj-fam-scripts.md",
-          "child_count": 5,
-          "risk": "medium"
-        },
-        {
-          "hash": "Ksv",
-          "name": "Kitchen Sink SVG diagram & schematic assets",
-          "type": "diagram-family",
-          "slug": "fam-svg",
-          "child_hashes": [
-            "hMR",
-            "TXK",
-            "LkY",
-            "Zmg",
-            "Zxd"
-          ],
-          "child_labels": [
-            "Ambient SVG motifs (hMR)",
-            "Background SVG library (TXK)",
-            "Layout schematic SVGs (LkY)",
-            "Living background SVGs (Zmg)",
-            "Diagram template SVGs (Zxd)"
-          ],
-          "contract": "docs/design/catalog/diagrams/Ksv-fam-svg.md",
-          "child_count": 5,
-          "risk": "medium"
-        },
-        {
-          "hash": "Kmm",
-          "name": "Mind-map family",
-          "type": "style-family",
-          "slug": "fam-mindmap",
-          "child_hashes": [
-            "Mms",
-            "Mmd",
-            "Mme"
-          ],
-          "child_labels": [
-            "Mind-map static (Mms)",
-            "Mind-map dynamic (Mmd)",
-            "Mind-map editable (Mme)"
-          ],
-          "contract": "docs/design/catalog/styles/Kmm-fam-mindmap.md",
-          "child_count": 3,
-          "risk": "medium"
-        },
-        {
-          "hash": "Krm",
-          "name": "Roadmap family",
-          "type": "style-family",
-          "slug": "fam-roadmap",
-          "child_hashes": [
-            "Rms",
-            "Rmd",
-            "Rme"
-          ],
-          "child_labels": [
-            "Roadmap static (Rms)",
-            "Roadmap dynamic (Rmd)",
-            "Roadmap editable (Rme)"
-          ],
-          "contract": "docs/design/catalog/styles/Krm-fam-roadmap.md",
-          "child_count": 3,
-          "risk": "medium"
         }
       ]
     },
     "governance": {
       "contracts_covering_many_hashes": [
         {
-          "contractPath": "docs/design/catalog/components/Kpr-fam-python-renderers.md",
-          "member_count": 12,
-          "hashes": [
-            "ARv",
-            "Gtf",
-            "Khx",
-            "Kpr",
-            "VPc",
-            "VtQ",
-            "bNG",
-            "nzA",
-            "pvx",
-            "qrv",
-            "rJd",
-            "vZr"
-          ]
-        },
-        {
           "contractPath": "docs/design/catalog/primitives/FAM-react-primitives.md",
-          "member_count": 11,
+          "member_count": 19,
           "hashes": [
+            "Far",
+            "Fas",
             "Fda",
             "Fdg",
+            "Fdr",
             "Fen",
+            "Fes",
+            "Ffi",
             "Fkg",
+            "Foi",
+            "Fop",
             "Frh",
             "Fsb",
+            "Fsm",
             "Fvw",
             "Fwb",
             "Rpf",
             "Tdc",
             "Wlc"
           ]
-        },
-        {
-          "contractPath": "docs/design/catalog/styles/Ksc-fam-styles.md",
-          "member_count": 6,
-          "hashes": [
-            "DVN",
-            "Ech",
-            "FXK",
-            "KEm",
-            "Ksc",
-            "Mar"
-          ]
-        },
-        {
-          "contractPath": "docs/design/catalog/interactions/Ksj-fam-scripts.md",
-          "member_count": 6,
-          "hashes": [
-            "Bru",
-            "Kfr",
-            "Ksj",
-            "LJa",
-            "TNH",
-            "pUW"
-          ]
-        },
-        {
-          "contractPath": "docs/design/catalog/diagrams/Ksv-fam-svg.md",
-          "member_count": 6,
-          "hashes": [
-            "Ksv",
-            "LkY",
-            "TXK",
-            "Zmg",
-            "Zxd",
-            "hMR"
-          ]
         }
       ]
     },
     "source_inventory": {
-      "distinct_source_paths_in_inventory": 719
+      "distinct_source_paths_in_inventory": 849
     }
   }
 }

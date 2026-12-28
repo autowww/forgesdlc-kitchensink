@@ -89,6 +89,26 @@ jobs:
         working-directory: tools/website-ux-auditor
         run: npm test
 
+  pptx-ux-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: npm install (pptx-ux-bridge harness)
+        working-directory: tools/pptx-ux-bridge/harness
+        run: npm install
+      - name: Install python-pptx harness deps
+        run: pip install -r tools/pptx-ux-bridge/harness/python/requirements-pptx.txt pytest
+      - name: Verify PPTX UX bridge harness
+        run: cd tools/pptx-ux-bridge && ./verify.sh
+      - name: Verify ks-component-map against live registry
+        run: node tools/pptx-ux-bridge/check-ks-component-map.mjs --registry docs/design/catalog/visual-registry.generated.json
+
   website-a11y-auditor:
     runs-on: ubuntu-latest
     env:

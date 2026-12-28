@@ -1,0 +1,15 @@
+## UX lane: component
+
+Assess **control primitives and component contracts** on the final captured state.
+
+Focus:
+- Button group limits and primary CTA hierarchy (`DET.BUTTON.GROUP.MAX`, `DET.APP.PRIMARY_CTA`)
+- Disabled controls with visible reason (`DET.APP.DISABLED_REASON`)
+- Empty / loading / error / success regions (`DET.APP.EMPTY_LOADING_ERROR_SUCCESS`, `DET.APP.PRIMARY_STATE`, `Fsb`)
+- Primitive markers and test anchors (`DET.STUDIO.HASH`, `DET.STUDIO.TESTID`, `DET.APP.PRIMITIVE_MARKERS`)
+- Wrong primitive for the job (`AI.APP.CONTROL_TYPE_FIT`, form labels `DET.FORM.LABEL_ERROR_SUMMARY`)
+- AI provenance surfaces (`DET.APP.AI_PROVENANCE`, `Fai`)
+
+Do **not** re-litigate layout remounts or copy-only polish in this lane.
+
+Emit at most **3** `prioritized_suggestions` for this lane only. Set `ux_lane: "component"` on every suggestion.

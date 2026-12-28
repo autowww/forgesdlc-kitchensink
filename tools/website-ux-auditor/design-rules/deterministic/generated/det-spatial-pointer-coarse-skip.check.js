@@ -1,6 +1,6 @@
 // generated-by: design-rules-blender
 // rule-id: DET.SPATIAL.POINTER_COARSE_SKIP
-// rules-version: 185a9b1976d0b44138998725eb3f9445000e4f0313befb803e52d13ba2b579e6
+// rules-version: bd2f3450168ffc092a82ec17883d34f2896b7b0a5f5c86bd88affe3b979074aa
 export const rule = {
   id: 'DET.SPATIAL.POINTER_COARSE_SKIP',
   lane: 'deterministic',

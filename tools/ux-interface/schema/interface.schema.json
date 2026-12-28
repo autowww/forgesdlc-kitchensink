@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgesdlc.com/schemas/ks.interface/1",
+  "title": "KS interface spokes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "product", "revision", "spokes", "theme", "shell", "screens"],
+  "properties": {
+    "schema": { "const": "ks.interface/1" },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "repo"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "repo": { "type": "string", "minLength": 1 }
+      }
+    },
+    "revision": { "enum": ["as-is", "to-be"] },
+    "spokes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "enum": ["web", "desktop", "mobile"] }
+    },
+    "theme": { "$ref": "#/$defs/theme" },
+    "shell": { "$ref": "#/$defs/shell" },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/screen" }
+    },
+    "moves": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/move" }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bg", "surface", "text", "muted", "accent", "border"],
+      "properties": {
+        "bg": { "$ref": "#/$defs/hex" },
+        "surface": { "$ref": "#/$defs/hex" },
+        "text": { "$ref": "#/$defs/hex" },
+        "muted": { "$ref": "#/$defs/hex" },
+        "accent": { "$ref": "#/$defs/hex" },
+        "border": { "$ref": "#/$defs/hex" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modes", "colors"],
+      "properties": {
+        "modes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "enum": ["light", "dark"] }
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["light", "dark"],
+          "properties": {
+            "light": { "$ref": "#/$defs/palette" },
+            "dark": { "$ref": "#/$defs/palette" }
+          }
+        }
+      }
+    },
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rail", "gear"],
+      "properties": {
+        "rail": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/navItem" }
+        },
+        "gear": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/navItem" }
+        },
+        "objects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/object" }
+        },
+        "targetOverrides": { "type": "object" }
+      }
+    },
+    "navItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "route"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "route": { "type": "string", "minLength": 1 }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "job"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "job": { "type": "string", "minLength": 1 },
+        "hash": { "type": "string" },
+        "panels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/panel" }
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "job"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "job": { "type": "string", "minLength": 1 }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "archetype", "primaryJob", "states", "elements", "route", "tier", "rail", "page", "components"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "archetype": { "type": "string", "minLength": 1 },
+        "primaryJob": { "type": "string", "minLength": 1 },
+        "entity": { "type": ["string", "null"] },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/element" }
+        },
+        "route": { "type": "string", "minLength": 1 },
+        "tier": { "enum": ["essential", "optional", "probe", "redirect"] },
+        "rail": { "type": "string", "minLength": 1 },
+        "page": { "type": "string", "minLength": 1 },
+        "components": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/component" }
+        },
+        "targetOverrides": { "type": "object" }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "intent": { "type": "string" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "file", "purpose"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "file": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "hash": { "type": "string" },
+        "targetSlot": { "type": ["string", "null"] }
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "disposition", "targetSlot"],
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "disposition": { "enum": ["keep", "replace", "fold", "stay-optional", "leave"] },
+        "targetSlot": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

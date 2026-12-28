@@ -15,11 +15,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isValidHashFormat, lettersDistinct } from './lib/hash-utils.mjs';
+import { loadRegistry } from './lib/parse-registry.mjs';
 
 function parseArgs(argv) {
   const o = {
     repo: process.cwd(),
     registry: null,
+    consumerRegistry: null,
     url: null,
     file: null,
     dir: null,
@@ -30,6 +32,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--repo') o.repo = path.resolve(argv[++i] || '');
     else if (a === '--registry') o.registry = path.resolve(argv[++i] || '');
+    else if (a === '--consumer-registry') o.consumerRegistry = path.resolve(argv[++i] || '');
     else if (a === '--url') o.url = argv[++i] || '';
     else if (a === '--file') o.file = path.resolve(argv[++i] || '');
     else if (a === '--dir') o.dir = path.resolve(argv[++i] || '');
@@ -39,7 +42,7 @@ function parseArgs(argv) {
   const modes = [o.url, o.file, o.dir].filter(Boolean).length;
   if (modes !== 1) {
     console.error(
-      'Usage: node check-consumer-hashes.mjs (--url <url> | --file <path> | --dir <path>) [--repo <dir>] [--registry <visual-registry.generated.json>] [--strict] [--quiet]',
+      'Usage: node check-consumer-hashes.mjs (--url <url> | --file <path> | --dir <path>) [--repo <dir>] [--registry <visual-registry.generated.json>] [--consumer-registry <visual-registry.yaml>] [--strict] [--quiet]',
     );
     process.exit(2);
   }
@@ -49,12 +52,19 @@ function parseArgs(argv) {
   return o;
 }
 
-function loadRegistryJson(registryPath) {
+function loadRegistryJson(registryPath, consumerRegistryPath) {
   if (!fs.existsSync(registryPath)) {
     throw new Error(`Registry not found: ${registryPath}`);
   }
   const doc = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
   const entries = Array.isArray(doc?.entries) ? doc.entries : [];
+  if (consumerRegistryPath) {
+    if (!fs.existsSync(consumerRegistryPath)) {
+      throw new Error(`Consumer registry not found: ${consumerRegistryPath}`);
+    }
+    const consumer = loadRegistry(consumerRegistryPath);
+    entries.push(...consumer.entries);
+  }
   const known = new Set();
   const exceptionHashes = new Set();
   const byHash = new Map();
@@ -65,7 +75,7 @@ function loadRegistryJson(registryPath) {
       if (e.hash_exception_reason) exceptionHashes.add(e.hash);
     }
   }
-  return { known, exceptionHashes, byHash, registryPath };
+  return { known, exceptionHashes, byHash, registryPath, consumerRegistryPath };
 }
 
 /** @param {string} html */
@@ -179,7 +189,7 @@ function main() {
   const args = parseArgs(process.argv);
 
   const run = async () => {
-    const reg = loadRegistryJson(args.registry);
+    const reg = loadRegistryJson(args.registry, args.consumerRegistry);
     const { label, html } = await readHtmlSource(args);
 
     const hashBare = extractAllQuoted(html, 'hash').filter((v) => v.length > 0);
@@ -219,6 +229,9 @@ function main() {
     if (!args.quiet) {
       console.log(`Source: ${label}`);
       console.log(`Registry: ${reg.registryPath}`);
+      if (reg.consumerRegistryPath) {
+        console.log(`Consumer registry: ${reg.consumerRegistryPath}`);
+      }
       console.log('');
       console.log(`Occurrences of hash="…" (valid 3-letter): ${hashThree.length}`);
       console.log(`Occurrences of data-ks-hash="…" (valid 3-letter): ${dataThree.length}`);

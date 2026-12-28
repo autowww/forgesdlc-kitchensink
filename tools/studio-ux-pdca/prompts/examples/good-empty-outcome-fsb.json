@@ -1,0 +1,25 @@
+{
+  "rank": 1,
+  "id": "empty-outcome-fsb",
+  "implementation_phase": "polish",
+  "title": "Rewrite empty state with outcome-led next step",
+  "axis": "human_outcome",
+  "rule_id": "AI.EMPTY_STATE.USEFULNESS",
+  "severity": "warn",
+  "expected_uplift": "medium",
+  "uplift_rationale": "Empty heading says Set FORGE_* env vars — mechanism-first without operator outcome",
+  "suggested_ks_component": "Fsb",
+  "evidence": "Center pane empty-state: mechanism env var names without what the operator achieves next",
+  "plan": [
+    "Goal: empty view explains why and what to do next",
+    "Rule: AI.EMPTY_STATE.USEFULNESS",
+    "KS: Fsb status region with one primary CTA"
+  ],
+  "do": [
+    "Replace mechanism-first empty copy with outcome-led heading",
+    "Add one primary CTA (Connect data source) with help link for env setup",
+    "Keep technical env details behind Show setup details"
+  ],
+  "check": ["pytest -q"],
+  "adjust": ["Do not remove valid empty region — only copy and CTA"]
+}

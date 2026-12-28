@@ -2,6 +2,16 @@
 
 Page-by-page Studio UX rewrite pipeline for Forge Studio SPAs (Forge Market first).
 
+## Workcell split (v2)
+
+| Workcell | Script | Phase |
+|----------|--------|-------|
+| `ux_improver_worker` | `run-studio-ux-analysis.sh` | capture → GPT → `IMPLEMENT?` jobs |
+| `implementation_worker` | `run-studio-ux-implement.sh` | implementation worker: Cursor → build → gates |
+| `studio_ux_pdca_worker` | `run-studio-ux-pdca-loop.sh` | **Deprecated** monolith (`FORGE_STUDIO_UX_MONOLITH=1`) |
+
+Element grammar: forge-platform `docs/workcells/studio-ux-element-protocol.md`. Prompt pack: `docs/prompts/studio-ux-workcell-split-pdca/`.
+
 ## Enterprise app UX rules (canonical)
 
 | Doc / artifact | Role |
@@ -14,13 +24,41 @@ Page-by-page Studio UX rewrite pipeline for Forge Studio SPAs (Forge Market firs
 
 Handbook pages: `docs/design/ux-audit/rule-pages/det-studio-*.md` → showcase `ux-audit-rules/det-studio-*.html` after `build-showcase.py`.
 
+## UX lanes (v2 schema)
+
+Four scoped assessment lanes replace the old layout/controls/polish ordering-only model:
+
+| Lane | Focus |
+|------|--------|
+| `layout` | Job budget, tabs, IA remounts |
+| `flow` | Selection→action, persistence, staleness, multi-step scenarios |
+| `component` | Button budgets, states, primitive markers, glossary a11y |
+| `polish` | Copy, empty-state usefulness, enterprise feel |
+
+| Env / flag | Effect |
+|------------|--------|
+| `STUDIO_UX_PER_LANE=1` (default) | Run four assess passes per page (`--ux-lane` each) |
+| `--ux-lane layout\|flow\|component\|polish` | Single-lane assess |
+| `--single-lane` | Legacy single mixed assess |
+| `STUDIO_UX_MAX_SUGGESTIONS_PER_LANE` | Budget per lane (default layout/flow/component=3, polish=2) |
+| `scenario-sequence.json` | Multi-step capture for flow lane (`steps[]` in page manifest) |
+
+Rules declare `uxLane` + `auditLane` in [`lib/enterprise-app-ruleset.json`](lib/enterprise-app-ruleset.json) (`schemaVersion` 2).
+
 ## Assessment checklist (density / IA)
 
-Prompt: `prompts/assess-studio-ux.txt` (includes injected ruleset table). Scorer: `score-page.mjs` (facts from `capture-page.mjs`).
+Prompt: `prompts/assess-studio-ux.txt` (includes injected ruleset table). **Platinum scorer:** `score-studio-platinum.mjs` (DET + AI findings via log-penalty model). Legacy deterministic: `score-page.mjs` (facts from `capture-page.mjs`).
+
+| Env | Default (split mode) | Effect |
+|-----|---------------------|--------|
+| `FM_STUDIO_UX_PLATINUM_SCORE` | `1` when `FM_STUDIO_UX_SPLIT_MODE=1` | Run audit + platinum scorer; strip GPT authoritative scores |
+| `FORGE_UX_AI_MERGE_INTO_SCORE` | `1` | Merge scoreable AI findings into platinum overall |
+| `STUDIO_UX_PDca_DET_RULES` | `core` | DET rule pack for `audit-pdca-page.mjs` (`core` \| `full`) |
+| `FM_STUDIO_UX_PLATINUM_SCORE=0` | — | Rollback to legacy GPT + `score-page.mjs` only |
 
 | Check / axis | Fail when |
 |--------------|-----------|
-| `DET.STUDIO.TITLE_NAV_MATCH` / `page_identity` | Page H1 ≠ active rail label |
+| `DET.STUDIO.TITLE_NAV_MATCH` / `page_identity` | Page H1 ≠ active rail label (issuer hub `/companies/:symbol` exempt — legal name H1 may differ from parent rail) |
 | `DET.STUDIO.JOB_BUDGET` / `job_budget` | Many H2s without `[role=tablist]`; competing jobs above fold |
 | `DET.BUTTON.GROUP.MAX` / `control_density` | Action row with >3 visible buttons |
 | `DET.APP.PRIMARY_CTA` | >1 non-ghost primary `.fc-btn` |
@@ -59,12 +97,19 @@ Confirm `assessment.json` has `"_source": "chatgpt"` on live runs (fail-closed; 
 
 | Path | Role |
 |------|------|
-| `run-studio-ux-pdca-loop.sh` | Dev/bootstrap orchestrator |
+| `run-studio-ux-pdca-loop.sh` | Dev/bootstrap orchestrator (monolith; `--phase full|analysis|implement`) |
+| `run-studio-ux-analysis.sh` | Analysis-only wrapper (`FM_STUDIO_UX_PHASE=analysis`, `--analysis-only`) |
+| `run-studio-ux-e2e.sh` | **Preferred E2E** — wraps `run-split-campaign.sh` (analysis → implement → `CAMPAIGN DONE`) |
+| `run-studio-ux-implement-campaign.sh` | Resume implement phase for an existing campaign (pending jobs → compare images → finalize) |
+| `run-split-campaign.sh` | Full-app split campaign: analysis (all pages) → implement (**all ranks**, manifest order) → `CAMPAIGN DONE` |
+| `run-studio-ux-implement.sh` | Implement one `implement-job.json` |
 | `capture-page.mjs` | Playwright full-scroll screenshot + DOM snapshot |
 | `assess-page-gpt.py` | ChatGPT CDP assessment → `assessment.json` |
 | `run-cursor-pdca.sh` | Cursor `agent` invocation |
 | `score-page.mjs` | Deterministic DET density/IA scoring |
 | `lib/gates.mjs` | Score threshold evaluation |
+
+Consumer repos may pass **`playwright_test_glob`** per manifest page; `gates.sh` runs `api-smoke` plus the manifest glob. On ChatGPT timeout the loop retries once, then falls back to actionable prior-run pickup when available.
 | `lib/enterprise-app-ruleset.json` | Closed DET/AI pack for enterprise apps |
 | `lib/load-ruleset.mjs` | Ruleset loader (Node) |
 | `lib/load_ruleset.py` | Ruleset loader (Python / GPT) |
@@ -73,6 +118,9 @@ Confirm `assessment.json` has `"_source": "chatgpt"` on live runs (fail-closed; 
 | `prompts/includes/` | Page-type includes (`studio_ops`, `wiki_graph`) |
 | `prompts/examples/` | Good/bad few-shot suggestion shapes |
 | `notify-matrix.py` | Matrix cycle / progress / campaign summaries (rich Element HTML, notify-only) |
+| `matrix_page_choice.py` | Matrix pickup vs fresh gate |
+| `matrix_suggestion_choice.py` | Matrix suggestion approval gate (interactive mode) |
+| `lib/suggestion_approval.py` | Parse approval replies + filter plans |
 | `lib/page-manifest.schema.json` | Manifest JSON Schema |
 
 ## Workbench output
@@ -86,15 +134,31 @@ workbench/studio-ux-pdca/<consumer_id>/<campaign-id>/
 
 ## Matrix / Element (human channel)
 
-Notify-only by default (no `!ux` reply loop yet). Prefer a dedicated room:
+Two reply gates use the campaign thread in `#studio-ux`:
+
+1. **Pickup vs fresh** (`matrix_page_choice.py`) — before ChatGPT when prior unimplemented suggestions exist.
+2. **Suggestion approval** (`matrix_suggestion_choice.py`) — **interactive mode only** (`FM_STUDIO_UX_MODE=interactive`) after ChatGPT, before Cursor.
+
+Default **auto** mode runs unattended (improved dedup + issuer-route scoring). Use interactive when you want to prioritize ideas before code changes.
 
 ```bash
 export FM_STUDIO_UX_MATRIX_ROOM_ID='#studio-ux:matrix.forgedc.net'
-# optional: stop campaign after first gate FAIL
-export FM_STUDIO_UX_STOP_ON_FAIL=1
+
+# Interactive — approve in Matrix before Cursor
+FM_STUDIO_UX_MODE=interactive \
+  ./scripts/fm-studio-ux-pdca/run-fm-studio-ux-pdca.sh \
+  --page-slug graph-default --max-iterations-per-page 1
+
+# CI / dry-run bypass (no Matrix wait)
+FM_STUDIO_UX_MODE=interactive FM_STUDIO_UX_APPROVAL_PRESET=1,3 \
+  ./scripts/fm-studio-ux-pdca/run-fm-studio-ux-pdca.sh --mock-gpt --max-pages 1
 ```
 
-Events: campaign start/done, cycle start (before shot), progress (assess / cursor N/M / gating), cycle complete (PASS/FAIL + after shot). Messages use Element HTML and nest under a campaign thread when possible.
+**Approval replies:** `approve all` · `approve 1,3` · `reorder 3,1,2 then approve all` · `skip` / `reject` / `none` · `fresh`
+
+**Pickup replies:** `pickup` · `fresh` / `overt`
+
+Events: campaign start/done; **one live status message per cycle** (edited in place for progress); **before/after compare image** (blurred “after” + ETA while Cursor runs); cycle complete swaps in the real after screenshot.
 
 ## Environment
 
@@ -110,10 +174,25 @@ Events: campaign start/done, cycle start (before shot), progress (assess / curso
 | `MATRIX_HOMESERVER` / `MATRIX_ACCESS_TOKEN` / `FM_STUDIO_UX_MATRIX_ROOM_ID` | Matrix notify (prefer `#studio-ux`; falls back to `#studio-ux:matrix.forgedc.net`) |
 | `MATRIX_STUDIO_UX_ROOM` | Alternate room env if `FM_STUDIO_UX_MATRIX_ROOM_ID` unset |
 | `FM_STUDIO_UX_STOP_ON_FAIL=1` | Halt campaign after a gate FAIL (default continues) |
+| `FM_STUDIO_UX_MODE` | `auto` (default) or `interactive` (Matrix approval before Cursor) |
+| `FM_STUDIO_UX_APPROVAL_PRESET` | Bypass Matrix wait: `approve-all`, `1,3`, `none` |
+| `FM_STUDIO_UX_APPROVAL_TIMEOUT_SEC` | Interactive approval wait (default 900; timeout → `none`) |
+| `FM_STUDIO_UX_APPROVAL_DEFAULT` | On timeout: `none` (default) or `approve-all` |
+| `FM_STUDIO_UX_SPLIT_MODE` | `1` for split analysis (queues IMPLEMENT?; implement phase separate) |
+| `STUDIO_UX_IMPLEMENT_COMPACT_ELEMENT` | `1` (default in split) — compact IMPLEMENT? cards in Element |
+| `FM_STUDIO_UX_PICKUP_TIMEOUT_SEC` | Pickup choice wait (default 900) |
+| `FM_STUDIO_UX_FORCE_SECOND_ITER=1` | Re-run iteration 2 even after iter-1 gate PASS |
+| `FM_STUDIO_UX_PLAYWRIGHT_RETRY=0` | Disable single Playwright retry in consumer `run_gates` |
 | `FM_STUDIO_UX_MAX_PAGES` | Cap pages per run |
 | `FM_STUDIO_UX_MAX_ITERATIONS_PER_PAGE` | Cap iterations per page (default 5) |
 | `STUDIO_UX_MAX_SUGGESTIONS_PER_CYCLE` | Max ranked GPT suggestions + Cursor runs per iteration (default 5) |
 | `STUDIO_UX_DESCRIPTION_MAX_CHARS` | Truncate `description.md` in GPT prompt (default 8000) |
+| `STUDIO_UX_CURSOR_ETA_SEC` | Per-suggestion Cursor ETA for Matrix compare placeholder (default 180) |
+| `STUDIO_UX_MATRIX_PANEL_WIDTH` | Max width per before/after panel in Element composite (default **960**) |
+| `STUDIO_UX_MATRIX_PANEL_HEIGHT` | Max height per panel (default **1080**) |
+| `STUDIO_UX_MATRIX_COMPARE_SOURCE` | `viewport` (default), `full`, or `auto` — viewport uses first-screen PNG for sharper chat images |
+| `STUDIO_UX_BUILD_ETA_SEC` | Build/capture overhead in ETA (default 120) |
+| `STUDIO_UX_GPT_ETA_SEC` | ChatGPT assessment ETA hint (default 90) |
 
 ## Add a new Studio consumer
 
@@ -125,8 +204,9 @@ Events: campaign start/done, cycle start (before shot), progress (assess / curso
 
 ```bash
 cd tools/studio-ux-pdca
-python3 -m pytest lib/test_emit_validate.py lib/test_matrix_messages.py -q
+python3 -m pytest lib/test_emit_validate.py lib/test_matrix_messages.py lib/test_matrix_compare_image.py lib/test_matrix_suggestion_choice.py -q
 # or: python3 lib/test_matrix_messages.py -q
+# or: python3 lib/test_matrix_suggestion_choice.py -q
 node --test lib/enterprise-app-ruleset.test.mjs
 ```
 

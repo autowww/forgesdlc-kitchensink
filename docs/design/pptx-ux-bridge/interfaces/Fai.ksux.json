@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "deck": {
+    "id": "forge-a-i-suggestion-review-interface",
+    "title": "ForgeAISuggestionReview",
+    "sourcePptx": "forge-a-i-suggestion-review-interface.pptx",
+    "targets": [
+      "web",
+      "electron",
+      "mobile-web"
+    ],
+    "mode": "operator-app",
+    "themePack": "enterprise",
+    "ksRevision": null,
+    "language": "en"
+  },
+  "screens": [
+    {
+      "id": "forge_a_i_suggestion_review",
+      "title": "ForgeAISuggestionReview",
+      "archetype": "generic-screen",
+      "primaryJob": "Governed enterprise-app surface for **ENT.APP.AI**.",
+      "entity": "forge-a-i-suggestion-review",
+      "states": [
+        "accepted",
+        "confidence-visible",
+        "provenance-visible",
+        "rejected",
+        "reverted",
+        "reviewing",
+        "suggestion-pending"
+      ],
+      "interactions": [],
+      "invariants": [
+        "Preserve KS contract semantics in implementation."
+      ],
+      "confidence": 0.85,
+      "reviewRequired": false,
+      "elements": [
+        {
+          "id": "forge-a-i-suggestion-review-title",
+          "role": "screen-title",
+          "text": "ForgeAISuggestionReview",
+          "confidence": 0.85
+        },
+        {
+          "id": "forge-a-i-suggestion-review-summary",
+          "role": "summary",
+          "text": "Governed enterprise-app surface for **ENT.APP.AI**.",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}
