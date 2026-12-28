@@ -723,6 +723,188 @@
   opacity: 0.9;
 }
 
+/* —— Progress radio (Fpr) —— */
+.ks-fe-progress-radio {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.35);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ks-fe-progress-radio--active {
+  border-color: rgba(59, 130, 246, 0.65);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+.ks-fe-progress-radio--disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ks-fe-progress-radio__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.16),
+    rgba(34, 197, 94, 0.14)
+  );
+  pointer-events: none;
+  transition: width 0.35s ease;
+}
+
+.ks-fe-progress-radio__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.8rem;
+}
+
+.ks-fe-progress-radio__input {
+  margin: 0.15rem 0 0;
+  accent-color: #3b82f6;
+}
+
+.ks-fe-progress-radio__text {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ks-fe-progress-radio__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ks-fe-progress-radio__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ks-fe-progress-radio__pct {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.ks-fe-progress-radio__subtitle,
+.ks-fe-progress-radio__meta {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.ks-fe-progress-radio__meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— Period heatmap (Fph) —— */
+.ks-fe-period-heatmap {
+  margin-top: 0.35rem;
+}
+
+.ks-fe-period-heatmap__track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.ks-fe-period-heatmap__year {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+}
+
+.ks-fe-period-heatmap__year-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.95);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  line-height: 1;
+  padding-bottom: 0.1rem;
+}
+
+.ks-fe-period-heatmap__months {
+  display: inline-flex;
+  gap: 0.12rem;
+}
+
+.ks-fe-period-heatmap__cell {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 0.2rem;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ks-fe-period-heatmap__cell-month {
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.72);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ks-fe-period-heatmap__cell--out-scope {
+  opacity: 0.55;
+}
+
+.ks-fe-period-heatmap__cell--out-scope .ks-fe-period-heatmap__cell-month {
+  opacity: 0.45;
+}
+
+.ks-fe-period-heatmap__year-gap {
+  width: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.ks-fe-period-heatmap--loading .ks-fe-period-heatmap__loading-bar {
+  display: block;
+  height: 1.05rem;
+  width: min(100%, 28rem);
+  border-radius: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.25) 0%,
+    rgba(34, 197, 94, 0.35) 50%,
+    rgba(148, 163, 184, 0.25) 100%
+  );
+  background-size: 200% 100%;
+  animation: ks-fe-period-heatmap-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ks-fe-period-heatmap-pulse {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-fe-period-heatmap--loading .ks-fe-period-heatmap__loading-bar {
+    animation: none;
+  }
+}
+
 /* —— Freshness (Ffi) —— */
 .ks-fe-freshness {
   display: inline-flex;
