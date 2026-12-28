@@ -44,6 +44,16 @@ export {
   type ForgeOperationStatus,
 } from './ForgeOperationProgress'
 export {
+  ForgeProgressRadioOption,
+  type ForgeProgressRadioOptionProps,
+} from './ForgeProgressRadioOption'
+export {
+  ForgePeriodHeatmap,
+  type ForgePeriodHeatmapMonth,
+  type ForgePeriodHeatmapProps,
+  type ForgePeriodHeatmapYear,
+} from './ForgePeriodHeatmap'
+export {
   ForgeFreshnessIndicator,
   type ForgeFreshnessIndicatorProps,
   type ForgeFreshnessState,
