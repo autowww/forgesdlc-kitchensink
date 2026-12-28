@@ -1,0 +1,27 @@
+---
+description: Select semantically correct Forge Kitchen Sink compositions, layouts, primitives, and adapters from a KSUX model.
+globs: "**/*.{pptx,ksux.json},**/*.ksux-plan.json,**/visual-registry.generated.json,docs/design/pptx-ux-bridge/**"
+alwaysApply: false
+---
+# KS component resolution
+
+Resolve implementation choices in this strict order:
+
+1. shipped whole-job composition;
+2. governed page or application shell;
+3. active KS primitive, React component, or JavaScript factory;
+4. governed external/native adapter;
+5. explicit unresolved decision.
+
+Use the current repository registry as authority for hash status and source symbols. Do not trust a stale copied map over `visual-registry.generated.json`. Reject deprecated, removed, or semantically mismatched hashes.
+
+Do not use:
+
+- a workflow stage bar as a user-controlled wizard;
+- badges as authorization controls;
+- an informal editable data table as a spreadsheet editor;
+- a bottom sheet as the default desktop inspector;
+- decision action bars for ordinary navigation or filters;
+- one-off controls when an active KS contract fits.
+
+Detailed crosswalk: `tools/pptx-ux-bridge/catalog/ks-component-map.json` and `docs/design/pptx-ux-bridge/02-ks-target-translation.md`.

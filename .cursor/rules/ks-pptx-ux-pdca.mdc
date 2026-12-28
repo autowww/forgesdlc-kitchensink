@@ -1,0 +1,25 @@
+---
+description: Implement the next KS PPTX UX Bridge PDCA leaf from docs/prompts/ks-pptx-ux-pdca/ using Composer 2.5 only.
+alwaysApply: false
+---
+# KS PPTX UX Bridge — PDCA leaf runner
+
+Use when the user asks to **implement the next KSUX PDCA leaf**, **continue pptx-ux-bridge plan**, or run a specific leaf (`A00` … `F03`).
+
+## Rules
+
+- Model: **composer-2.5** only (not `-fast`).
+- Implement **one** leaf from `docs/prompts/ks-pptx-ux-pdca/` per turn.
+- Follow Plan → Do → Check → Adjust in that leaf file.
+- Do not bundle later leaves; stay within each leaf's allowlist.
+- Canonical tool path: `tools/pptx-ux-bridge/`. Maintainer wikis: `docs/design/pptx-ux-bridge/`.
+
+## Order
+
+Read `docs/prompts/ks-pptx-ux-pdca/ORDER.txt` top to bottom. Run the first leaf whose **Check** is not yet green.
+
+## After Check passes
+
+- Run `tools/pptx-ux-bridge/verify.sh` when harness, schema, or catalog files changed.
+- Run applicable harness tests under `tools/pptx-ux-bridge/harness/test/`.
+- Commit on `feature/pptx-ux-bridge` when the leaf requires it.

@@ -1,0 +1,19 @@
+---
+description: Activates the governed KS PPTX-to-UX workflow whenever slides or KSUX artifacts drive UX work.
+globs: "**/*.{pptx,ksux.json},docs/design/pptx-ux-bridge/**"
+alwaysApply: false
+---
+# KSUX conditional activation
+
+Apply this rule only when the request uses a PowerPoint deck, PPTX media, presentation screenshots, slide-derived UX, `.ksux.json`, or a generated KSUX plan to create, update, refactor, or review an interface.
+
+When active:
+
+1. Treat the presentation as UX intent, not pixel coordinates.
+2. Create or update a KSUX semantic model before selecting implementation controls.
+3. Resolve choices against the repository's current KS visual registry when available.
+4. Prefer composition → governed shell/layout → KS primitive/factory → governed adapter.
+5. Generate target-specific plans for Web, Electron, mobile web, or native mobile instead of shrinking one desktop layout across all targets.
+6. Preserve source slide/shape traceability and verify states, accessibility, recovery, and action consequences.
+
+Canonical instructions: `docs/design/pptx-ux-bridge/README.md`, `tools/pptx-ux-bridge/prompts/reusable-preamble.md`.
