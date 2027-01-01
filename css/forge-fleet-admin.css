@@ -1006,8 +1006,7 @@ html[data-bs-theme="dark"] .fleet-app-main .card { background: #16213a; color: #
   margin-top: 0.1rem;
 }
 .fleet-db-schema-content {
-  overflow-y: auto;
-  max-height: 520px;
+  min-width: 0;
   padding: 1rem;
 }
 
@@ -1103,3 +1102,94 @@ html[data-bs-theme="dark"] .fleet-app-main .card { background: #16213a; color: #
   font-size: 0.75rem;
   color: var(--bs-secondary-color);
 }
+
+/* ─── Schema map ───────────────────────────────────────────────
+   fleet-schema-map     toolbar, role legend and a pan/zoom view
+   fleet-schema-area    one logical area of the database
+   fleet-schema-card    one table; the fill colour is its role
+   fleet-schema-link    foreign key (solid) or likely link (dashed)
+   ──────────────────────────────────────────────────────────── */
+.fleet-schema-map { --r: #64748b; background: var(--bs-body-bg); }
+.fleet-schema-map [data-role="core"]       { --r: #7c3aed; }
+.fleet-schema-map [data-role="data"]       { --r: #2563eb; }
+.fleet-schema-map [data-role="summary"]    { --r: #0891b2; }
+.fleet-schema-map [data-role="dictionary"] { --r: #16a34a; }
+.fleet-schema-map [data-role="junction"]   { --r: #db2777; }
+.fleet-schema-map [data-role="process"]    { --r: #ea580c; }
+.fleet-schema-map [data-role="history"]    { --r: #a16207; }
+.fleet-schema-map [data-role="config"]     { --r: #64748b; }
+.fleet-schema-map [data-role="legacy"]     { --r: #94a3b8; }
+.fleet-schema-map__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+.fleet-schema-map__find { width: 13rem; }
+.fleet-schema-map__areas { width: 17rem; }
+.fleet-schema-map__roles { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+.fleet-schema-map__roles button {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.55rem;
+  border: 1px solid var(--bs-border-color); border-radius: 999px;
+  background: transparent; color: var(--bs-body-color); font-size: 0.75rem;
+}
+.fleet-schema-map__roles button i { width: 0.65rem; height: 0.65rem; border-radius: 3px; background: var(--r); }
+.fleet-schema-map__roles button span { color: var(--bs-secondary-color); }
+.fleet-schema-map__roles button[aria-pressed="true"] { border-color: var(--r); background: color-mix(in srgb, var(--r) 16%, transparent); }
+.fleet-schema-map__view {
+  position: relative; overflow: hidden; height: clamp(460px, 72vh, 900px);
+  border: 1px solid var(--bs-border-color); border-radius: 0.6rem;
+  background: var(--bs-tertiary-bg); cursor: grab; user-select: none;
+}
+.fleet-schema-map__view.is-dragging { cursor: grabbing; }
+.fleet-schema-map__view:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+.fleet-schema-map__world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.fleet-schema-map__world svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.fleet-schema-map__note { margin: 0.4rem 0 0; font-size: 0.75rem; color: var(--bs-secondary-color); }
+.fleet-schema-map.is-full {
+  position: fixed; inset: 0; z-index: 1045; display: flex; flex-direction: column; padding: 0.75rem;
+}
+.fleet-schema-map.is-full .fleet-schema-map__bar { padding-right: 9.5rem; } /* clear of the fixed Appearance switch */
+.fleet-schema-map.is-full .fleet-schema-map__view { flex: 1; height: auto; }
+
+.fleet-schema-flow path { stroke: var(--bs-secondary-color); stroke-opacity: 0.28; fill: none; stroke-linecap: round; }
+.fleet-schema-area {
+  position: absolute; border: 2px solid var(--bs-border-color); border-radius: 22px; background: var(--bs-body-bg);
+}
+.fleet-schema-area__head {
+  display: block; width: 100%; padding: 14px 24px 0; border: 0; background: none; color: var(--bs-body-color);
+  text-align: left; line-height: 1.1; white-space: nowrap; cursor: zoom-in;
+}
+.fleet-schema-area__head strong { display: block; font-size: var(--title, 22px); font-weight: 700; }
+.fleet-schema-area__head span { font-size: var(--meta, 14px); color: var(--bs-secondary-color); }
+.fleet-schema-sub { position: absolute; font-size: 14px; font-weight: 600; color: var(--bs-secondary-color); white-space: nowrap; }
+.fleet-schema-sub.is-col { font-size: 12px; font-weight: 400; }
+
+.fleet-schema-card {
+  position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 2px; overflow: hidden;
+  padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--r) 55%, var(--bs-body-bg)); border-radius: 9px;
+  background: color-mix(in srgb, var(--r) 11%, var(--bs-body-bg)); color: var(--bs-body-color);
+  font-size: 11.5px; line-height: 1.3; text-align: left; transition: opacity 0.12s;
+}
+.fleet-schema-card[data-role="dictionary"] { border-radius: 23px; padding: 4px 16px; }
+.fleet-schema-card[data-role="legacy"] { border-style: dashed; }
+.fleet-schema-card.is-hub { border-width: 3px; }
+.fleet-schema-card:hover, .fleet-schema-card:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--r) 45%, transparent); outline: 0; }
+.fleet-schema-card.is-hit { box-shadow: 0 0 0 5px var(--r); }
+.fleet-schema-card > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fleet-schema-card__name { font-size: 12.5px; font-weight: 700; }
+.fleet-schema-card__stats, .fleet-schema-card__keys { color: var(--bs-secondary-color); }
+.fleet-schema-card__keys b { color: var(--bs-body-color); font-size: 10px; }
+.fleet-schema-card > .fleet-schema-card__flag { position: absolute; top: 4px; right: 5px; }
+.fleet-schema-card:has(.fleet-schema-card__flag) .fleet-schema-card__name { padding-right: 42px; }
+
+.fleet-schema-link path { fill: none; stroke: var(--bs-secondary-color); stroke-opacity: 0.6; stroke-width: 1.6; }
+.fleet-schema-link text { text-rendering: geometricPrecision; font-size: 11px; font-weight: 700; text-anchor: middle; fill: var(--bs-secondary-color); }
+.fleet-schema-link.is-likely path { stroke-dasharray: 6 5; }
+.fleet-schema-link.is-cross path { stroke: var(--bs-primary); stroke-width: 2.5; stroke-opacity: 0.75; }
+.fleet-schema-link.is-cross text { display: none; }
+.hide-likely .fleet-schema-link.is-likely { display: none; }
+
+/* Zoomed out: text is unreadable, so cards become solid colour blocks by role. */
+.is-far .fleet-schema-card { background: color-mix(in srgb, var(--r) 48%, var(--bs-body-bg)); border-color: transparent; }
+.is-far .fleet-schema-card > span, .is-far .fleet-schema-sub, .is-far .fleet-schema-link text { visibility: hidden; }
+.is-far .fleet-schema-link path { stroke-width: 4; }
+.is-filtered .fleet-schema-card.is-dim { opacity: 0.13; }
+.is-tracing .fleet-schema-card:not(.is-near) { opacity: 0.2; }
+.is-tracing .fleet-schema-link:not(.is-on):not(.is-cross) { opacity: 0.12; }
+.is-tracing .fleet-schema-link.is-on path { stroke: var(--bs-primary); stroke-opacity: 1; stroke-width: 2.6; }
