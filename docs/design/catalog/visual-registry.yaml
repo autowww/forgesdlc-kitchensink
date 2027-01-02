@@ -941,20 +941,20 @@ entries:
     hash_exception_reason: null
     design_standard_refs:
       - docs/design/forge-enterprise-ai-website-standard.md
-    hash: Uxi
-    name: UX interface spokes
-    slug: ux-interface
+    hash: wKG
+    name: PPTX UX bridge
+    slug: pptx-ux-bridge
     type: page
     status: active
     source_paths:
-      - generator/pages/ux_interface.py
+      - generator/pages/pptx_ux_bridge.py
     source_symbols:
-      - ux_interface
+      - pptx_ux_bridge
     root_selector: main#main
-    contract: docs/design/catalog/pages/Uxi-ux-interface.md
+    contract: docs/design/catalog/pages/wKG-pptx-ux-bridge.md
     contract_status: own
-    showcase_url: https://ks.forgesdlc.com/cases/showcase/ux-interface.html
-    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/pptx-ux-bridge.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/wKG.png
     screenshot_status: planned
     emit_marker_in_showcase: true
     category: page
@@ -971,20 +971,20 @@ entries:
     hash_exception_reason: null
     design_standard_refs:
       - docs/design/forge-enterprise-ai-website-standard.md
-    hash: wKG
-    name: PPTX UX bridge
-    slug: pptx-ux-bridge
+    hash: Uxi
+    name: UX interface spokes
+    slug: ux-interface
     type: page
     status: active
     source_paths:
-      - generator/pages/pptx_ux_bridge.py
+      - generator/pages/ux_interface.py
     source_symbols:
-      - pptx_ux_bridge
+      - ux_interface
     root_selector: main#main
-    contract: docs/design/catalog/pages/wKG-pptx-ux-bridge.md
+    contract: docs/design/catalog/pages/Uxi-ux-interface.md
     contract_status: own
-    showcase_url: https://ks.forgesdlc.com/cases/showcase/pptx-ux-bridge.html
-    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/wKG.png
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/ux-interface.html
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png
     screenshot_status: planned
     emit_marker_in_showcase: true
     category: page
@@ -1769,34 +1769,6 @@ entries:
     emit_marker_in_showcase: true
     category: react-primitive
     emits_html: true
-  - family: react-primitives
-    aliases: []
-    parent_hash: null
-    child_hashes: []
-    accessibility_notes: Zoom toolbar buttons are named. Edge titles repeat the link label and weight.
-    responsive_notes: The canvas fills the viewport and scrolls by pan rather than growing the page.
-    owner: forge-ks
-    last_reviewed: null
-    notes: Stroke width uses a numeric weight only. A missing weight stays thin.
-    hash_exception_reason: null
-    design_standard_refs:
-      - docs/design/forge-enterprise-ai-website-standard.md
-    hash: Gwt
-    name: ForgeWeightedGraph
-    slug: forge-weighted-graph
-    type: react-primitive
-    status: active
-    source_paths:
-      - react/ForgeWeightedGraph.tsx
-    source_symbols:
-      - ForgeWeightedGraph
-    root_selector: "[data-ks-react-root]"
-    contract: docs/design/catalog/primitives/FAM-react-primitives.md
-    contract_status: family-covered
-    showcase_url: https://ks.forgesdlc.com/cases/showcase/forge-react-primitives.html
-    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Gwt.png
-    screenshot_status: planned
-    emit_marker_in_showcase: true
   - family: react-primitives
     aliases: []
     parent_hash: null
@@ -2900,6 +2872,7 @@ entries:
       - js/portal-nav.js
       - js/docs-nav.js
       - js/ks-undo-toast.js
+      - js/ks-section-controls.js
       - js/ks-editable-grid-adapter.js
       - js/ks-queue-workbench.js
       - js/ks-governed-form.js
@@ -3241,4 +3214,154 @@ entries:
     screenshot_status: not-applicable
     emit_marker_in_showcase: false
     category: library-consumer
+    emits_html: true
+  - family: data-tables
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Dtb
+    name: Data table
+    slug: data-table
+    type: component
+    category: component
+    status: active
+    source_paths:
+      - js/ks-data-table.js
+    source_symbols:
+      - createDataTable
+    root_selector: '[data-ks-hash="Dtb"]'
+    contract: docs/design/catalog/components/Dtb-data-table.md
+    contract_status: own
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/data-tables.html#sec-dt-table
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Dtb.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    emits_html: true
+  - family: data-tables
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Ftb
+    name: Filter toolbar
+    slug: filter-toolbar
+    type: component
+    category: component
+    status: active
+    source_paths:
+      - js/ks-filter-toolbar.js
+    source_symbols:
+      - createFilterToolbar
+    root_selector: '[data-ks-hash="Ftb"]'
+    contract: docs/design/catalog/components/Ftb-filter-toolbar.md
+    contract_status: own
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/data-tables.html#sec-dt-filter
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Ftb.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    emits_html: true
+  - family: nav-layout
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Svc
+    name: Segmented control
+    slug: segmented-control
+    type: component
+    category: component
+    status: active
+    source_paths:
+      - components/nav_layout.py
+    source_symbols:
+      - render_segmented_control
+    root_selector: '[data-ks-hash="Svc"]'
+    contract: docs/design/catalog/components/Svc-segmented-control.md
+    contract_status: own
+    showcase_url: https://ks.forgesdlc.com/cases/showcase/controls.html#sec-segmented-control
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Svc.png
+    screenshot_status: planned
+    emit_marker_in_showcase: true
+    emits_html: true
+  - family: layout-controls
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Rsz
+    name: Section separator
+    slug: section-separator
+    type: component
+    category: component
+    status: active
+    source_paths:
+      - js/ks-section-controls.js
+    source_symbols:
+      - createSeparator
+    root_selector: '[data-ks-hash="Rsz"]'
+    contract: docs/design/catalog/components/Rsz-section-separator.md
+    contract_status: own
+    showcase_url: null
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Rsz.png
+    screenshot_status: planned
+    emit_marker_in_showcase: false
+    emits_html: true
+  - family: layout-controls
+    aliases: []
+    parent_hash: null
+    child_hashes: []
+    accessibility_notes: null
+    responsive_notes: null
+    owner: forge-ks
+    last_reviewed: null
+    notes: ""
+    hash_exception_reason: null
+    design_standard_refs:
+      - docs/design/forge-enterprise-ai-website-standard.md
+    hash: Smt
+    name: Section toggle
+    slug: section-toggle
+    type: component
+    category: component
+    status: active
+    source_paths:
+      - js/ks-section-controls.js
+    source_symbols:
+      - createSectionToggle
+    root_selector: '[data-ks-hash="Smt"]'
+    contract: docs/design/catalog/components/Smt-section-toggle.md
+    contract_status: own
+    showcase_url: null
+    screenshot_url: https://ks.forgesdlc.com/cases/showcase/screenshots/Smt.png
+    screenshot_status: planned
+    emit_marker_in_showcase: false
     emits_html: true

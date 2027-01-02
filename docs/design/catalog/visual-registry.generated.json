@@ -1150,43 +1150,6 @@
       "emit_marker_in_showcase": true
     },
     {
-      "hash": "Uxi",
-      "name": "UX interface spokes",
-      "slug": "ux-interface",
-      "type": "page",
-      "category": "page",
-      "family": "showcase-pages",
-      "status": "active",
-      "emits_html": true,
-      "source_paths": [
-        "generator/pages/ux_interface.py"
-      ],
-      "source_symbols": [
-        "ux_interface"
-      ],
-      "root_selector": "main#main",
-      "contract": "docs/design/catalog/pages/Uxi-ux-interface.md",
-      "contract_path": "docs/design/catalog/pages/Uxi-ux-interface.md",
-      "contract_status": "own",
-      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/ux-interface.html",
-      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png",
-      "screenshot_status": "planned",
-      "screenshot_reason": null,
-      "aliases": [],
-      "parent_hash": null,
-      "child_hashes": [],
-      "design_standard_refs": [
-        "docs/design/forge-enterprise-ai-website-standard.md"
-      ],
-      "accessibility_notes": null,
-      "responsive_notes": null,
-      "owner": "forge-ks",
-      "last_reviewed": null,
-      "notes": "",
-      "hash_exception_reason": null,
-      "emit_marker_in_showcase": true
-    },
-    {
       "hash": "wKG",
       "name": "PPTX UX bridge",
       "slug": "pptx-ux-bridge",
@@ -1207,6 +1170,43 @@
       "contract_status": "own",
       "showcase_url": "https://ks.forgesdlc.com/cases/showcase/pptx-ux-bridge.html",
       "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/wKG.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
+      "hash": "Uxi",
+      "name": "UX interface spokes",
+      "slug": "ux-interface",
+      "type": "page",
+      "category": null,
+      "family": "showcase-pages",
+      "status": "active",
+      "emits_html": null,
+      "source_paths": [
+        "generator/pages/ux_interface.py"
+      ],
+      "source_symbols": [
+        "ux_interface"
+      ],
+      "root_selector": "main#main",
+      "contract": "docs/design/catalog/pages/Uxi-ux-interface.md",
+      "contract_path": "docs/design/catalog/pages/Uxi-ux-interface.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/ux-interface.html",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Uxi.png",
       "screenshot_status": "planned",
       "screenshot_reason": null,
       "aliases": [],
@@ -2149,6 +2149,43 @@
       "emit_marker_in_showcase": true
     },
     {
+      "hash": "Gwt",
+      "name": "ForgeWeightedGraph",
+      "slug": "forge-weighted-graph",
+      "type": "react-primitive",
+      "category": null,
+      "family": "react-primitives",
+      "status": "active",
+      "emits_html": null,
+      "source_paths": [
+        "react/ForgeWeightedGraph.tsx"
+      ],
+      "source_symbols": [
+        "ForgeWeightedGraph"
+      ],
+      "root_selector": "[data-ks-react-root]",
+      "contract": "docs/design/catalog/primitives/FAM-react-primitives.md",
+      "contract_path": "docs/design/catalog/primitives/FAM-react-primitives.md",
+      "contract_status": "family-covered",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/forge-react-primitives.html",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Gwt.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": "Zoom toolbar buttons are named. Edge titles repeat the link label and weight.",
+      "responsive_notes": "The canvas fills the viewport and scrolls by pan rather than growing the page.",
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "Stroke width uses a numeric weight only. A missing weight stays thin.",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
       "hash": "Rpf",
       "name": "React primitives family",
       "slug": "fam-react-primitives",
@@ -2175,7 +2212,8 @@
         "react/ForgeOperationProgress.tsx",
         "react/ForgeFreshnessIndicator.tsx",
         "react/ForgeObjectInspector.tsx",
-        "react/ForgeAccessReason.tsx"
+        "react/ForgeAccessReason.tsx",
+        "react/ForgeWeightedGraph.tsx"
       ],
       "source_symbols": [
         "TileDropdownControl",
@@ -2195,7 +2233,8 @@
         "ForgeOperationProgress",
         "ForgeFreshnessIndicator",
         "ForgeObjectInspector",
-        "ForgeAccessReason"
+        "ForgeAccessReason",
+        "ForgeWeightedGraph"
       ],
       "root_selector": null,
       "contract": "docs/design/catalog/primitives/FAM-react-primitives.md",
@@ -2225,7 +2264,8 @@
         "Fop",
         "Ffi",
         "Foi",
-        "Far"
+        "Far",
+        "Gwt"
       ],
       "design_standard_refs": [
         "docs/design/forge-enterprise-ai-website-standard.md"
@@ -3471,6 +3511,7 @@
         "js/portal-nav.js",
         "js/docs-nav.js",
         "js/ks-undo-toast.js",
+        "js/ks-section-controls.js",
         "js/ks-editable-grid-adapter.js",
         "js/ks-queue-workbench.js",
         "js/ks-governed-form.js",
@@ -3700,7 +3741,8 @@
         "docs/PAGE-LAYOUT-TAXONOMY.md",
         "docs/design/pptx-ux-bridge/README.md",
         "docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md",
-        "docs/design/pptx-ux-bridge/02-ks-target-translation.md"
+        "docs/design/pptx-ux-bridge/02-ks-target-translation.md",
+        "docs/design/pptx-ux-bridge/03-pptx-visual-fidelity.md"
       ],
       "source_symbols": [],
       "root_selector": null,
@@ -3796,6 +3838,44 @@
       "emit_marker_in_showcase": false
     },
     {
+      "hash": "Lcv",
+      "name": "Live candle grid",
+      "slug": "live-candle-grid",
+      "type": "component",
+      "category": null,
+      "family": "forge-live-candles",
+      "status": "active",
+      "emits_html": null,
+      "source_paths": [
+        "js/forge-live-candles.js",
+        "js/forge-live-candles-worker.js"
+      ],
+      "source_symbols": [
+        "ForgeLiveCandles.mount"
+      ],
+      "root_selector": "canvas[data-ks-type=\"live-candle-grid\"]",
+      "contract": "docs/design/catalog/components/Lcv-live-candle-grid.md",
+      "contract_path": "docs/design/catalog/components/Lcv-live-candle-grid.md",
+      "contract_status": "own",
+      "showcase_url": null,
+      "screenshot_url": null,
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": "Canvas grid; ticker labels are text-only.",
+      "responsive_notes": "ResizeObserver reflows slot grid on container resize.",
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "Mock IBKR 5s stream experiment; 26-bar cap (2x L13).",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": false
+    },
+    {
       "hash": "Fad",
       "name": "Forge-autodoc handbook consumer",
       "slug": "forge-autodoc",
@@ -3828,6 +3908,191 @@
       "owner": "forge-ks",
       "last_reviewed": null,
       "notes": "Uses handbook_page and other layouts when building handbooks.",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": false
+    },
+    {
+      "hash": "Dtb",
+      "name": "Data table",
+      "slug": "data-table",
+      "type": "component",
+      "category": "component",
+      "family": "data-tables",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "js/ks-data-table.js"
+      ],
+      "source_symbols": [
+        "createDataTable"
+      ],
+      "root_selector": "[data-ks-hash=\"Dtb\"]",
+      "contract": "docs/design/catalog/components/Dtb-data-table.md",
+      "contract_path": "docs/design/catalog/components/Dtb-data-table.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/data-tables.html#sec-dt-table",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Dtb.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
+      "hash": "Ftb",
+      "name": "Filter toolbar",
+      "slug": "filter-toolbar",
+      "type": "component",
+      "category": "component",
+      "family": "data-tables",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "js/ks-filter-toolbar.js"
+      ],
+      "source_symbols": [
+        "createFilterToolbar"
+      ],
+      "root_selector": "[data-ks-hash=\"Ftb\"]",
+      "contract": "docs/design/catalog/components/Ftb-filter-toolbar.md",
+      "contract_path": "docs/design/catalog/components/Ftb-filter-toolbar.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/data-tables.html#sec-dt-filter",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Ftb.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
+      "hash": "Svc",
+      "name": "Segmented control",
+      "slug": "segmented-control",
+      "type": "component",
+      "category": "component",
+      "family": "nav-layout",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "components/nav_layout.py"
+      ],
+      "source_symbols": [
+        "render_segmented_control"
+      ],
+      "root_selector": "[data-ks-hash=\"Svc\"]",
+      "contract": "docs/design/catalog/components/Svc-segmented-control.md",
+      "contract_path": "docs/design/catalog/components/Svc-segmented-control.md",
+      "contract_status": "own",
+      "showcase_url": "https://ks.forgesdlc.com/cases/showcase/controls.html#sec-segmented-control",
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Svc.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": true
+    },
+    {
+      "hash": "Rsz",
+      "name": "Section separator",
+      "slug": "section-separator",
+      "type": "component",
+      "category": "component",
+      "family": "layout-controls",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "js/ks-section-controls.js"
+      ],
+      "source_symbols": [
+        "createSeparator"
+      ],
+      "root_selector": "[data-ks-hash=\"Rsz\"]",
+      "contract": "docs/design/catalog/components/Rsz-section-separator.md",
+      "contract_path": "docs/design/catalog/components/Rsz-section-separator.md",
+      "contract_status": "own",
+      "showcase_url": null,
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Rsz.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
+      "hash_exception_reason": null,
+      "emit_marker_in_showcase": false
+    },
+    {
+      "hash": "Smt",
+      "name": "Section toggle",
+      "slug": "section-toggle",
+      "type": "component",
+      "category": "component",
+      "family": "layout-controls",
+      "status": "active",
+      "emits_html": true,
+      "source_paths": [
+        "js/ks-section-controls.js"
+      ],
+      "source_symbols": [
+        "createSectionToggle"
+      ],
+      "root_selector": "[data-ks-hash=\"Smt\"]",
+      "contract": "docs/design/catalog/components/Smt-section-toggle.md",
+      "contract_path": "docs/design/catalog/components/Smt-section-toggle.md",
+      "contract_status": "own",
+      "showcase_url": null,
+      "screenshot_url": "https://ks.forgesdlc.com/cases/showcase/screenshots/Smt.png",
+      "screenshot_status": "planned",
+      "screenshot_reason": null,
+      "aliases": [],
+      "parent_hash": null,
+      "child_hashes": [],
+      "design_standard_refs": [
+        "docs/design/forge-enterprise-ai-website-standard.md"
+      ],
+      "accessibility_notes": null,
+      "responsive_notes": null,
+      "owner": "forge-ks",
+      "last_reviewed": null,
+      "notes": "",
       "hash_exception_reason": null,
       "emit_marker_in_showcase": false
     }

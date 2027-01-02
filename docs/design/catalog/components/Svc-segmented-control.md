@@ -6,11 +6,11 @@ Source: `components/nav_layout.py::render_segmented_control` · Showcase: `contr
 
 ## Purpose
 
-Governed nav-layout primitive: segmented control.
+Select one of a small set of mutually exclusive views without owning the panel content.
 
 ## Expected look
 
-See showcase section `#sec-segmented-control` on `controls.html`.
+Adjacent options share a single enclosing track. The selected option has a distinct filled surface; its label stays legible when neighboring options receive focus. The keyboard outline must remain visible at the ends of the track. Compare `controls.html#sec-segmented-control`.
 
 ## Deterministic checks
 
