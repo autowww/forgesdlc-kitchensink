@@ -64,6 +64,7 @@ const jsPaths = [
   'js/portal-nav.js',
   'js/docs-nav.js',
   'js/ks-undo-toast.js',
+  'js/ks-section-controls.js',
   'js/ks-editable-grid-adapter.js',
   'js/ks-queue-workbench.js',
   'js/ks-governed-form.js',
@@ -253,6 +254,7 @@ const pageDefs = [
   ['Fam', 'Forge ambient', 'forge-ambient', 'forge_ambient'],
   ['Lvg', 'Living background system', 'living-background', 'living_background_system'],
   ['wKG', 'PPTX UX bridge', 'pptx-ux-bridge', 'pptx_ux_bridge'],
+  ['Uxi', 'UX interface spokes', 'ux-interface', 'ux_interface'],
 ];
 
 function addPage(hash, name, slug, module) {
@@ -328,6 +330,7 @@ const reactHashes = [
   ['Ffi', 'ForgeFreshnessIndicator', 'ForgeFreshnessIndicator.tsx'],
   ['Foi', 'ForgeObjectInspector', 'ForgeObjectInspector.tsx'],
   ['Far', 'ForgeAccessReason', 'ForgeAccessReason.tsx'],
+  ['Gwt', 'ForgeWeightedGraph', 'ForgeWeightedGraph.tsx'],
 ];
 
 const reactChildHashes = reactHashes.map((r) => r[0]);
@@ -343,6 +346,11 @@ for (const [hash, comp, file] of reactHashes) {
       status: 'active',
       source_paths: [`react/${file}`],
       source_symbols: [comp],
+      ...(hash === 'Gwt' ? {
+        accessibility_notes: 'Zoom toolbar buttons are named. Edge titles repeat the link label and weight.',
+        responsive_notes: 'The canvas fills the viewport and scrolls by pan rather than growing the page.',
+        notes: 'Stroke width uses a numeric weight only. A missing weight stays thin.',
+      } : {}),
       root_selector: '[data-ks-react-root]',
       contract: 'docs/design/catalog/primitives/FAM-react-primitives.md',
       contract_status: 'family-covered',
@@ -546,6 +554,7 @@ entries.push(
       'docs/design/pptx-ux-bridge/README.md',
       'docs/design/pptx-ux-bridge/01-pptx-semantic-authoring.md',
       'docs/design/pptx-ux-bridge/02-ks-target-translation.md',
+      'docs/design/pptx-ux-bridge/03-pptx-visual-fidelity.md',
     ],
     source_symbols: [],
     root_selector: null,
@@ -600,6 +609,18 @@ entries.push(
   }),
 );
 
+entries.push(base({
+  hash: 'Lcv', name: 'Live candle grid', slug: 'live-candle-grid', type: 'component',
+  family: 'forge-live-candles', status: 'active',
+  accessibility_notes: 'Canvas grid; ticker labels are text-only.',
+  responsive_notes: 'ResizeObserver reflows slot grid on container resize.',
+  notes: 'Mock IBKR 5s stream experiment; 26-bar cap (2x L13).',
+  source_paths: ['js/forge-live-candles.js', 'js/forge-live-candles-worker.js'],
+  source_symbols: ['ForgeLiveCandles.mount'], root_selector: 'canvas[data-ks-type="live-candle-grid"]',
+  contract: 'docs/design/catalog/components/Lcv-live-candle-grid.md', contract_status: 'own',
+  showcase_url: null, screenshot_url: null, screenshot_status: 'planned', emit_marker_in_showcase: false,
+}));
+
 entries.push(
   base({
     hash: 'Fad',
@@ -620,3 +641,19 @@ entries.push(
     notes: 'Uses handbook_page and other layouts when building handbooks.',
   }),
 );
+
+for (const [hash, name, slug, family, file, symbol, demo] of [
+  ['Dtb', 'Data table', 'data-table', 'data-tables', 'js/ks-data-table.js', 'createDataTable', 'data-tables.html#sec-dt-table'],
+  ['Ftb', 'Filter toolbar', 'filter-toolbar', 'data-tables', 'js/ks-filter-toolbar.js', 'createFilterToolbar', 'data-tables.html#sec-dt-filter'],
+  ['Svc', 'Segmented control', 'segmented-control', 'nav-layout', 'components/nav_layout.py', 'render_segmented_control', 'controls.html#sec-segmented-control'],
+  ['Rsz', 'Section separator', 'section-separator', 'layout-controls', 'js/ks-section-controls.js', 'createSeparator', null],
+  ['Smt', 'Section toggle', 'section-toggle', 'layout-controls', 'js/ks-section-controls.js', 'createSectionToggle', null],
+]) {
+  entries.push(base({
+    hash, name, slug, family, type: 'component', category: 'component', status: 'active',
+    source_paths: [file], source_symbols: [symbol], root_selector: `[data-ks-hash="${hash}"]`,
+    contract: `docs/design/catalog/components/${hash}-${slug}.md`, contract_status: 'own',
+    showcase_url: ksShowcaseUrl(demo), screenshot_url: ksScreenshotUrl(hash),
+    screenshot_status: 'planned', emit_marker_in_showcase: Boolean(demo), emits_html: true,
+  }));
+}

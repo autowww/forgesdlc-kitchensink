@@ -42,6 +42,8 @@ jobs:
       - name: Build showcase React bundle
         working-directory: showcase-react-app
         run: npm run build
+      - name: Install showcase deck generator dependencies
+        run: pip install -r tools/pptx-ux-bridge/harness/python/requirements-pptx.txt
       - name: Build showcase (HTML markers)
         run: python3 generator/build-showcase.py
       - name: Consumer hash marker smoke (showcase HTML)
